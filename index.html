@@ -50,7 +50,7 @@
       width: 280px;
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
-      padding: 22px 16px;
+      padding: 20px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -61,10 +61,10 @@
       overflow-y: auto;
     }
 
-    .profile-box { text-align: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .avatar-wrapper { position: relative; width: 80px; height: 80px; margin: 0 auto 10px; cursor: pointer; }
+    .profile-box { text-align: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .avatar-wrapper { position: relative; width: 76px; height: 76px; margin: 0 auto 8px; cursor: pointer; }
     .avatar-circle {
-      width: 80px; height: 80px; border-radius: 50%;
+      width: 76px; height: 76px; border-radius: 50%;
       border: 3px solid var(--bordo); overflow: hidden;
       background: var(--bordo-soft); display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(92, 29, 46, 0.14);
@@ -72,25 +72,25 @@
     .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
     .avatar-badge {
       position: absolute; bottom: 0; right: 0; background: var(--bordo); color: #fff;
-      width: 24px; height: 24px; border-radius: 50%; font-size: 11px;
+      width: 23px; height: 23px; border-radius: 50%; font-size: 11px;
       display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-sidebar);
     }
 
-    .profile-name { font-size: 1.3rem; font-weight: 700; color: var(--bordo); line-height: 1.2; }
-    .profile-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
-    .profile-quote { font-style: italic; font-size: 0.74rem; color: var(--sage); margin-top: 4px; }
+    .profile-name { font-size: 1.28rem; font-weight: 700; color: var(--bordo); line-height: 1.2; }
+    .profile-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .profile-quote { font-style: italic; font-size: 0.72rem; color: var(--sage); margin-top: 3px; }
 
     .crp-pill {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-      padding: 4px 12px; background: #fff; border: 1px solid var(--border);
-      border-radius: 999px; font-size: 0.73rem; font-weight: 600; color: var(--bordo); cursor: pointer;
+      padding: 4px 11px; background: #fff; border: 1px solid var(--border);
+      border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: var(--bordo); cursor: pointer;
     }
 
-    .nav-menu { display: flex; flex-direction: column; gap: 4px; margin: 14px 0; }
+    .nav-menu { display: flex; flex-direction: column; gap: 3px; margin: 12px 0; }
     .nav-btn {
-      display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: none;
-      background: transparent; border-radius: 12px; font-family: inherit;
-      font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+      display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: none;
+      background: transparent; border-radius: 11px; font-family: inherit;
+      font-size: 0.83rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
       text-align: left; transition: all 0.18s ease;
     }
     .nav-btn:hover { background: rgba(92, 29, 46, 0.06); color: var(--bordo); }
@@ -98,10 +98,10 @@
 
     .lgpd-badge {
       background: var(--sage-soft); border: 1px solid rgba(110, 133, 118, 0.25);
-      border-radius: 12px; padding: 10px 12px; font-size: 0.72rem; color: #3B4D42;
+      border-radius: 12px; padding: 10px 12px; font-size: 0.71rem; color: #3B4D42;
     }
 
-    .main-content { flex: 1; padding: 26px 30px; max-width: 1180px; margin: 0 auto; width: 100%; }
+    .main-content { flex: 1; padding: 24px 28px; max-width: 1220px; margin: 0 auto; width: 100%; }
 
     .topbar-mobile {
       display: none; align-items: center; justify-content: space-between;
@@ -111,37 +111,37 @@
 
     .page-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      gap: 14px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .page-title { font-size: 1.85rem; color: var(--bordo); line-height: 1.15; }
-    .page-desc { font-size: 0.86rem; color: var(--text-muted); }
+    .page-title { font-size: 1.82rem; color: var(--bordo); line-height: 1.15; }
+    .page-desc { font-size: 0.85rem; color: var(--text-muted); }
 
     .tab-section { display: none; animation: fadeIn 0.2s ease; }
     .tab-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
     }
 
     .stat-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 15px 17px; box-shadow: var(--shadow);
     }
-    .stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
-    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--bordo); margin-top: 2px; }
+    .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--bordo); margin-top: 2px; }
     .stat-sage .stat-value { color: #3B6349; }
     .stat-gold .stat-value { color: #9A7228; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 16px; border-radius: 11px; border: 1px solid transparent;
-      font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.16s ease;
+      padding: 9px 15px; border-radius: 11px; border: 1px solid transparent;
+      font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.16s ease;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--bordo); color: #fff; }
@@ -153,16 +153,16 @@
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
     .btn-outline:hover:not(:disabled) { border-color: var(--bordo); color: var(--bordo); }
     .btn-danger { background: #FDF2F2; color: #B42318; border-color: #FECDCA; }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 9px; }
 
-    .form-group { margin-bottom: 13px; }
+    .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
       font-family: inherit; font-size: 0.88rem; color: var(--text-main); background: #FFFEFC;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--bordo); }
-    textarea { resize: vertical; min-height: 120px; }
+    textarea { resize: vertical; min-height: 110px; }
 
     .list-item {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -170,24 +170,32 @@
       border-radius: 12px; background: #FFFEFC; margin-bottom: 9px;
     }
 
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 600; }
     .badge-bordo { background: var(--bordo-soft); color: var(--bordo); }
     .badge-sage { background: var(--sage-soft); color: #3B4D42; }
     .badge-gold { background: var(--gold-soft); color: #8A621A; border: 1px solid rgba(182,141,64,0.3); }
 
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .sub-tab-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 600;
       color: var(--text-muted); cursor: pointer;
     }
     .sub-tab-btn.active { background: var(--bordo); color: #fff; border-color: var(--bordo); }
 
-    /* Calendário Mensal */
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+    .bar-label { width: 120px; font-weight: 600; color: var(--text-main); flex-shrink: 0; }
+    .bar-track { flex: 1; height: 14px; background: var(--bg-linen); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: var(--bordo); border-radius: 999px; transition: width 0.3s ease; }
+    .bar-fill.sage { background: var(--sage); }
+    .bar-fill.gold { background: var(--gold); }
+    .bar-val { width: 88px; text-align: right; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .cal-head { text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
     .cal-day {
-      min-height: 58px; border: 1px solid var(--border); border-radius: 10px; padding: 6px;
+      min-height: 56px; border: 1px solid var(--border); border-radius: 10px; padding: 6px;
       background: #FFFEFC; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
     }
     .cal-day:hover { border-color: var(--bordo); }
@@ -195,22 +203,21 @@
     .cal-day.selected { background: var(--gold-soft); border-color: var(--gold); }
     .cal-dot { font-size: 0.68rem; background: var(--sage); color: #fff; border-radius: 6px; padding: 1px 5px; text-align: center; }
 
-    /* Sala de Sessão & SmartNotes estilo Sintropia */
     .voice-panel {
       background: var(--bordo-soft); border: 1px solid rgba(92, 29, 46, 0.18);
-      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
     }
-    .timer-display { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--bordo); line-height: 1; }
-    .speaker-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .timer-display { font-family: 'Cormorant Garamond', serif; font-size: 2.15rem; font-weight: 700; color: var(--bordo); line-height: 1; }
+    .speaker-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .speaker-psi { background: var(--bordo); color: #fff; }
     .speaker-pac { background: var(--sage); color: #fff; }
     .recording-dot { width: 10px; height: 10px; border-radius: 50%; background: #DC2626; display: inline-block; animation: pulse 1.1s infinite; }
     @keyframes pulse { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.5; } 100% { transform: scale(0.9); opacity: 1; } }
 
     .processing-banner {
-      display: none; align-items: center; gap: 12px; padding: 14px 16px;
+      display: none; align-items: center; gap: 12px; padding: 13px 16px;
       background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 12px;
-      margin-bottom: 16px; font-size: 0.88rem; font-weight: 600; color: #7C5818;
+      margin-bottom: 14px; font-size: 0.86rem; font-weight: 600; color: #7C5818;
     }
     .spinner {
       width: 18px; height: 18px; border: 3px solid rgba(182, 141, 64, 0.3);
@@ -220,10 +227,10 @@
 
     .saved-audio-bar {
       display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 12px 16px; background: #FFFEFC; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px;
+      padding: 12px 16px; background: #FFFEFC; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;
     }
 
-    .dual-workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .dual-workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
     .lined-paper {
       background-image: linear-gradient(to bottom, transparent 27px, #EFE8DE 28px);
       background-size: 100% 28px;
@@ -231,39 +238,33 @@
       padding: 8px 12px;
     }
 
-    .transcript-segment {
-      padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.88rem;
-    }
+    .transcript-segment { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
     .transcript-segment:last-child { border-bottom: none; }
 
-    /* Baralhos Terapêuticos */
     .deck-card-ui {
       background: linear-gradient(155deg, #FFFDF9 0%, #F5ECE0 100%);
       border: 2px solid var(--bordo); border-radius: 18px;
-      padding: 28px 24px; max-width: 440px; margin: 14px auto;
+      padding: 26px 22px; max-width: 440px; margin: 14px auto;
       text-align: center; box-shadow: 0 10px 26px rgba(92, 29, 46, 0.12);
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(42, 30, 33, 0.58);
       z-index: 80; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #fff; border-radius: 18px; max-width: 740px; width: 100%;
+      background: #fff; border-radius: 18px; max-width: 760px; width: 100%;
       max-height: 88vh; overflow-y: auto; padding: 24px; border: 1px solid var(--border);
       box-shadow: 0 18px 40px rgba(0,0,0,0.22);
     }
 
-    /* Carta Presente */
     .gift-card {
       background: linear-gradient(145deg, #FFFDF9 0%, #F7EFE5 100%);
       border: 2px solid var(--bordo); border-radius: 20px; padding: 30px;
       max-width: 680px; margin: 0 auto; box-shadow: 0 12px 32px rgba(92, 29, 46, 0.1);
     }
 
-    /* Impressão A4 */
     #print-sheet-wrapper { display: none; }
     .clean-mode-bar {
       display: none; background: var(--bordo); color: #fff; padding: 12px 20px;
@@ -296,8 +297,8 @@
     }
     .bottom-nav button {
       background: none; border: none; display: flex; flex-direction: column; align-items: center;
-      gap: 2px; font-family: inherit; font-size: 0.62rem; font-weight: 600; color: var(--text-muted);
-      padding: 5px 4px; border-radius: 10px; cursor: pointer;
+      gap: 2px; font-family: inherit; font-size: 0.6rem; font-weight: 600; color: var(--text-muted);
+      padding: 5px 3px; border-radius: 10px; cursor: pointer;
     }
     .bottom-nav button.active { color: var(--bordo); background: rgba(92, 29, 46, 0.08); }
 
@@ -309,7 +310,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .sidebar { display: none; }
       .topbar-mobile { display: flex; }
       .bottom-nav { display: flex; }
@@ -321,7 +322,6 @@
 </head>
 <body>
 
-  <!-- Barra de Impressão A4 -->
   <div class="clean-mode-bar" id="cleanModeBar">
     <span>📄 <strong>Folha Timbrada A4</strong> — Use <strong>Ctrl + P</strong> (ou Compartilhar &gt; Imprimir) para salvar em PDF.</span>
     <div style="display:flex; gap:8px;">
@@ -350,7 +350,6 @@
     </div>
   </div>
 
-  <!-- Topbar Mobile -->
   <div class="topbar-mobile">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="avatar-circle" style="width:38px; height:38px; border-width:2px;" onclick="document.getElementById('avatarInput').click()">
@@ -384,10 +383,11 @@
           <button class="nav-btn active" data-tab="agenda" onclick="switchTab('agenda')">📅 Agenda & Rotina</button>
           <button class="nav-btn" data-tab="pacientes" onclick="switchTab('pacientes')">👩🏽‍🤝‍👩🏻 Pacientes</button>
           <button class="nav-btn" data-tab="prontuario" onclick="switchTab('prontuario')">🎙️ Sessão & Evolução</button>
-          <button class="nav-btn" data-tab="instrumentos" onclick="switchTab('instrumentos')">📋 Escalas & Rastreios</button>
+          <button class="nav-btn" data-tab="instrumentos" onclick="switchTab('instrumentos')">📋 Escalas & Temas</button>
           <button class="nav-btn" data-tab="baralhos" onclick="switchTab('baralhos')">🃏 Baralhos Terapêuticos</button>
-          <button class="nav-btn" data-tab="documentos" onclick="switchTab('documentos')">📄 Documentos Inteligentes</button>
-          <button class="nav-btn" data-tab="financeiro" onclick="switchTab('financeiro')">💰 Controle Financeiro</button>
+          <button class="nav-btn" data-tab="documentos" onclick="switchTab('documentos')">📄 Documentos & Modelos</button>
+          <button class="nav-btn" data-tab="financeiro" onclick="switchTab('financeiro')">💰 Financeiro & Dashboards</button>
+          <button class="nav-btn" data-tab="marketing" onclick="switchTab('marketing')">📣 Marketing & Presença</button>
           <button class="nav-btn" data-tab="backup" onclick="switchTab('backup')">🔒 Backup & LGPD</button>
           <button class="nav-btn" data-tab="presente" onclick="switchTab('presente')">🎀 Confraternização</button>
         </nav>
@@ -395,7 +395,7 @@
 
       <div class="lgpd-badge">
         <strong>🛡️ Sigilo Local (LGPD)</strong><br />
-        Dados clínicos e financeiros salvos exclusivamente neste aparelho.
+        Dados clínicos, escalas e financeiro salvos no navegador sem custo de API.
       </div>
     </aside>
 
@@ -406,7 +406,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title"><span id="dynamicGreetingText">Olá, Dra. Éryda!</span></h1>
-            <p class="page-desc" id="todayDateLabel">Gestão da agenda clínica e visão mensal.</p>
+            <p class="page-desc" id="todayDateLabel">Gestão da agenda clínica, aniversários e resumo diário.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-outline" onclick="copyDaySummary()">📋 Copiar Resumo do Dia</button>
@@ -424,11 +424,11 @@
             <div class="stat-value" id="statAppointments">0</div>
           </div>
           <div class="stat-card stat-sage">
-            <div class="stat-label">Recebido no Mês</div>
+            <div class="stat-label">Receita Realizada (Mês)</div>
             <div class="stat-value" id="statMonthIncome">R$ 0,00</div>
           </div>
           <div class="stat-card stat-gold">
-            <div class="stat-label">A Receber</div>
+            <div class="stat-label">A Receber (Previsto)</div>
             <div class="stat-value" id="statMonthPending">R$ 0,00</div>
           </div>
         </div>
@@ -497,7 +497,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Pacientes</h1>
-            <p class="page-desc">Ficha completa, observações clínicas e acesso ao prontuário.</p>
+            <p class="page-desc">Cadastro clínico, plano/convênio, cobrança e acesso rápido aos registros.</p>
           </div>
         </div>
 
@@ -521,27 +521,33 @@
               </div>
               <div class="grid-2" style="gap:10px;">
                 <div class="form-group">
-                  <label>CPF (para recibos)</label>
+                  <label>CPF</label>
                   <input type="text" id="patCpf" placeholder="000.000.000-00" />
                 </div>
                 <div class="form-group">
-                  <label>Valor Padrão da Sessão (R$)</label>
+                  <label>Valor da Sessão (R$)</label>
                   <input type="number" step="0.01" id="patFee" value="150.00" />
                 </div>
               </div>
-              <div class="form-group">
-                <label>Demanda / Foco Clínico</label>
-                <select id="patFocus">
-                  <option value="Saúde Mental da Mulher & Autoestima">Saúde Mental da Mulher & Autoestima</option>
-                  <option value="Ansiedade & Regulação Emocional">Ansiedade & Regulação Emocional</option>
-                  <option value="Humor & Esgotamento Emocional">Humor & Esgotamento Emocional</option>
-                  <option value="Autoconhecimento & Identidade">Autoconhecimento & Identidade</option>
-                  <option value="Relações & Limites Interpessoais">Relações & Limites Interpessoais</option>
-                </select>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label>Plano / Convênio (Opcional)</label>
+                  <input type="text" id="patPlan" placeholder="Particular / Unimed / etc." />
+                </div>
+                <div class="form-group">
+                  <label>Demanda / Foco Clínico</label>
+                  <select id="patFocus">
+                    <option value="Saúde Mental da Mulher & Autoestima">Saúde Mental da Mulher & Autoestima</option>
+                    <option value="Ansiedade & Regulação Emocional">Ansiedade & Regulação Emocional</option>
+                    <option value="Humor & Esgotamento Emocional">Humor & Esgotamento Emocional</option>
+                    <option value="Neurodesenvolvimento & TDAH/TEA">Neurodesenvolvimento & TDAH/TEA</option>
+                    <option value="Relações, Família & Limites">Relações, Família & Limites</option>
+                  </select>
+                </div>
               </div>
               <div class="form-group">
-                <label>Observações Iniciais / Medicações / Rede de Apoio</label>
-                <textarea id="patNotes" style="min-height:75px;" placeholder="Queixa inicial, uso de medicação, contato de emergência..."></textarea>
+                <label>Observações Iniciais / Rede de Apoio / Medicações</label>
+                <textarea id="patNotes" style="min-height:70px;" placeholder="Queixa inicial, uso de medicação, contato de emergência..."></textarea>
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Cadastro</button>
             </form>
@@ -557,12 +563,12 @@
         </div>
       </section>
 
-      <!-- 3. SESSÃO, TRANSCRIÇÃO & EVOLUÇÃO (FLUXO SINTRÓPIA + TELA DUPLA) -->
+      <!-- 3. SESSÃO, TRANSCRIÇÃO & EVOLUÇÃO -->
       <section id="tab-prontuario" class="tab-section">
         <div class="page-header">
           <div>
             <h1 class="page-title">Gestão da Sessão & Prontuário</h1>
-            <p class="page-desc">Captação de áudio, revisão SmartNotes (Síntese + Transcrição fiel) e Ficha de Evolução.</p>
+            <p class="page-desc">Captação por voz com detecção inteligente de turnos, SmartNotes e Ficha de Evolução.</p>
           </div>
           <button class="btn btn-outline" onclick="printCurrentRecord()">🖨️ Imprimir Prontuário (PDF)</button>
         </div>
@@ -587,11 +593,10 @@
             </div>
           </div>
 
-          <!-- Painel de Captação de Áudio -->
           <div class="voice-panel">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
               <div>
-                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Áudio da Sessão</div>
+                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Voz (100% Local)</div>
                 <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
                   <span class="timer-display" id="sessionTimerDisplay">00:00:00</span>
                   <span id="recStatusLabel" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">• Em espera</span>
@@ -599,31 +604,32 @@
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
                 <span id="speakerStatusPill" class="speaker-pill speaker-psi">🎙️ Falante ativo: Dra. Éryda</span>
-                <span style="font-size:0.74rem; color:var(--text-muted);">Proteção local no dispositivo</span>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; font-weight:600; cursor:pointer; margin:0;">
+                  <input type="checkbox" id="autoTurnToggle" checked style="width:auto;" />
+                  Detectar turnos por pausa e fala
+                </label>
               </div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" id="toggleVoiceBtn" class="btn btn-primary" onclick="toggleVoiceRecording()">🎙️ Gravar Sessão</button>
-              <button type="button" id="switchSpeakerBtn" class="btn btn-sage" onclick="switchSpeaker()">🔄 Alternar Falante (Dra. Éryda ↔ Paciente)</button>
-              <button type="button" id="finishAudioBtn" class="btn btn-gold" onclick="finishAndProcessSession()" style="display:none;">💾 Salvar Áudio & Processar SmartNotes</button>
+              <button type="button" id="switchSpeakerBtn" class="btn btn-sage" onclick="switchSpeaker()">🔄 Alternar Falante (Tab)</button>
+              <button type="button" id="finishAudioBtn" class="btn btn-gold" onclick="finishAndProcessSession()" style="display:none;">💾 Concluir & Processar SmartNotes</button>
             </div>
             <div id="liveInterimBox" style="margin-top:10px; padding:8px 12px; background:rgba(255,255,255,0.85); border-radius:8px; font-size:0.82rem; color:var(--text-muted); display:none;">
               Captando voz...
             </div>
           </div>
 
-          <!-- Estado de Processamento -->
           <div id="processingBanner" class="processing-banner">
             <div class="spinner"></div>
-            <span id="processingText">Transcrição em andamento e preparando SmartNotes...</span>
+            <span id="processingText">Processando transcrição e estruturando SmartNotes...</span>
           </div>
 
-          <!-- Barra de Áudio/Sessão Processada -->
           <div id="savedAudioBar" class="saved-audio-bar">
             <div>
-              <strong style="color:var(--bordo); font-size:0.92rem;" id="savedAudioTitle">Sessão gravada</strong>
-              <div style="font-size:0.78rem; color:var(--sage); font-weight:600;" id="savedAudioMeta">✓ SmartNotes pronto para revisar</div>
+              <strong style="color:var(--bordo); font-size:0.92rem;" id="savedAudioTitle">Sessão processada</strong>
+              <div style="font-size:0.78rem; color:var(--sage); font-weight:600;">✓ SmartNotes e Transcrição fiel prontos para revisar</div>
             </div>
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-sm btn-primary" onclick="openSmartNotesModal('smartnotes')">✨ Ver SmartNotes & Transcrição</button>
@@ -631,14 +637,13 @@
             </div>
           </div>
 
-          <!-- Tela Dupla: Anotações Privadas (Esquerda) + Evolução do Prontuário (Direita) -->
           <div class="dual-workspace">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
                 <label style="margin:0;">📝 Anotações da Sessão (Privadas)</label>
                 <button type="button" class="btn btn-sm btn-primary" onclick="generateEvolutionFromNotes()">Gerar Evolução →</button>
               </div>
-              <textarea id="sessionNotesArea" class="lined-paper" style="min-height:290px;" placeholder="Comece as anotações livres desta sessão ou adicione o resumo do SmartNotes aqui..."></textarea>
+              <textarea id="sessionNotesArea" class="lined-paper" style="min-height:290px;" placeholder="Anotações livres ou síntese clínica inserida do SmartNotes..." onkeydown="if(event.key==='Tab'){event.preventDefault();switchSpeaker();}"></textarea>
             </div>
 
             <div>
@@ -646,7 +651,7 @@
                 <label style="margin:0;">📋 Evolução do Prontuário (Ficha Oficial)</label>
                 <button type="button" class="btn btn-sm btn-outline" onclick="fillEvolutionTemplate()">Modelo Estruturado</button>
               </div>
-              <textarea id="sessionEvolutionArea" class="lined-paper" style="min-height:290px;" placeholder="Clique em 'Gerar Evolução →' para estruturar a ficha clínica ou preencha aqui..."></textarea>
+              <textarea id="sessionEvolutionArea" class="lined-paper" style="min-height:290px;" placeholder="Ficha clínica estruturada gerada a partir da sessão..."></textarea>
             </div>
           </div>
 
@@ -662,14 +667,14 @@
         </div>
       </section>
 
-      <!-- 4. ESCALAS & RASTREIOS CLÍNICOS -->
+      <!-- 4. ESCALAS & TEMAS CLÍNICOS -->
       <section id="tab-instrumentos" class="tab-section">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Escalas & Rastreios Clínicos</h1>
-            <p class="page-desc">Aplique questionários durante a consulta ou gere roteiros para o paciente responder entre sessões.</p>
+            <h1 class="page-title">Escalas, Rastreios & Temas Clínicos</h1>
+            <p class="page-desc">Biblioteca ampla por domínios da psicologia (ansiedade, humor, sono, TDAH, TEA, autocuidado, TCC e anamnese).</p>
           </div>
-          <button class="btn btn-primary" onclick="openNewScaleModal()">+ Novo Formulário Personalizado</button>
+          <button class="btn btn-primary" onclick="openNewScaleModal()">+ Novo Instrumento / Formulário</button>
         </div>
 
         <div class="card" style="margin-bottom:18px;">
@@ -679,8 +684,8 @@
               <select id="scalePatientSelect" onchange="renderPatientScaleResults()"></select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Buscar Instrumento ou Tema</label>
-              <input type="text" id="scaleSearchInput" placeholder="Ex.: ansiedade, humor, sono, rotina, anamnese..." oninput="renderScalesCatalog()" />
+              <label>Buscar por Nome ou Tópico Clínico</label>
+              <input type="text" id="scaleSearchInput" placeholder="Ex.: TDAH, autismo, ansiedade, sono, vínculos, metas..." oninput="renderScalesCatalog()" />
             </div>
           </div>
 
@@ -688,15 +693,16 @@
             <button class="sub-tab-btn active" onclick="setScaleCategory('Todas', this)">Todas</button>
             <button class="sub-tab-btn" onclick="setScaleCategory('Ansiedade & Estresse', this)">Ansiedade & Estresse</button>
             <button class="sub-tab-btn" onclick="setScaleCategory('Humor & Bem-Estar', this)">Humor & Bem-Estar</button>
-            <button class="sub-tab-btn" onclick="setScaleCategory('Sono & Rotina', this)">Sono & Rotina</button>
-            <button class="sub-tab-btn" onclick="setScaleCategory('Anamnese & TCC', this)">Anamnese & TCC</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Neurodesenvolvimento (TDAH & TEA)', this)">Neurodesenvolvimento (TDAH & TEA)</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Sono, Rotina & Hábitos', this)">Sono, Rotina & Hábitos</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Vínculos, Metas & TCC', this)">Vínculos, Metas & TCC</button>
           </div>
 
           <div class="grid-2" id="scalesCatalogGrid"></div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Resultados Salvos no Prontuário do Paciente</h3>
+          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Resultados & Rastreios Salvos do Paciente</h3>
           <div id="patientScaleResultsList"></div>
         </div>
       </section>
@@ -706,8 +712,9 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Baralhos Terapêuticos</h1>
-            <p class="page-desc">Cartas reflexivas para facilitar a expressão emocional e o diálogo em sessão.</p>
+            <p class="page-desc">Cartas disparadoras para reflexão, exploração de regras internas e fortalecimento de vínculos.</p>
           </div>
+          <button class="btn btn-outline" onclick="openNewDeckModal()">+ Criar Novo Baralho</button>
         </div>
 
         <div class="sub-tabs" id="deckSelectorTabs"></div>
@@ -720,9 +727,7 @@
 
           <div class="deck-card-ui">
             <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); font-weight:700;" id="deckTitleLabel">Pequenas Descobertas</div>
-            <div class="serif" style="font-size:1.65rem; font-weight:700; color:var(--bordo); margin:18px 0; line-height:1.35;" id="deckCardQuestion">
-              O que você gostaria de observar com mais calma depois desta conversa?
-            </div>
+            <div class="serif" style="font-size:1.65rem; font-weight:700; color:var(--bordo); margin:18px 0; line-height:1.35;" id="deckCardQuestion"></div>
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
               <button class="btn btn-outline" onclick="toggleMarkCurrentCard()">🔖 Marcar Carta</button>
               <button class="btn btn-primary" onclick="nextDeckCard()">Próxima Carta →</button>
@@ -730,18 +735,18 @@
           </div>
 
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <button class="btn btn-sm btn-sage" onclick="sendMarkedCardsToNotes()">📝 Enviar Cartas Marcadas para Anotações da Sessão</button>
+            <button class="btn btn-sm btn-sage" onclick="sendMarkedCardsToNotes()">📝 Enviar Cartas Marcadas para Anotações</button>
             <button class="btn btn-sm btn-outline" onclick="resetDeckDraw()">↻ Embaralhar Novamente</button>
           </div>
         </div>
       </section>
 
-      <!-- 6. DOCUMENTOS INTELIGENTES -->
+      <!-- 6. DOCUMENTOS & MODELOS -->
       <section id="tab-documentos" class="tab-section">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Documentos & Modelos Inteligentes</h1>
-            <p class="page-desc">Preenchidos automaticamente com dados do paciente, evoluções e escalas aplicadas.</p>
+            <h1 class="page-title">Documentos & Modelos Clínicos</h1>
+            <p class="page-desc">Modelos clínicos e administrativos preenchidos automaticamente com histórico e rastreios.</p>
           </div>
           <button class="btn btn-primary" onclick="printCustomDocument()">🖨️ Imprimir / Salvar PDF</button>
         </div>
@@ -754,7 +759,9 @@
                 <option value="declaracao">Declaração de Comparecimento</option>
                 <option value="atestado">Atestado Psicológico</option>
                 <option value="relatorio">Relatório Psicológico (com Histórico)</option>
+                <option value="laudo">Laudo / Parecer Psicológico</option>
                 <option value="encaminhamento">Encaminhamento Multiprofissional</option>
+                <option value="plano_seguranca">Plano de Cuidado & Segurança</option>
                 <option value="contrato">Contrato Terapêutico & Sigilo (LGPD)</option>
                 <option value="recibo">Recibo de Atendimento Psicológico</option>
               </select>
@@ -764,40 +771,40 @@
               <select id="docPatientSelect" onchange="loadDocumentTemplate()"></select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Horário / Valor / Especialidade</label>
+              <label>Horário / Valor / Destinatário</label>
               <input type="text" id="docExtraDetail" value="14h00 às 14h50" oninput="loadDocumentTemplate()" />
             </div>
           </div>
 
           <div class="form-group">
-            <label>Conteúdo do Documento (edite livremente antes de gerar o PDF)</label>
+            <label>Texto do Documento (editável antes da impressão/PDF)</label>
             <textarea id="docEditorArea" style="min-height:300px; line-height:1.7;"></textarea>
           </div>
 
           <div style="display:flex; justify-content:flex-end; gap:10px;">
-            <button type="button" class="btn btn-outline" onclick="loadDocumentTemplate()">↻ Atualizar com Dados do Prontuário</button>
+            <button type="button" class="btn btn-outline" onclick="loadDocumentTemplate()">↻ Atualizar com Dados do Paciente</button>
             <button type="button" class="btn btn-primary" onclick="printCustomDocument()">🖨️ Gerar Folha Timbrada / PDF</button>
           </div>
         </div>
       </section>
 
-      <!-- 7. CONTROLE FINANCEIRO -->
+      <!-- 7. FINANCEIRO & DASHBOARDS -->
       <section id="tab-financeiro" class="tab-section">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Controle Financeiro</h1>
-            <p class="page-desc">Receitas realizadas, valores previstos, ticket médio e relatório para prestação de contas.</p>
+            <h1 class="page-title">Controle Financeiro & Dashboards</h1>
+            <p class="page-desc">Indicadores de faturamento, composição por forma de pagamento e controle de recebimentos.</p>
           </div>
           <button class="btn btn-outline" onclick="printFinancialReport()">🖨️ Relatório Financeiro (PDF)</button>
         </div>
 
         <div class="grid-4">
           <div class="stat-card stat-sage">
-            <div class="stat-label">Receita Realizada</div>
+            <div class="stat-label">Receita Realizada (Pago)</div>
             <div class="stat-value" id="finTotalPaid">R$ 0,00</div>
           </div>
           <div class="stat-card stat-gold">
-            <div class="stat-label">A Receber (Previsto)</div>
+            <div class="stat-label">A Receber (Pendente)</div>
             <div class="stat-value" id="finTotalPending">R$ 0,00</div>
           </div>
           <div class="stat-card">
@@ -807,6 +814,17 @@
           <div class="stat-card">
             <div class="stat-label">Lançamentos</div>
             <div class="stat-value" id="finTotalCount">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 style="font-size:1.3rem; color:var(--bordo); margin-bottom:10px;">📊 Composição por Forma de Pagamento</h3>
+            <div class="bar-chart" id="paymentMethodChart"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.3rem; color:var(--bordo); margin-bottom:10px;">📈 Realizado vs. A Receber</h3>
+            <div class="bar-chart" id="statusCompositionChart"></div>
           </div>
         </div>
 
@@ -866,7 +884,98 @@
         </div>
       </section>
 
-      <!-- 8. BACKUP & LGPD -->
+      <!-- 8. MARKETING, LINK PROFISSIONAL & REDES SOCIAIS -->
+      <section id="tab-marketing" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Marketing, Bio & Conteúdo Clínico</h1>
+            <p class="page-desc">Cartão de apresentação, links de redes sociais, métricas de divulgação e ideias de posts éticos.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveMarketingProfile()">💾 Salvar Dados de Divulgação</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Cartão Profissional & Links</h3>
+            <div class="form-group">
+              <label>Título / Especialidade na Bio</label>
+              <input type="text" id="mktHeadline" value="Psicóloga Clínica • Saúde Mental da Mulher" />
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label>Instagram (@usuario)</label>
+                <input type="text" id="mktInstagram" value="@erydastudiepsi" />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp de Agendamento</label>
+                <input type="text" id="mktWhatsapp" placeholder="(88) 99999-0000" />
+              </div>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label>Link de Agendamento / Site</label>
+                <input type="text" id="mktBookingUrl" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label>TikTok / LinkedIn / Outro Link</label>
+                <input type="text" id="mktOtherLink" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Mensagem de Boas-Vindas para Novos Contatos</label>
+              <textarea id="mktWelcomeMsg" style="min-height:78px;">Olá! Que bom ter você por aqui. Os atendimentos psicológicos são realizados com sigilo, acolhimento e escuta ética. Para agendar ou tirar dúvidas sobre horários, entre em contato por aqui.</textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sage" onclick="copyBioCard()">📋 Copiar Cartão & Links</button>
+              <button type="button" class="btn btn-outline" onclick="openPublicBioPreview()">👁️ Visualizar Página de Bio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Métricas de Divulgação & Retorno (Manual)</h3>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label>Cliques / Contatos na Semana</label>
+                <input type="number" min="0" id="mktClicks" value="24" onchange="renderMarketingCharts()" />
+              </div>
+              <div class="form-group">
+                <label>Novos Contatos via Instagram</label>
+                <input type="number" min="0" id="mktIgLeads" value="11" onchange="renderMarketingCharts()" />
+              </div>
+              <div class="form-group">
+                <label>Primeiras Sessões Agendadas</label>
+                <input type="number" min="0" id="mktBookings" value="5" onchange="renderMarketingCharts()" />
+              </div>
+              <div class="form-group">
+                <label>Posts Educativos Publicados (Mês)</label>
+                <input type="number" min="0" id="mktPosts" value="8" onchange="renderMarketingCharts()" />
+              </div>
+            </div>
+            <div class="bar-chart" id="marketingFunnelChart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">💡 Gerador de Roteiro Educativo (Ética CFP)</h3>
+          <div class="grid-2" style="gap:12px; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Tema para Post / Carrossel / Reels</label>
+              <select id="mktTopicSelect">
+                <option value="limites">Como estabelecer limites sem culpa</option>
+                <option value="ansiedade">Ansiedade no dia a dia: o que observar</option>
+                <option value="descanso">Descanso não é preguiça: saúde emocional</option>
+                <option value="terapia">Como funciona a primeira sessão de terapia</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="generatePostDraft()">✨ Gerar Rascunho de Postagem</button>
+            </div>
+          </div>
+          <textarea id="mktPostDraft" style="min-height:130px; margin-top:12px;" placeholder="Clique em 'Gerar Rascunho de Postagem' para criar um texto educativo alinhado à ética profissional..."></textarea>
+        </div>
+      </section>
+
+      <!-- 9. BACKUP & LGPD -->
       <section id="tab-backup" class="tab-section">
         <div class="page-header">
           <div>
@@ -897,7 +1006,7 @@
         </div>
       </section>
 
-      <!-- 9. CARTA DE CONFRATERNIZAÇÃO -->
+      <!-- 10. CARTA DE CONFRATERNIZAÇÃO -->
       <section id="tab-presente" class="tab-section">
         <div class="page-header">
           <div>
@@ -943,7 +1052,6 @@ Sâmia ✨</div>
         <button class="sub-tab-btn" id="tabBtnTranscript" onclick="switchSmartNotesTab('transcript')">Transcrição Fiel</button>
       </div>
 
-      <!-- Aba 1: Síntese Clínica -->
       <div id="smartNotesTabView">
         <div id="smartNotesStructuredBody" style="font-size:0.9rem; line-height:1.68; white-space:pre-wrap; background:#FAF6F0; padding:16px; border-radius:12px; border:1px solid var(--border);"></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
@@ -952,7 +1060,6 @@ Sâmia ✨</div>
         </div>
       </div>
 
-      <!-- Aba 2: Transcrição Fiel -->
       <div id="transcriptTabView" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span style="font-size:0.8rem; color:var(--text-muted);" id="transcriptMetaLabel">Segmentos registrados</span>
@@ -970,11 +1077,11 @@ Sâmia ✨</div>
     </div>
   </div>
 
-  <!-- Modal de Aplicação de Escala / Novo Formulário -->
+  <!-- Modal Genérico -->
   <div class="modal-backdrop" id="scaleModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
-        <h3 class="serif" style="font-size:1.5rem; color:var(--bordo);" id="scaleModalTitle">Aplicar Instrumento</h3>
+        <h3 class="serif" style="font-size:1.5rem; color:var(--bordo);" id="scaleModalTitle">Instrumento</h3>
         <button class="btn btn-sm btn-outline" onclick="closeScaleModal()">✕ Fechar</button>
       </div>
       <div id="scaleModalBody"></div>
@@ -987,8 +1094,8 @@ Sâmia ✨</div>
     <button data-tab="pacientes" onclick="switchTab('pacientes')">👩🏽‍🤝‍👩🏻<span>Pacientes</span></button>
     <button data-tab="prontuario" onclick="switchTab('prontuario')">🎙️<span>Sessão</span></button>
     <button data-tab="instrumentos" onclick="switchTab('instrumentos')">📋<span>Escalas</span></button>
-    <button data-tab="documentos" onclick="switchTab('documentos')">📄<span>Modelos</span></button>
-    <button data-tab="financeiro" onclick="switchTab('financeiro')">💰<span>Financeiro</span></button>
+    <button data-tab="financeiro" onclick="switchTab('financeiro')">💰<span>Finanças</span></button>
+    <button data-tab="marketing" onclick="switchTab('marketing')">📣<span>Bio/Mkt</span></button>
   </nav>
 
   <div id="toast" class="toast"></div>
@@ -1009,7 +1116,7 @@ Sâmia ✨</div>
       </svg>
     `);
 
-    const STORAGE_KEY = 'consultorio_eryda_dutra_v6';
+    const STORAGE_KEY = 'consultorio_eryda_dutra_v7';
     const todayIso = new Date().toISOString().split('T')[0];
 
     const BUILTIN_SCALES = [
@@ -1019,7 +1126,7 @@ Sâmia ✨</div>
         category: 'Ansiedade & Estresse',
         ageRange: 'Adolescentes e Adultos',
         duration: '3 min',
-        description: 'Avalia frequência de preocupação excessiva, inquietação e tensão física nas últimas duas semanas.',
+        description: 'Frequência de preocupação excessiva, tensão corporal e inquietação nas últimas duas semanas.',
         options: [
           { label: 'Nenhuma vez (0)', score: 0 },
           { label: 'Vários dias (1)', score: 1 },
@@ -1038,7 +1145,30 @@ Sâmia ✨</div>
         interpret: (s) => s <= 4 ? 'Sintomas mínimos (0–4)' : s <= 9 ? 'Ansiedade leve (5–9)' : s <= 14 ? 'Ansiedade moderada (10–14)' : 'Ansiedade acentuada (15–21)'
       },
       {
-        id: 'rastreio_humor',
+        id: 'estresse_sobrecarga',
+        title: 'Escala de Estresse Percebido & Sobrecarga (6 itens)',
+        category: 'Ansiedade & Estresse',
+        ageRange: 'Adultos',
+        duration: '3 min',
+        description: 'Avalia percepção de sobrecarga, falta de controle diante das demandas e esgotamento.',
+        options: [
+          { label: 'Nunca (0)', score: 0 },
+          { label: 'Quase nunca (1)', score: 1 },
+          { label: 'Às vezes (2)', score: 2 },
+          { label: 'Frequentemente (3)', score: 3 }
+        ],
+        questions: [
+          'Sentir que não consegue dar conta de tudo o que precisa fazer.',
+          'Perceber que acontecimentos importantes fogem ao seu controle.',
+          'Sentir-se pressionada(o) por prazos, cobranças ou expectativas.',
+          'Ter dificuldade para lidar com imprevistos do cotidiano.',
+          'Sentir-se esgotada(o) emocionalmente antes mesmo de encerrar o dia.',
+          'Perceber queda na capacidade de resolver problemas simples.'
+        ],
+        interpret: (s) => s <= 5 ? 'Estresse baixo (0–5)' : s <= 11 ? 'Estresse moderado (6–11)' : 'Sobrecarga elevada (12–18)'
+      },
+      {
+        id: 'humor_vitalidade',
         title: 'Monitoramento de Humor & Vitalidade (6 itens)',
         category: 'Humor & Bem-Estar',
         ageRange: 'Adultos',
@@ -1058,12 +1188,80 @@ Sâmia ✨</div>
           'Autocrítica excessiva ou sentimento de culpa desproporcional.',
           'Dificuldade para tomar decisões simples ou manter o foco.'
         ],
-        interpret: (s) => s <= 4 ? 'Oscilação leve / esperada (0–4)' : s <= 9 ? 'Sinais moderados de rebaixamento (5–9)' : 'Alerta clínico importante (10–18)'
+        interpret: (s) => s <= 4 ? 'Oscilação leve (0–4)' : s <= 9 ? 'Rebaixamento moderado (5–9)' : 'Alerta clínico importante (10–18)'
+      },
+      {
+        id: 'autoestima_autocuidado',
+        title: 'Índice de Autoestima & Autocuidado (5 itens)',
+        category: 'Humor & Bem-Estar',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '2–3 min',
+        description: 'Observa valorização pessoal, compaixão consigo mesma(o) e priorização do próprio cuidado.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Reconhecer qualidades e conquistas pessoais sem minimizá-las.',
+          'Tratar-se com compreensão quando comete um erro ou falha.',
+          'Colocar suas próprias necessidades de saúde em prioridade justa.',
+          'Sentir-se merecedora(o) de descanso e bons vínculos.',
+          'Manter postura respeitosa diante das próprias limitações.'
+        ],
+        interpret: (s) => s >= 11 ? 'Autoestima e autocuidado fortalecidos (11–15)' : s >= 6 ? 'Em construção / oscilante (6–10)' : 'Foco prioritário em autoestima e autocompaixão (0–5)'
+      },
+      {
+        id: 'rastreio_tdah_atencao',
+        title: 'Rastreio de Atenção, Impulsividade & Organização (TDAH)',
+        category: 'Neurodesenvolvimento (TDAH & TEA)',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '4 min',
+        description: 'Mapeia dispersão atencional, procrastinação, dificuldade de planejamento e inquietação.',
+        options: [
+          { label: 'Nunca (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Muito frequentemente (3)', score: 3 }
+        ],
+        questions: [
+          'Dificuldade para sustentar atenção em tarefas longas ou repetitivas.',
+          'Perder o fio da meada durante conversas ou leituras.',
+          'Adiamento frequente de tarefas importantes até o limite do prazo.',
+          'Dificuldade para organizar etapas, prioridades ou objetos do dia a dia.',
+          'Distração fácil por estímulos do ambiente ou pensamentos paralelos.',
+          'Impaciência para aguardar sua vez ou interromper falas sem querer.'
+        ],
+        interpret: (s) => s <= 5 ? 'Baixa frequência de indicadores (0–5)' : s <= 11 ? 'Indicadores moderados — investigar contexto e rotina (6–11)' : 'Indicadores elevados — avaliar histórico desenvolvimental (12–18)'
+      },
+      {
+        id: 'rastreio_tea_sensorial',
+        title: 'Rastreio de Padrões Sociais & Sensoriais (TEA)',
+        category: 'Neurodesenvolvimento (TDAH & TEA)',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '5 min',
+        description: 'Observa sensibilidade sensorial, preferência por previsibilidade e padrões de comunicação/interação.',
+        options: [
+          { label: 'Não se aplica / Raro (0)', score: 0 },
+          { label: 'Leve / Ocasional (1)', score: 1 },
+          { label: 'Moderado / Frequente (2)', score: 2 },
+          { label: 'Intenso / Constante (3)', score: 3 }
+        ],
+        questions: [
+          'Desconforto acentuado com sons altos, luzes fortes, texturas ou aglomerações.',
+          'Necessidade elevada de previsibilidade ou avisos prévios para mudanças de plano.',
+          'Exaustão social intensa após interações que exigem esforço de adaptação.',
+          'Interesse profundo e detalhado por temas específicos.',
+          'Preferência por comunicação direta e literal em detrimento de entrelinhas.',
+          'Apego a rotinas ou rituais que trazem segurança emocional.'
+        ],
+        interpret: (s) => s <= 5 ? 'Poucos traços relatados (0–5)' : s <= 11 ? 'Traços moderados — aprofundar história de vida (6–11)' : 'Traços acentuados — indicar avaliação neuropsicológica completa (12–18)'
       },
       {
         id: 'rotina_sono_estresse',
         title: 'Check-up de Sono, Sobrecarga & Recuperação (5 itens)',
-        category: 'Sono & Rotina',
+        category: 'Sono, Rotina & Hábitos',
         ageRange: 'Todas as idades',
         duration: '2 min',
         description: 'Mapeia qualidade do descanso, aceleração mental noturna e equilíbrio entre trabalho e autocuidado.',
@@ -1084,11 +1282,11 @@ Sâmia ✨</div>
       },
       {
         id: 'rpd_estruturado',
-        title: 'Registro de Pensamentos & Regulação Emocional',
-        category: 'Anamnese & TCC',
+        title: 'Registro de Pensamentos & Regulação Emocional (RPD)',
+        category: 'Vínculos, Metas & TCC',
         ageRange: 'Todas as idades',
         duration: '5–8 min',
-        description: 'Roteiro qualitativo para mapear situação gatilho, pensamento automático, emoção e resposta alternativa.',
+        description: 'Mapeia situação gatilho, pensamento automático, emoção, comportamento e reestruturação cognitiva.',
         qualitative: true,
         questions: [
           '1. Situação desencadeadora (O que aconteceu, onde e com quem?):',
@@ -1099,9 +1297,24 @@ Sâmia ✨</div>
         ]
       },
       {
+        id: 'metas_vinculos_tcc',
+        title: 'Inventário de Metas Terapêuticas & Vínculos',
+        category: 'Vínculos, Metas & TCC',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '6 min',
+        description: 'Ajuda a definir objetivos concretos do processo terapêutico e pontos de atenção nas relações.',
+        qualitative: true,
+        questions: [
+          '1. O que você gostaria que estivesse diferente na sua vida daqui a alguns meses?',
+          '2. Quais relações ou vínculos exigem mais cuidado, diálogo ou limites hoje?',
+          '3. Que hábito ou padrão emocional você deseja transformar primeiro?',
+          '4. Como saberemos que a terapia está ajudando você na prática?'
+        ]
+      },
+      {
         id: 'anamnese_clinica',
         title: 'Entrevista Inicial & Anamnese Clínica',
-        category: 'Anamnese & TCC',
+        category: 'Vínculos, Metas & TCC',
         ageRange: 'Adultos / Mulheres',
         duration: '15 min',
         description: 'Roteiro estruturado de acolhimento inicial, história de vida, rede de apoio e objetivos terapêuticos.',
@@ -1117,7 +1330,7 @@ Sâmia ✨</div>
       }
     ];
 
-    const THERAPEUTIC_DECKS = [
+    const DEFAULT_DECKS = [
       {
         id: 'descobertas',
         name: 'Pequenas Descobertas',
@@ -1163,6 +1376,19 @@ Sâmia ✨</div>
       avatar: DEFAULT_AVATAR,
       giftMessage: '',
       customScales: [],
+      customDecks: [],
+      marketing: {
+        headline: 'Psicóloga Clínica • Saúde Mental da Mulher',
+        instagram: '@erydastudiepsi',
+        whatsapp: '',
+        bookingUrl: '',
+        otherLink: '',
+        welcomeMsg: 'Olá! Que bom ter você por aqui. Os atendimentos psicológicos são realizados com sigilo, acolhimento e escuta ética. Para agendar ou tirar dúvidas sobre horários, entre em contato por aqui.',
+        clicks: 24,
+        igLeads: 11,
+        bookings: 5,
+        posts: 8
+      },
       patients: [
         {
           id: 'p1',
@@ -1171,6 +1397,7 @@ Sâmia ✨</div>
           phone: '(88) 99812-3456',
           cpf: '',
           fee: 150,
+          plan: 'Particular',
           focus: 'Saúde Mental da Mulher & Autoestima',
           notes: 'Paciente modelo para visualização. Cadastre seus pacientes reais na aba Pacientes.',
           sessions: [
@@ -1229,12 +1456,20 @@ Sâmia ✨</div>
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('consultorio_eryda_dutra_v5') || localStorage.getItem('consultorio_eryda_dutra_v4');
+        const saved = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('consultorio_eryda_dutra_v6')
+          || localStorage.getItem('consultorio_eryda_dutra_v5')
+          || localStorage.getItem('consultorio_eryda_dutra_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed };
+          appState = {
+            ...appState,
+            ...parsed,
+            marketing: { ...appState.marketing, ...(parsed.marketing || {}) }
+          };
           if (!Array.isArray(appState.finances)) appState.finances = [];
           if (!Array.isArray(appState.customScales)) appState.customScales = [];
+          if (!Array.isArray(appState.customDecks)) appState.customDecks = [];
           appState.patients.forEach(p => {
             if (!Array.isArray(p.sessions)) p.sessions = [];
             if (!Array.isArray(p.scaleResults)) p.scaleResults = [];
@@ -1268,6 +1503,7 @@ Sâmia ✨</div>
       if (tabId === 'financeiro') renderFinance();
       if (tabId === 'instrumentos') { renderScalesCatalog(); renderPatientScaleResults(); }
       if (tabId === 'baralhos') renderDeckUI();
+      if (tabId === 'marketing') loadMarketingUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1301,7 +1537,6 @@ Sâmia ✨</div>
       showToast(appState.pin ? 'PIN de segurança ativado!' : 'PIN removido.');
     }
 
-    // --- CALENDÁRIO E AGENDA ---
     function changeCalMonth(delta) {
       calViewDate.setMonth(calViewDate.getMonth() + delta);
       renderCalendar();
@@ -1391,7 +1626,7 @@ Sâmia ✨</div>
         });
       }
       navigator.clipboard?.writeText(txt);
-      showToast('Resumo visual da agenda copiado!');
+      showToast('Resumo do dia copiado!');
     }
 
     function openSessionForPatient(patientId) {
@@ -1401,7 +1636,6 @@ Sâmia ✨</div>
       renderPatientHistory();
     }
 
-    // --- PACIENTES ---
     function addPatient(e) {
       e.preventDefault();
       const name = document.getElementById('patName').value.trim();
@@ -1413,6 +1647,7 @@ Sâmia ✨</div>
         phone: document.getElementById('patPhone').value.trim(),
         cpf: document.getElementById('patCpf').value.trim(),
         fee: parseFloat(document.getElementById('patFee').value) || 150,
+        plan: document.getElementById('patPlan').value.trim() || 'Particular',
         focus: document.getElementById('patFocus').value,
         notes: document.getElementById('patNotes').value.trim(),
         sessions: [],
@@ -1432,13 +1667,12 @@ Sâmia ✨</div>
       showToast('Paciente removido.');
     }
 
-    // =========================================================================
-    // SISTEMA DE CAPTAÇÃO DE VOZ, TRANSCRIÇÃO FIEL & SMARTNOTES (CORRIGIDO)
-    // =========================================================================
     let recognition = null;
     let isRecording = false;
     let currentSpeaker = 'Dra. Éryda';
     let timerInterval = null;
+    let silenceCheckInterval = null;
+    let lastSpeechTimestamp = 0;
     let elapsedSeconds = 0;
     let segmentStartSec = 0;
     let transcriptSegments = [];
@@ -1464,18 +1698,20 @@ Sâmia ✨</div>
         clearInterval(timerInterval);
         timerInterval = null;
       }
+      if (silenceCheckInterval !== null) {
+        clearInterval(silenceCheckInterval);
+        silenceCheckInterval = null;
+      }
     }
 
-    function startTimerSafely() {
-      stopTimerSafely();
-      timerInterval = setInterval(() => {
-        if (!isRecording) {
-          stopTimerSafely();
-          return;
-        }
-        elapsedSeconds++;
-        document.getElementById('sessionTimerDisplay').textContent = formatHms(elapsedSeconds);
-      }, 1000);
+    function inferSpeakerFromUtterance(text, fallbackSpeaker) {
+      const t = (text || '').trim().toLowerCase();
+      if (!t) return fallbackSpeaker;
+      const psiStarts = /^(como|o que|qual|quais|por que|porque|quando|onde|você|voce|lembra|tenta|vamos|e aí|e ai|como você|como voce|o que você|o que voce)/;
+      const pacStarts = /^(eu |hoje eu|eu tô|eu to|eu estou|eu sinto|eu acho|eu fico|eu não|eu nao|não tô|nao to|não consigo|nao consigo|minha |meu |no trabalho|na faculdade|em casa)/;
+      if (t.endsWith('?') || psiStarts.test(t)) return 'Dra. Éryda';
+      if (pacStarts.test(t)) return 'Paciente';
+      return fallbackSpeaker;
     }
 
     function normalizeSentence(raw) {
@@ -1487,22 +1723,60 @@ Sâmia ✨</div>
       return s;
     }
 
-    function commitCurrentSpeakerBuffer() {
-      const clean = normalizeSentence(currentBufferText);
+    function commitCurrentSpeakerBuffer(overrideSpeaker) {
+      const raw = currentBufferText.trim();
+      if (!raw) return;
+      const autoTurn = document.getElementById('autoTurnToggle')?.checked;
+      const speakerToUse = overrideSpeaker || (autoTurn ? inferSpeakerFromUtterance(raw, currentSpeaker) : currentSpeaker);
+      currentSpeaker = speakerToUse;
+      updateSpeakerBadge();
+
+      const clean = normalizeSentence(raw);
       if (clean) {
-        transcriptSegments.push({
-          speaker: currentSpeaker,
-          startSec: segmentStartSec,
-          endSec: elapsedSeconds,
-          text: clean
-        });
+        const lastSeg = transcriptSegments[transcriptSegments.length - 1];
+        if (lastSeg && lastSeg.speaker === speakerToUse && (elapsedSeconds - lastSeg.endSec) <= 2) {
+          lastSeg.text = `${lastSeg.text} ${clean}`;
+          lastSeg.endSec = elapsedSeconds;
+        } else {
+          transcriptSegments.push({
+            speaker: speakerToUse,
+            startSec: segmentStartSec,
+            endSec: elapsedSeconds,
+            text: clean
+          });
+        }
       }
       currentBufferText = '';
       segmentStartSec = elapsedSeconds;
     }
 
+    function startTimerSafely() {
+      stopTimerSafely();
+      lastSpeechTimestamp = Date.now();
+      timerInterval = setInterval(() => {
+        if (!isRecording) {
+          stopTimerSafely();
+          return;
+        }
+        elapsedSeconds++;
+        document.getElementById('sessionTimerDisplay').textContent = formatHms(elapsedSeconds);
+      }, 1000);
+
+      silenceCheckInterval = setInterval(() => {
+        if (!isRecording) return;
+        const autoTurn = document.getElementById('autoTurnToggle')?.checked;
+        if (!autoTurn) return;
+        if (currentBufferText.trim() && (Date.now() - lastSpeechTimestamp) >= 3200) {
+          commitCurrentSpeakerBuffer();
+          currentSpeaker = (currentSpeaker === 'Dra. Éryda') ? 'Paciente' : 'Dra. Éryda';
+          updateSpeakerBadge();
+        }
+      }, 600);
+    }
+
     function updateSpeakerBadge() {
       const pill = document.getElementById('speakerStatusPill');
+      if (!pill) return;
       if (currentSpeaker === 'Dra. Éryda') {
         pill.textContent = '🎙️ Falante ativo: Dra. Éryda';
         pill.className = 'speaker-pill speaker-psi';
@@ -1566,6 +1840,7 @@ Sâmia ✨</div>
 
       recognition.onresult = (event) => {
         if (!isRecording) return;
+        lastSpeechTimestamp = Date.now();
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const piece = event.results[i][0].transcript;
@@ -1576,9 +1851,10 @@ Sâmia ✨</div>
             interim += piece;
           }
         }
+        const combinedPreview = (currentBufferText + ' ' + interim).trim();
         const box = document.getElementById('liveInterimBox');
-        box.textContent = interim
-          ? `[${currentSpeaker}] ouvindo: ${interim}`
+        box.textContent = combinedPreview
+          ? `[${currentSpeaker}] ouvindo: ${combinedPreview}`
           : `[${currentSpeaker}] aguardando fala... (${transcriptSegments.length} trecho(s) captado(s))`;
       };
 
@@ -1635,6 +1911,7 @@ Sâmia ✨</div>
         return showToast('Nenhuma fala foi captada para processar.');
       }
 
+      const durationSnapshot = elapsedSeconds;
       const banner = document.getElementById('processingBanner');
       const pText = document.getElementById('processingText');
       banner.style.display = 'flex';
@@ -1649,21 +1926,20 @@ Sâmia ✨</div>
         buildClinicalSynthesisFromSegments();
 
         const dateBr = (document.getElementById('sessionDateInput').value || todayIso).split('-').reverse().join('/');
-        document.getElementById('savedAudioTitle').textContent = `Sessão ${dateBr.slice(0, 5)} (${formatMs(elapsedSeconds)})`;
+        document.getElementById('savedAudioTitle').textContent = `Sessão ${dateBr.slice(0, 5)} (${formatMs(durationSnapshot)})`;
         document.getElementById('savedAudioBar').style.display = 'flex';
 
         elapsedSeconds = 0;
         document.getElementById('sessionTimerDisplay').textContent = '00:00:00';
         openSmartNotesModal('smartnotes');
         showToast('SmartNotes pronto para revisar!');
-      }, 1400);
+      }, 1350);
     }
 
     function buildClinicalSynthesisFromSegments() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'a pessoa atendida';
       const depth = document.getElementById('synthesisDepth').value;
-
       const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
 
       const detectedThemes = [];
@@ -1892,7 +2168,7 @@ Data da Sessão: ${dateBr}
       transcriptSegments = [];
       generatedSynthesisText = '';
       document.getElementById('savedAudioBar').style.display = 'none';
-      showToast('Áudio/transcrição temporária descartada.');
+      showToast('Sessão processada descartada.');
     }
 
     function clearSessionEditor() {
@@ -1933,7 +2209,6 @@ Data da Sessão: ${dateBr}
       }
     }
 
-    // --- ESCALAS & RASTREIOS ---
     function setScaleCategory(cat, btn) {
       activeScaleCategory = cat;
       document.querySelectorAll('#scaleCategoryFilters .sub-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1981,7 +2256,7 @@ Data da Sessão: ${dateBr}
       }
       s.questions.forEach((q, i) => { txt += `${i + 1}. ${q}\nResposta: \n\n`; });
       navigator.clipboard?.writeText(txt);
-      showToast('Roteiro copiado para enviar no WhatsApp!');
+      showToast('Roteiro copiado para enviar ao paciente!');
     }
 
     function openApplyScaleModal(scaleId) {
@@ -2054,10 +2329,11 @@ Data da Sessão: ${dateBr}
           <div class="form-group">
             <label>Categoria</label>
             <select id="newScaleCat">
-              <option value="Anamnese & TCC">Anamnese & TCC</option>
+              <option value="Vínculos, Metas & TCC">Vínculos, Metas & TCC</option>
               <option value="Ansiedade & Estresse">Ansiedade & Estresse</option>
               <option value="Humor & Bem-Estar">Humor & Bem-Estar</option>
-              <option value="Sono & Rotina">Sono & Rotina</option>
+              <option value="Neurodesenvolvimento (TDAH & TEA)">Neurodesenvolvimento (TDAH & TEA)</option>
+              <option value="Sono, Rotina & Hábitos">Sono, Rotina & Hábitos</option>
             </select>
           </div>
           <div class="form-group">
@@ -2099,7 +2375,7 @@ Data da Sessão: ${dateBr}
       const patient = appState.patients.find(p => p.id === document.getElementById('scalePatientSelect').value);
       const container = document.getElementById('patientScaleResultsList');
       if (!patient || !patient.scaleResults || patient.scaleResults.length === 0) {
-        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhuma escala ou formulário aplicado para este paciente ainda.</p>';
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum instrumento aplicado para este paciente ainda.</p>';
         return;
       }
       container.innerHTML = patient.scaleResults.map(r => `
@@ -2113,14 +2389,20 @@ Data da Sessão: ${dateBr}
       `).join('');
     }
 
-    // --- BARALHOS TERAPÊUTICOS ---
+    function getAllDecks() {
+      return [...DEFAULT_DECKS, ...appState.customDecks];
+    }
+
     function renderDeckUI() {
+      const decks = getAllDecks();
+      if (currentDeckIdx >= decks.length) currentDeckIdx = 0;
       const tabs = document.getElementById('deckSelectorTabs');
-      tabs.innerHTML = THERAPEUTIC_DECKS.map((d, idx) => `
+      tabs.innerHTML = decks.map((d, idx) => `
         <button class="sub-tab-btn ${idx === currentDeckIdx ? 'active' : ''}" onclick="selectDeck(${idx})">🃏 ${d.name}</button>
       `).join('');
 
-      const deck = THERAPEUTIC_DECKS[currentDeckIdx];
+      const deck = decks[currentDeckIdx];
+      if (currentCardIdx >= deck.cards.length) currentCardIdx = 0;
       document.getElementById('deckTitleLabel').textContent = deck.name;
       document.getElementById('deckCardQuestion').textContent = deck.cards[currentCardIdx];
       document.getElementById('deckCounterBadge').textContent = `Carta ${currentCardIdx + 1} de ${deck.cards.length}`;
@@ -2129,12 +2411,12 @@ Data da Sessão: ${dateBr}
 
     function selectDeck(idx) { currentDeckIdx = idx; currentCardIdx = 0; renderDeckUI(); }
     function nextDeckCard() {
-      const deck = THERAPEUTIC_DECKS[currentDeckIdx];
+      const deck = getAllDecks()[currentDeckIdx];
       currentCardIdx = (currentCardIdx + 1) % deck.cards.length;
       renderDeckUI();
     }
     function toggleMarkCurrentCard() {
-      const q = THERAPEUTIC_DECKS[currentDeckIdx].cards[currentCardIdx];
+      const q = getAllDecks()[currentDeckIdx].cards[currentCardIdx];
       if (markedCards.has(q)) markedCards.delete(q);
       else markedCards.add(q);
       renderDeckUI();
@@ -2142,15 +2424,47 @@ Data da Sessão: ${dateBr}
     }
     function resetDeckDraw() { currentCardIdx = 0; markedCards.clear(); renderDeckUI(); showToast('Baralho reiniciado.'); }
     function sendMarkedCardsToNotes() {
-      const list = markedCards.size > 0 ? Array.from(markedCards) : [THERAPEUTIC_DECKS[currentDeckIdx].cards[currentCardIdx]];
+      const deck = getAllDecks()[currentDeckIdx];
+      const list = markedCards.size > 0 ? Array.from(markedCards) : [deck.cards[currentCardIdx]];
       switchTab('prontuario');
       const area = document.getElementById('sessionNotesArea');
-      const block = `\n[Recurso Terapêutico — Baralho ${THERAPEUTIC_DECKS[currentDeckIdx].name}]:\n` + list.map(c => `• "${c}"`).join('\n') + '\n';
+      const block = `\n[Recurso Terapêutico — Baralho ${deck.name}]:\n` + list.map(c => `• "${c}"`).join('\n') + '\n';
       area.value = area.value.trim() ? area.value + block : block.trim();
       showToast('Cartas enviadas para as Anotações da Sessão!');
     }
 
-    // --- DOCUMENTOS INTELIGENTES ---
+    function openNewDeckModal() {
+      document.getElementById('scaleModalTitle').textContent = 'Criar Novo Baralho Terapêutico';
+      document.getElementById('scaleModalBody').innerHTML = `
+        <form onsubmit="saveCustomDeck(event)">
+          <div class="form-group">
+            <label>Nome do Baralho *</label>
+            <input type="text" id="newDeckName" placeholder="Ex.: Autocuidado na Rotina" required />
+          </div>
+          <div class="form-group">
+            <label>Perguntas / Cartas (uma por linha) *</label>
+            <textarea id="newDeckCards" style="min-height:140px;" placeholder="O que me ajuda a desacelerar hoje?&#10;Qual limite preciso reforçar esta semana?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Baralho</button>
+        </form>
+      `;
+      document.getElementById('scaleModal').classList.add('open');
+    }
+
+    function saveCustomDeck(e) {
+      e.preventDefault();
+      const name = document.getElementById('newDeckName').value.trim();
+      const cards = document.getElementById('newDeckCards').value.split('\n').map(x => x.trim()).filter(Boolean);
+      if (!name || cards.length === 0) return;
+      appState.customDecks.push({ id: 'dk_' + Date.now(), name, cards });
+      currentDeckIdx = getAllDecks().length - 1;
+      currentCardIdx = 0;
+      closeScaleModal();
+      saveState();
+      renderDeckUI();
+      showToast('Novo baralho criado!');
+    }
+
     function loadDocumentTemplate() {
       const type = document.getElementById('docTemplateSelect').value;
       const patient = appState.patients.find(p => p.id === document.getElementById('docPatientSelect').value);
@@ -2165,7 +2479,7 @@ Data da Sessão: ${dateBr}
         : `Paciente em acompanhamento psicoterapêutico regular com foco em ${patient ? patient.focus.toLowerCase() : 'saúde emocional'}.`;
 
       const scalesSummary = (patient && patient.scaleResults && patient.scaleResults.length > 0)
-        ? '\n\nInstrumentos de rastreio aplicados:\n' + patient.scaleResults.slice(0, 3).map(r => `• ${r.scaleTitle} (${r.date.split('-').reverse().join('/')}): ${r.summary}`).join('\n')
+        ? '\n\nInstrumentos aplicados:\n' + patient.scaleResults.slice(0, 3).map(r => `• ${r.scaleTitle} (${r.date.split('-').reverse().join('/')}): ${r.summary}`).join('\n')
         : '';
 
       const templates = {
@@ -2200,6 +2514,20 @@ Recomenda-se a continuidade do processo psicoterapêutico e acompanhamento integ
 
 [Cidade - UF], ${todayFormatted}.`,
 
+        laudo: `LAUDO / PARECER PSICOLÓGICO
+
+Paciente: ${patientName}${cpfText}
+Profissional: Dra. Éryda Dutra (${crpInfo})
+Finalidade / Solicitante: ${extra}
+
+1. ANÁLISE CLÍNICA E ACOMPANHAMENTO
+${recentEvolutions}${scalesSummary}
+
+2. CONSIDERAÇÕES FINAIS
+Os achados aqui descritos refletem o acompanhamento psicológico realizado até a presente data, devendo ser interpretados em conjunto com o contexto integral do(a) paciente.
+
+[Cidade - UF], ${todayFormatted}.`,
+
         encaminhamento: `ENCAMINHAMENTO PSICOLÓGICO
 
 Ao(À) Profissional / Especialidade: ${extra.includes('h') ? 'Avaliação Médica / Psiquiátrica' : extra}
@@ -2210,6 +2538,22 @@ Síntese clínica observada:
 ${recentEvolutions}${scalesSummary}
 
 Coloco-me à disposição para diálogo interdisciplinar.
+
+[Cidade - UF], ${todayFormatted}.`,
+
+        plano_seguranca: `PLANO DE CUIDADO & SEGURANÇA EMOCIONAL
+
+Paciente: ${patientName}${cpfText}
+Acompanhamento: Dra. Éryda Dutra (${crpInfo})
+
+1. Sinais de alerta precoce na rotina:
+• 
+
+2. Estratégias de regulação e autocuidado imediato:
+• 
+
+3. Rede de apoio e contatos de confiança:
+• 
 
 [Cidade - UF], ${todayFormatted}.`,
 
@@ -2238,7 +2582,6 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('docEditorArea').value = templates[type] || '';
     }
 
-    // --- FINANCEIRO ---
     function addFinanceEntry(e) {
       e.preventDefault();
       const patientId = document.getElementById('finPatientSelect').value;
@@ -2296,6 +2639,34 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('finTicketAvg').textContent = formatBRL(ticket);
       document.getElementById('finTotalCount').textContent = filtered.length;
 
+      const methods = ['Pix', 'Cartão de Crédito/Débito', 'Transferência', 'Dinheiro'];
+      const methodTotals = methods.map(m => ({
+        name: m,
+        sum: filtered.filter(f => f.method === m).reduce((s, f) => s + Number(f.amount || 0), 0)
+      }));
+      const maxM = Math.max(1, ...methodTotals.map(x => x.sum));
+      document.getElementById('paymentMethodChart').innerHTML = methodTotals.map(x => `
+        <div class="bar-row">
+          <div class="bar-label">${x.name}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.sum / maxM) * 100)}%"></div></div>
+          <div class="bar-val">${formatBRL(x.sum)}</div>
+        </div>
+      `).join('');
+
+      const maxS = Math.max(1, totalPaid, totalPending);
+      document.getElementById('statusCompositionChart').innerHTML = `
+        <div class="bar-row">
+          <div class="bar-label">Recebido (Pago)</div>
+          <div class="bar-track"><div class="bar-fill sage" style="width:${Math.round((totalPaid / maxS) * 100)}%"></div></div>
+          <div class="bar-val">${formatBRL(totalPaid)}</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">A Receber</div>
+          <div class="bar-track"><div class="bar-fill gold" style="width:${Math.round((totalPending / maxS) * 100)}%"></div></div>
+          <div class="bar-val">${formatBRL(totalPending)}</div>
+        </div>
+      `;
+
       const listEl = document.getElementById('financeList');
       if (filtered.length === 0) {
         listEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum lançamento encontrado.</p>';
@@ -2321,7 +2692,113 @@ Para maior clareza, firmo o presente recibo.
       }).join('');
     }
 
-    // --- IMPRESSÃO & BACKUP ---
+    function loadMarketingUI() {
+      const m = appState.marketing || {};
+      document.getElementById('mktHeadline').value = m.headline || '';
+      document.getElementById('mktInstagram').value = m.instagram || '';
+      document.getElementById('mktWhatsapp').value = m.whatsapp || '';
+      document.getElementById('mktBookingUrl').value = m.bookingUrl || '';
+      document.getElementById('mktOtherLink').value = m.otherLink || '';
+      document.getElementById('mktWelcomeMsg').value = m.welcomeMsg || '';
+      document.getElementById('mktClicks').value = m.clicks ?? 0;
+      document.getElementById('mktIgLeads').value = m.igLeads ?? 0;
+      document.getElementById('mktBookings').value = m.bookings ?? 0;
+      document.getElementById('mktPosts').value = m.posts ?? 0;
+      renderMarketingCharts();
+    }
+
+    function saveMarketingProfile() {
+      appState.marketing = {
+        headline: document.getElementById('mktHeadline').value.trim(),
+        instagram: document.getElementById('mktInstagram').value.trim(),
+        whatsapp: document.getElementById('mktWhatsapp').value.trim(),
+        bookingUrl: document.getElementById('mktBookingUrl').value.trim(),
+        otherLink: document.getElementById('mktOtherLink').value.trim(),
+        welcomeMsg: document.getElementById('mktWelcomeMsg').value.trim(),
+        clicks: Number(document.getElementById('mktClicks').value) || 0,
+        igLeads: Number(document.getElementById('mktIgLeads').value) || 0,
+        bookings: Number(document.getElementById('mktBookings').value) || 0,
+        posts: Number(document.getElementById('mktPosts').value) || 0
+      };
+      saveState();
+      renderMarketingCharts();
+      showToast('Configurações de marketing salvas!');
+    }
+
+    function renderMarketingCharts() {
+      const clicks = Number(document.getElementById('mktClicks')?.value) || 0;
+      const leads = Number(document.getElementById('mktIgLeads')?.value) || 0;
+      const bookings = Number(document.getElementById('mktBookings')?.value) || 0;
+      const posts = Number(document.getElementById('mktPosts')?.value) || 0;
+      const maxVal = Math.max(1, clicks, leads, bookings, posts);
+
+      document.getElementById('marketingFunnelChart').innerHTML = `
+        <div class="bar-row">
+          <div class="bar-label">Cliques / Visitas</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((clicks / maxVal) * 100)}%"></div></div>
+          <div class="bar-val">${clicks}</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Leads Instagram</div>
+          <div class="bar-track"><div class="bar-fill gold" style="width:${Math.round((leads / maxVal) * 100)}%"></div></div>
+          <div class="bar-val">${leads}</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Sessões Marcadas</div>
+          <div class="bar-track"><div class="bar-fill sage" style="width:${Math.round((bookings / maxVal) * 100)}%"></div></div>
+          <div class="bar-val">${bookings}</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Posts Publicados</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((posts / maxVal) * 100)}%"></div></div>
+          <div class="bar-val">${posts}</div>
+        </div>
+      `;
+    }
+
+    function copyBioCard() {
+      const m = appState.marketing;
+      let txt = `✨ DRA. ÉRYDA DUTRA ${appState.crp ? '• ' + appState.crp : ''}\n${m.headline}\n\n${m.welcomeMsg}\n\n`;
+      if (m.instagram) txt += `📸 Instagram: ${m.instagram}\n`;
+      if (m.whatsapp) txt += `💬 WhatsApp: ${m.whatsapp}\n`;
+      if (m.bookingUrl) txt += `📅 Agendamento: ${m.bookingUrl}\n`;
+      if (m.otherLink) txt += `🔗 Link extra: ${m.otherLink}\n`;
+      navigator.clipboard?.writeText(txt);
+      showToast('Cartão de apresentação copiado!');
+    }
+
+    function openPublicBioPreview() {
+      const m = appState.marketing;
+      document.getElementById('scaleModalTitle').textContent = 'Cartão Profissional — Dra. Éryda Dutra';
+      document.getElementById('scaleModalBody').innerHTML = `
+        <div style="text-align:center; padding:14px; background:#FAF6F0; border-radius:14px; border:1px solid var(--border);">
+          <img src="${appState.avatar || DEFAULT_AVATAR}" style="width:76px; height:76px; border-radius:50%; border:2px solid var(--bordo); object-fit:cover;" />
+          <h3 class="serif" style="font-size:1.6rem; color:var(--bordo); margin-top:8px;">Dra. Éryda Dutra</h3>
+          <div style="font-size:0.84rem; color:var(--text-muted);">${m.headline || 'Psicologia Clínica'} ${appState.crp ? '• ' + appState.crp : ''}</div>
+          <p style="font-size:0.88rem; margin:14px 0; line-height:1.6;">${m.welcomeMsg || ''}</p>
+          <div style="display:flex; flex-direction:column; gap:8px; max-width:340px; margin:0 auto;">
+            ${m.instagram ? `<span class="badge badge-bordo" style="padding:8px;">Instagram: ${m.instagram}</span>` : ''}
+            ${m.whatsapp ? `<span class="badge badge-sage" style="padding:8px;">WhatsApp: ${m.whatsapp}</span>` : ''}
+            ${m.bookingUrl ? `<a href="${m.bookingUrl}" target="_blank" class="btn btn-primary">Agendar Atendimento</a>` : ''}
+            ${m.otherLink ? `<a href="${m.otherLink}" target="_blank" class="btn btn-outline">Acessar Perfil / Conteúdo</a>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById('scaleModal').classList.add('open');
+    }
+
+    function generatePostDraft() {
+      const topic = document.getElementById('mktTopicSelect').value;
+      const drafts = {
+        limites: `Estabelecer limites não é frieza nem egoísmo — é uma forma de cuidar da sua saúde emocional e preservar vínculos mais honestos.\n\nMuitas vezes, dizer "sim" para tudo gera exaustão silenciosa. Reconhecer o que cabe na sua rotina e o que precisa de pausa faz parte do processo de autocuidado.\n\nComo está o seu espaço de respiro nesta semana? ✨\n\n#PsicologiaClinica #SaudeMental #LimitesSaudaveis #Autocuidado`,
+        ansiedade: `A ansiedade costuma falar alto quando tentamos controlar o futuro inteiro de uma só vez.\n\nObservar o que está realmente ao seu alcance hoje — e dar um passo pequeno de cada vez — ajuda a reduzir a sobrecarga mental.\n\nSe você sente que o cansaço e a preocupação têm pesado demais, buscar acompanhamento psicológico é um passo legítimo de cuidado.\n\n#SaudeEmocional #Ansiedade #Psicoterapia`,
+        descanso: `Descanso também é necessidade básica — não apenas recompensa depois de esgotar todas as energias.\n\nRespeitar pausas permite que a mente se reorganize e que o corpo recupere o fôlego.\n\nQual pequeno gesto de cuidado você pode se permitir hoje?\n\n#Descanso #BemEstar #Psicologia`,
+        terapia: `A primeira sessão de psicoterapia é um espaço de acolhimento, escuta sem julgamentos e construção conjunta.\n\nVocê não precisa chegar com tudo organizado ou saber explicar exatamente por onde começar — o processo acontece no seu tempo.\n\n#Psicoterapia #CuidadoEmocional #PsicologiaClinica`
+      };
+      document.getElementById('mktPostDraft').value = drafts[topic] || '';
+      showToast('Rascunho educativo gerado!');
+    }
+
     function triggerCleanPrint(title, body) {
       document.getElementById('a4CrpText').textContent = appState.crp || 'Psicóloga Clínica';
       document.getElementById('a4FooterCrp').textContent = appState.crp ? 'Psicóloga Clínica • ' + appState.crp : 'Psicóloga Clínica';
@@ -2398,7 +2875,6 @@ Para maior clareza, firmo o presente recibo.
       }
     }
 
-    // --- ATUALIZAÇÃO GERAL ---
     function refreshUI() {
       document.getElementById('sidebarAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
       document.getElementById('mobileAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
@@ -2468,7 +2944,7 @@ Para maior clareza, firmo o presente recibo.
         <div class="list-item">
           <div style="flex:1; min-width:190px;">
             <div style="font-weight:700; color:var(--bordo);">${p.name}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${p.phone ? '📱 ' + p.phone + ' &bull; ' : ''}<span class="badge badge-bordo">${p.focus}</span></div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${p.phone ? '📱 ' + p.phone + ' &bull; ' : ''}<span class="badge badge-bordo">${p.focus}</span> ${p.plan ? `<span class="badge badge-gold">${p.plan}</span>` : ''}</div>
             ${p.notes ? `<div style="font-size:0.8rem; margin-top:4px;">${p.notes}</div>` : ''}
           </div>
           <div style="display:flex; gap:6px;">
@@ -2521,6 +2997,7 @@ Para maior clareza, firmo o presente recibo.
       loadDocumentTemplate();
       renderScalesCatalog();
       renderDeckUI();
+      loadMarketingUI();
     });
   </script>
 </body>
