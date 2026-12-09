@@ -183,6 +183,7 @@
     }
     .sub-tab-btn.active { background: var(--bordo); color: #fff; border-color: var(--bordo); }
 
+    /* Gráficos simples em CSS */
     .bar-chart { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
     .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
     .bar-label { width: 120px; font-weight: 600; color: var(--text-main); flex-shrink: 0; }
@@ -192,6 +193,7 @@
     .bar-fill.gold { background: var(--gold); }
     .bar-val { width: 88px; text-align: right; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
 
+    /* Calendário Mensal */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .cal-head { text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
     .cal-day {
@@ -203,6 +205,7 @@
     .cal-day.selected { background: var(--gold-soft); border-color: var(--gold); }
     .cal-dot { font-size: 0.68rem; background: var(--sage); color: #fff; border-radius: 6px; padding: 1px 5px; text-align: center; }
 
+    /* Captação & SmartNotes */
     .voice-panel {
       background: var(--bordo-soft); border: 1px solid rgba(92, 29, 46, 0.18);
       border-radius: 14px; padding: 16px; margin-bottom: 14px;
@@ -241,6 +244,7 @@
     .transcript-segment { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
     .transcript-segment:last-child { border-bottom: none; }
 
+    /* Baralhos */
     .deck-card-ui {
       background: linear-gradient(155deg, #FFFDF9 0%, #F5ECE0 100%);
       border: 2px solid var(--bordo); border-radius: 18px;
@@ -248,6 +252,7 @@
       text-align: center; box-shadow: 0 10px 26px rgba(92, 29, 46, 0.12);
     }
 
+    /* Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(42, 30, 33, 0.58);
       z-index: 80; align-items: center; justify-content: center; padding: 16px;
@@ -259,12 +264,14 @@
       box-shadow: 0 18px 40px rgba(0,0,0,0.22);
     }
 
+    /* Carta Presente */
     .gift-card {
       background: linear-gradient(145deg, #FFFDF9 0%, #F7EFE5 100%);
       border: 2px solid var(--bordo); border-radius: 20px; padding: 30px;
       max-width: 680px; margin: 0 auto; box-shadow: 0 12px 32px rgba(92, 29, 46, 0.1);
     }
 
+    /* Impressão A4 */
     #print-sheet-wrapper { display: none; }
     .clean-mode-bar {
       display: none; background: var(--bordo); color: #fff; padding: 12px 20px;
@@ -322,6 +329,7 @@
 </head>
 <body>
 
+  <!-- Barra de Impressão A4 -->
   <div class="clean-mode-bar" id="cleanModeBar">
     <span>📄 <strong>Folha Timbrada A4</strong> — Use <strong>Ctrl + P</strong> (ou Compartilhar &gt; Imprimir) para salvar em PDF.</span>
     <div style="display:flex; gap:8px;">
@@ -350,6 +358,7 @@
     </div>
   </div>
 
+  <!-- Topbar Mobile -->
   <div class="topbar-mobile">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="avatar-circle" style="width:38px; height:38px; border-width:2px;" onclick="document.getElementById('avatarInput').click()">
@@ -667,7 +676,7 @@
         </div>
       </section>
 
-      <!-- 4. ESCALAS & TEMAS CLÍNICOS -->
+      <!-- 4. ESCALAS & TEMAS CLÍNICOS (CORPORA + SINTRÓPIA) -->
       <section id="tab-instrumentos" class="tab-section">
         <div class="page-header">
           <div>
@@ -1077,7 +1086,7 @@ Sâmia ✨</div>
     </div>
   </div>
 
-  <!-- Modal Genérico -->
+  <!-- Modal Genérico (Escalas / Novo Formulário / Novo Baralho / Bio) -->
   <div class="modal-backdrop" id="scaleModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
@@ -1119,6 +1128,7 @@ Sâmia ✨</div>
     const STORAGE_KEY = 'consultorio_eryda_dutra_v7';
     const todayIso = new Date().toISOString().split('T')[0];
 
+    // Biblioteca ampliada de instrumentos clínicos e roteiros por área da psicologia
     const BUILTIN_SCALES = [
       {
         id: 'rastreio_ansiedade',
@@ -1537,6 +1547,7 @@ Sâmia ✨</div>
       showToast(appState.pin ? 'PIN de segurança ativado!' : 'PIN removido.');
     }
 
+    // --- CALENDÁRIO & AGENDA ---
     function changeCalMonth(delta) {
       calViewDate.setMonth(calViewDate.getMonth() + delta);
       renderCalendar();
@@ -1636,6 +1647,7 @@ Sâmia ✨</div>
       renderPatientHistory();
     }
 
+    // --- PACIENTES ---
     function addPatient(e) {
       e.preventDefault();
       const name = document.getElementById('patName').value.trim();
@@ -1667,6 +1679,9 @@ Sâmia ✨</div>
       showToast('Paciente removido.');
     }
 
+    // =========================================================================
+    // CAPTAÇÃO DE VOZ COM DETECÇÃO INTELIGENTE DE TURNOS & SMARTNOTES
+    // =========================================================================
     let recognition = null;
     let isRecording = false;
     let currentSpeaker = 'Dra. Éryda';
@@ -1707,8 +1722,12 @@ Sâmia ✨</div>
     function inferSpeakerFromUtterance(text, fallbackSpeaker) {
       const t = (text || '').trim().toLowerCase();
       if (!t) return fallbackSpeaker;
+
+      // Perguntas, intervenções ou direcionamentos costumam ser da psicóloga
       const psiStarts = /^(como|o que|qual|quais|por que|porque|quando|onde|você|voce|lembra|tenta|vamos|e aí|e ai|como você|como voce|o que você|o que voce)/;
+      // Relatos pessoais em 1ª pessoa costumam ser do paciente
       const pacStarts = /^(eu |hoje eu|eu tô|eu to|eu estou|eu sinto|eu acho|eu fico|eu não|eu nao|não tô|nao to|não consigo|nao consigo|minha |meu |no trabalho|na faculdade|em casa)/;
+
       if (t.endsWith('?') || psiStarts.test(t)) return 'Dra. Éryda';
       if (pacStarts.test(t)) return 'Paciente';
       return fallbackSpeaker;
@@ -1762,6 +1781,7 @@ Sâmia ✨</div>
         document.getElementById('sessionTimerDisplay').textContent = formatHms(elapsedSeconds);
       }, 1000);
 
+      // Se houver pausa >= 3.2s após fala acumulada, fecha o bloco e alterna turno sugerido
       silenceCheckInterval = setInterval(() => {
         if (!isRecording) return;
         const autoTurn = document.getElementById('autoTurnToggle')?.checked;
@@ -1940,6 +1960,7 @@ Sâmia ✨</div>
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'a pessoa atendida';
       const depth = document.getElementById('synthesisDepth').value;
+
       const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
 
       const detectedThemes = [];
@@ -2209,6 +2230,7 @@ Data da Sessão: ${dateBr}
       }
     }
 
+    // --- ESCALAS & RASTREIOS ---
     function setScaleCategory(cat, btn) {
       activeScaleCategory = cat;
       document.querySelectorAll('#scaleCategoryFilters .sub-tab-btn').forEach(b => b.classList.remove('active'));
@@ -2389,6 +2411,7 @@ Data da Sessão: ${dateBr}
       `).join('');
     }
 
+    // --- BARALHOS TERAPÊUTICOS ---
     function getAllDecks() {
       return [...DEFAULT_DECKS, ...appState.customDecks];
     }
@@ -2465,6 +2488,7 @@ Data da Sessão: ${dateBr}
       showToast('Novo baralho criado!');
     }
 
+    // --- DOCUMENTOS INTELIGENTES ---
     function loadDocumentTemplate() {
       const type = document.getElementById('docTemplateSelect').value;
       const patient = appState.patients.find(p => p.id === document.getElementById('docPatientSelect').value);
@@ -2582,6 +2606,7 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('docEditorArea').value = templates[type] || '';
     }
 
+    // --- FINANCEIRO & DASHBOARDS ---
     function addFinanceEntry(e) {
       e.preventDefault();
       const patientId = document.getElementById('finPatientSelect').value;
@@ -2639,6 +2664,7 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('finTicketAvg').textContent = formatBRL(ticket);
       document.getElementById('finTotalCount').textContent = filtered.length;
 
+      // Dashboard 1: Formas de pagamento
       const methods = ['Pix', 'Cartão de Crédito/Débito', 'Transferência', 'Dinheiro'];
       const methodTotals = methods.map(m => ({
         name: m,
@@ -2653,6 +2679,7 @@ Para maior clareza, firmo o presente recibo.
         </div>
       `).join('');
 
+      // Dashboard 2: Realizado vs Pendente
       const maxS = Math.max(1, totalPaid, totalPending);
       document.getElementById('statusCompositionChart').innerHTML = `
         <div class="bar-row">
@@ -2692,6 +2719,7 @@ Para maior clareza, firmo o presente recibo.
       }).join('');
     }
 
+    // --- MARKETING, BIO & REDES SOCIAIS ---
     function loadMarketingUI() {
       const m = appState.marketing || {};
       document.getElementById('mktHeadline').value = m.headline || '';
@@ -2799,6 +2827,7 @@ Para maior clareza, firmo o presente recibo.
       showToast('Rascunho educativo gerado!');
     }
 
+    // --- IMPRESSÃO & BACKUP ---
     function triggerCleanPrint(title, body) {
       document.getElementById('a4CrpText').textContent = appState.crp || 'Psicóloga Clínica';
       document.getElementById('a4FooterCrp').textContent = appState.crp ? 'Psicóloga Clínica • ' + appState.crp : 'Psicóloga Clínica';
@@ -2875,6 +2904,7 @@ Para maior clareza, firmo o presente recibo.
       }
     }
 
+    // --- ATUALIZAÇÃO GERAL ---
     function refreshUI() {
       document.getElementById('sidebarAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
       document.getElementById('mobileAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
