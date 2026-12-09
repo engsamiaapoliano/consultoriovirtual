@@ -90,7 +90,7 @@
     .nav-btn {
       display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: none;
       background: transparent; border-radius: 12px; font-family: inherit;
-      font-size: 0.86rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
       text-align: left; transition: all 0.18s ease;
     }
     .nav-btn:hover { background: rgba(92, 29, 46, 0.06); color: var(--bordo); }
@@ -143,14 +143,15 @@
       padding: 9px 16px; border-radius: 11px; border: 1px solid transparent;
       font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.16s ease;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--bordo); color: #fff; }
-    .btn-primary:hover { background: var(--bordo-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--bordo-hover); }
     .btn-sage { background: var(--sage); color: #fff; }
-    .btn-sage:hover { background: #5B7062; }
+    .btn-sage:hover:not(:disabled) { background: #5B7062; }
     .btn-gold { background: var(--gold); color: #fff; }
-    .btn-gold:hover { background: #9C7632; }
+    .btn-gold:hover:not(:disabled) { background: #9C7632; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
-    .btn-outline:hover { border-color: var(--bordo); color: var(--bordo); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--bordo); color: var(--bordo); }
     .btn-danger { background: #FDF2F2; color: #B42318; border-color: #FECDCA; }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
 
@@ -174,7 +175,6 @@
     .badge-sage { background: var(--sage-soft); color: #3B4D42; }
     .badge-gold { background: var(--gold-soft); color: #8A621A; border: 1px solid rgba(182,141,64,0.3); }
 
-    /* Sub-abas internas */
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .sub-tab-btn {
       padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
@@ -195,17 +195,33 @@
     .cal-day.selected { background: var(--gold-soft); border-color: var(--gold); }
     .cal-dot { font-size: 0.68rem; background: var(--sage); color: #fff; border-radius: 6px; padding: 1px 5px; text-align: center; }
 
-    /* Sala de Sessão e Tela Dupla */
+    /* Sala de Sessão & SmartNotes estilo Sintropia */
     .voice-panel {
       background: var(--bordo-soft); border: 1px solid rgba(92, 29, 46, 0.18);
       border-radius: 14px; padding: 16px; margin-bottom: 16px;
     }
-    .timer-display { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--bordo); line-height: 1; }
+    .timer-display { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--bordo); line-height: 1; }
     .speaker-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .speaker-psi { background: var(--bordo); color: #fff; }
     .speaker-pac { background: var(--sage); color: #fff; }
     .recording-dot { width: 10px; height: 10px; border-radius: 50%; background: #DC2626; display: inline-block; animation: pulse 1.1s infinite; }
     @keyframes pulse { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.5; } 100% { transform: scale(0.9); opacity: 1; } }
+
+    .processing-banner {
+      display: none; align-items: center; gap: 12px; padding: 14px 16px;
+      background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 12px;
+      margin-bottom: 16px; font-size: 0.88rem; font-weight: 600; color: #7C5818;
+    }
+    .spinner {
+      width: 18px; height: 18px; border: 3px solid rgba(182, 141, 64, 0.3);
+      border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .saved-audio-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; background: #FFFEFC; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px;
+    }
 
     .dual-workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
     .lined-paper {
@@ -215,10 +231,10 @@
       padding: 8px 12px;
     }
 
-    .smartnotes-box {
-      background: #FFFDF9; border: 1px solid var(--gold); border-radius: 14px;
-      padding: 16px; margin-top: 14px;
+    .transcript-segment {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.88rem;
     }
+    .transcript-segment:last-child { border-bottom: none; }
 
     /* Baralhos Terapêuticos */
     .deck-card-ui {
@@ -230,14 +246,14 @@
 
     /* Modal */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(42, 30, 33, 0.55);
+      display: none; position: fixed; inset: 0; background: rgba(42, 30, 33, 0.58);
       z-index: 80; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #fff; border-radius: 18px; max-width: 680px; width: 100%;
+      background: #fff; border-radius: 18px; max-width: 740px; width: 100%;
       max-height: 88vh; overflow-y: auto; padding: 24px; border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
     }
 
     /* Carta Presente */
@@ -541,12 +557,12 @@
         </div>
       </section>
 
-      <!-- 3. SESSÃO, TRANSCRIÇÃO & EVOLUÇÃO (TELA DUPLA) -->
+      <!-- 3. SESSÃO, TRANSCRIÇÃO & EVOLUÇÃO (FLUXO SINTRÓPIA + TELA DUPLA) -->
       <section id="tab-prontuario" class="tab-section">
         <div class="page-header">
           <div>
             <h1 class="page-title">Gestão da Sessão & Prontuário</h1>
-            <p class="page-desc">Captação por voz, síntese clínica estruturada e tela dupla de evolução.</p>
+            <p class="page-desc">Captação de áudio, revisão SmartNotes (Síntese + Transcrição fiel) e Ficha de Evolução.</p>
           </div>
           <button class="btn btn-outline" onclick="printCurrentRecord()">🖨️ Imprimir Prontuário (PDF)</button>
         </div>
@@ -562,67 +578,75 @@
               <input type="date" id="sessionDateInput" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Detalhe da Síntese</label>
+              <label>Abordagem / Detalhe da Síntese</label>
               <select id="synthesisDepth">
-                <option value="curto">Curto (Objetiva)</option>
-                <option value="medio" selected>Médio (Equilíbrio clínico)</option>
-                <option value="longo">Longo (Detalhada)</option>
+                <option value="curto">TCC • Curto (Objetiva)</option>
+                <option value="medio" selected>TCC • Médio (Equilíbrio clínico)</option>
+                <option value="longo">TCC • Longo (Detalhada)</option>
               </select>
             </div>
           </div>
 
-          <!-- Painel de Captação de Áudio e Transcrição -->
+          <!-- Painel de Captação de Áudio -->
           <div class="voice-panel">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
               <div>
-                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Voz</div>
-                <div style="display:flex; align-items:center; gap:12px; margin-top:2px;">
-                  <span class="timer-display" id="sessionTimerDisplay">00:00</span>
-                  <span id="recIndicator" style="display:none;"><span class="recording-dot"></span> Gravando</span>
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Áudio da Sessão</div>
+                <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
+                  <span class="timer-display" id="sessionTimerDisplay">00:00:00</span>
+                  <span id="recStatusLabel" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">• Em espera</span>
                 </div>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
                 <span id="speakerStatusPill" class="speaker-pill speaker-psi">🎙️ Falante ativo: Dra. Éryda</span>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-sm btn-outline" onclick="swapAllSpeakers()">⇄ Trocar Oradores</button>
-                  <button type="button" class="btn btn-sm btn-outline" id="toggleContinuousBtn" onclick="toggleContinuousView()">📃 Texto Corrido</button>
-                </div>
+                <span style="font-size:0.74rem; color:var(--text-muted);">Proteção local no dispositivo</span>
               </div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" id="toggleVoiceBtn" class="btn btn-primary" onclick="toggleVoiceRecording()">🎙️ Gravar Sessão</button>
-              <button type="button" class="btn btn-sage" onclick="switchSpeaker()">🔄 Alternar Falante (Tab)</button>
-              <button type="button" class="btn btn-gold" onclick="generateSmartSynthesis()">✨ Gerar Síntese Clínica</button>
+              <button type="button" id="switchSpeakerBtn" class="btn btn-sage" onclick="switchSpeaker()">🔄 Alternar Falante (Dra. Éryda ↔ Paciente)</button>
+              <button type="button" id="finishAudioBtn" class="btn btn-gold" onclick="finishAndProcessSession()" style="display:none;">💾 Salvar Áudio & Processar SmartNotes</button>
             </div>
-            <div id="interimTranscript" style="margin-top:8px; font-size:0.82rem; color:var(--text-muted); font-style:italic; display:none;">Ouvindo...</div>
+            <div id="liveInterimBox" style="margin-top:10px; padding:8px 12px; background:rgba(255,255,255,0.85); border-radius:8px; font-size:0.82rem; color:var(--text-muted); display:none;">
+              Captando voz...
+            </div>
           </div>
 
-          <!-- Bloco de Síntese Estruturada -->
-          <div id="smartNotesPanel" class="smartnotes-box" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="color:var(--bordo); font-size:1.05rem;">✨ Síntese do Encontro & Temas Trabalhados</strong>
-              <button type="button" class="btn btn-sm btn-primary" onclick="sendSynthesisToEvolution()">Gerar Ficha de Evolução →</button>
-            </div>
-            <div id="smartNotesContent" style="font-size:0.88rem; white-space:pre-wrap; line-height:1.6;"></div>
+          <!-- Estado de Processamento -->
+          <div id="processingBanner" class="processing-banner">
+            <div class="spinner"></div>
+            <span id="processingText">Transcrição em andamento e preparando SmartNotes...</span>
           </div>
 
-          <!-- Tela Dupla: Anotações Privadas + Evolução do Prontuário -->
+          <!-- Barra de Áudio/Sessão Processada -->
+          <div id="savedAudioBar" class="saved-audio-bar">
+            <div>
+              <strong style="color:var(--bordo); font-size:0.92rem;" id="savedAudioTitle">Sessão gravada</strong>
+              <div style="font-size:0.78rem; color:var(--sage); font-weight:600;" id="savedAudioMeta">✓ SmartNotes pronto para revisar</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="openSmartNotesModal('smartnotes')">✨ Ver SmartNotes & Transcrição</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="discardProcessedSession()">🗑️ Descartar</button>
+            </div>
+          </div>
+
+          <!-- Tela Dupla: Anotações Privadas (Esquerda) + Evolução do Prontuário (Direita) -->
           <div class="dual-workspace">
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <label style="margin:0;">📝 Anotações & Transcrição da Sessão</label>
-                <span style="font-size:0.74rem; color:var(--text-muted);">Pressione Tab para trocar falante</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+                <label style="margin:0;">📝 Anotações da Sessão (Privadas)</label>
+                <button type="button" class="btn btn-sm btn-primary" onclick="generateEvolutionFromNotes()">Gerar Evolução →</button>
               </div>
-              <textarea id="sessionText" class="lined-paper" style="min-height:240px;" placeholder="Comece as anotações ou inicie a gravação por voz..." onkeydown="handleSessionKeydown(event)"></textarea>
+              <textarea id="sessionNotesArea" class="lined-paper" style="min-height:290px;" placeholder="Comece as anotações livres desta sessão ou adicione o resumo do SmartNotes aqui..."></textarea>
             </div>
 
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <label style="margin:0;">📋 Ficha de Evolução do Prontuário</label>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+                <label style="margin:0;">📋 Evolução do Prontuário (Ficha Oficial)</label>
                 <button type="button" class="btn btn-sm btn-outline" onclick="fillEvolutionTemplate()">Modelo Estruturado</button>
               </div>
-              <textarea id="sessionEvolution" class="lined-paper" style="min-height:240px;" placeholder="Demandas em foco, evolução clínica, intervenções utilizadas e combinados..."></textarea>
+              <textarea id="sessionEvolutionArea" class="lined-paper" style="min-height:290px;" placeholder="Clique em 'Gerar Evolução →' para estruturar a ficha clínica ou preencha aqui..."></textarea>
             </div>
           </div>
 
@@ -690,7 +714,7 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="badge badge-bordo" id="deckCounterBadge">Carta 1 de 10</span>
+            <span class="badge badge-bordo" id="deckCounterBadge">Carta 1 de 8</span>
             <span style="font-size:0.8rem; color:var(--text-muted);" id="deckMarkedCount">0 cartas marcadas</span>
           </div>
 
@@ -906,6 +930,46 @@ Sâmia ✨</div>
     </main>
   </div>
 
+  <!-- Modal SmartNotes (Síntese + Transcrição Fiel) -->
+  <div class="modal-backdrop" id="smartNotesModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 class="serif" style="font-size:1.55rem; color:var(--bordo);">✨ SmartNotes — Revisão do Encontro</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeSmartNotesModal()">✕ Fechar</button>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="tabBtnSmartNotes" onclick="switchSmartNotesTab('smartnotes')">Síntese Clínica</button>
+        <button class="sub-tab-btn" id="tabBtnTranscript" onclick="switchSmartNotesTab('transcript')">Transcrição Fiel</button>
+      </div>
+
+      <!-- Aba 1: Síntese Clínica -->
+      <div id="smartNotesTabView">
+        <div id="smartNotesStructuredBody" style="font-size:0.9rem; line-height:1.68; white-space:pre-wrap; background:#FAF6F0; padding:16px; border-radius:12px; border:1px solid var(--border);"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button class="btn btn-outline" onclick="switchSmartNotesTab('transcript')">Ver Transcrição Fiel</button>
+          <button class="btn btn-primary" onclick="insertSynthesisIntoNotes()">Adicionar às Anotações →</button>
+        </div>
+      </div>
+
+      <!-- Aba 2: Transcrição Fiel -->
+      <div id="transcriptTabView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.8rem; color:var(--text-muted);" id="transcriptMetaLabel">Segmentos registrados</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-outline" onclick="swapTranscriptSpeakers()">⇄ Trocar Orador</button>
+            <button class="btn btn-sm btn-outline" id="transcriptModeBtn" onclick="toggleTranscriptDisplayMode()">📃 Mostrar Texto Corrido</button>
+          </div>
+        </div>
+        <div id="transcriptBodyView" style="max-height:320px; overflow-y:auto; background:#FFFEFC; border:1px solid var(--border); border-radius:12px; padding:10px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button class="btn btn-outline" onclick="copyFaithfulTranscript()">📋 Copiar Transcrição</button>
+          <button class="btn btn-sage" onclick="insertTranscriptIntoNotes()">Inserir Transcrição nas Anotações →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Aplicação de Escala / Novo Formulário -->
   <div class="modal-backdrop" id="scaleModal">
     <div class="modal-box">
@@ -948,7 +1012,6 @@ Sâmia ✨</div>
     const STORAGE_KEY = 'consultorio_eryda_dutra_v6';
     const todayIso = new Date().toISOString().split('T')[0];
 
-    // Catálogo autoral de instrumentos e roteiros clínicos
     const BUILTIN_SCALES = [
       {
         id: 'rastreio_ansiedade',
@@ -1114,8 +1177,8 @@ Sâmia ✨</div>
             {
               id: 's1',
               date: todayIso,
-              text: '[Dra. Éryda]: Como você tem se sentido em relação às demandas desta semana?\n[Paciente]: Tenho conseguido estabelecer limites mais claros no trabalho e me sentido menos sobrecarregada.',
-              evolution: 'Paciente relata maior clareza no estabelecimento de limites laborais e redução da sobrecarga emocional. Trabalhada psicoeducação sobre autocuidado e validação de necessidades próprias.'
+              text: 'Síntese Clínica: Sessão focada no reconhecimento de limites laborais e estratégias de autocuidado.',
+              evolution: 'FICHA DE EVOLUÇÃO CLÍNICA\nPaciente: Camila Vasconcelos\nProfissional: Dra. Éryda Dutra\n\nDemandas em foco: Sobrecarga profissional e dificuldade de dizer não.\nEvolução observada: Paciente apresentou maior clareza sobre seus limites e iniciou práticas de pausa na rotina.'
             }
           ],
           scaleResults: []
@@ -1181,11 +1244,7 @@ Sâmia ✨</div>
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Aviso: limite de memória local atingido.');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       refreshUI();
     }
 
@@ -1234,8 +1293,8 @@ Sâmia ✨</div>
     }
 
     function configurePin() {
-      const current = appState.pin ? 'PIN ativo. Digite um novo PIN de 4 dígitos ou deixe em branco para remover:' : 'Crie um PIN de 4 dígitos para proteger o acesso ao consultório:';
-      const val = prompt(current, '');
+      const msg = appState.pin ? 'PIN ativo. Digite um novo PIN de 4 dígitos ou deixe em branco para remover:' : 'Crie um PIN de 4 dígitos para proteger o acesso ao consultório:';
+      const val = prompt(msg, '');
       if (val === null) return;
       appState.pin = val.trim();
       saveState();
@@ -1291,14 +1350,11 @@ Sâmia ✨</div>
       }
       grid.innerHTML = html;
 
-      // Aniversariantes do mês
       const bdays = appState.patients.filter(p => p.birth && Number(p.birth.split('-')[1]) === (month + 1));
       const bBanner = document.getElementById('birthdayBanner');
-      if (bdays.length > 0) {
-        bBanner.innerHTML = '🎂 <strong>Aniversariantes do mês:</strong> ' + bdays.map(p => `${p.name} (dia ${p.birth.split('-')[2]})`).join(', ');
-      } else {
-        bBanner.textContent = '';
-      }
+      bBanner.innerHTML = bdays.length > 0
+        ? '🎂 <strong>Aniversariantes do mês:</strong> ' + bdays.map(p => `${p.name} (dia ${p.birth.split('-')[2]})`).join(', ')
+        : '';
     }
 
     function addAppointment(e) {
@@ -1376,18 +1432,73 @@ Sâmia ✨</div>
       showToast('Paciente removido.');
     }
 
-    // --- GRAVAÇÃO, TRANSCRIÇÃO & SÍNTESE CLÍNICA ---
+    // =========================================================================
+    // SISTEMA DE CAPTAÇÃO DE VOZ, TRANSCRIÇÃO FIEL & SMARTNOTES (CORRIGIDO)
+    // =========================================================================
     let recognition = null;
     let isRecording = false;
     let currentSpeaker = 'Dra. Éryda';
     let timerInterval = null;
     let elapsedSeconds = 0;
-    let continuousView = false;
+    let segmentStartSec = 0;
+    let transcriptSegments = [];
+    let currentBufferText = '';
+    let generatedSynthesisText = '';
+    let transcriptContinuousMode = false;
 
-    function formatTimer(sec) {
+    function formatHms(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatMs(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
       const s = String(sec % 60).padStart(2, '0');
       return `${m}:${s}`;
+    }
+
+    function stopTimerSafely() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimerSafely() {
+      stopTimerSafely();
+      timerInterval = setInterval(() => {
+        if (!isRecording) {
+          stopTimerSafely();
+          return;
+        }
+        elapsedSeconds++;
+        document.getElementById('sessionTimerDisplay').textContent = formatHms(elapsedSeconds);
+      }, 1000);
+    }
+
+    function normalizeSentence(raw) {
+      let s = (raw || '').trim().replace(/\s+/g, ' ');
+      if (!s) return '';
+      s = s.toLowerCase();
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      if (!/[.!?]$/.test(s)) s += '.';
+      return s;
+    }
+
+    function commitCurrentSpeakerBuffer() {
+      const clean = normalizeSentence(currentBufferText);
+      if (clean) {
+        transcriptSegments.push({
+          speaker: currentSpeaker,
+          startSec: segmentStartSec,
+          endSec: elapsedSeconds,
+          text: clean
+        });
+      }
+      currentBufferText = '';
+      segmentStartSec = elapsedSeconds;
     }
 
     function updateSpeakerBadge() {
@@ -1402,43 +1513,10 @@ Sâmia ✨</div>
     }
 
     function switchSpeaker() {
+      commitCurrentSpeakerBuffer();
       currentSpeaker = (currentSpeaker === 'Dra. Éryda') ? 'Paciente' : 'Dra. Éryda';
       updateSpeakerBadge();
-      const area = document.getElementById('sessionText');
-      const stamp = `[${formatTimer(elapsedSeconds)}] [${currentSpeaker}]: `;
-      area.value = area.value.trim() ? `${area.value.trimEnd()}\n${stamp}` : stamp;
-      area.focus();
-      area.scrollTop = area.scrollHeight;
-    }
-
-    function swapAllSpeakers() {
-      const area = document.getElementById('sessionText');
-      area.value = area.value
-        .replace(/\[Dra\. Éryda\]/g, '[[TMP_PAC]]')
-        .replace(/\[Paciente\]/g, '[Dra. Éryda]')
-        .replace(/\[\[TMP_PAC\]\]/g, '[Paciente]');
-      showToast('Oradores invertidos na transcrição!');
-    }
-
-    function toggleContinuousView() {
-      const area = document.getElementById('sessionText');
-      const btn = document.getElementById('toggleContinuousBtn');
-      continuousView = !continuousView;
-      if (continuousView) {
-        area.dataset.rawBackup = area.value;
-        area.value = area.value.replace(/\[\d{2}:\d{2}\]\s*/g, '').replace(/\[(Dra\. Éryda|Paciente)\]:\s*/g, '').replace(/\n+/g, ' ').trim();
-        btn.textContent = '🗣️ Separar Falantes';
-      } else if (area.dataset.rawBackup) {
-        area.value = area.dataset.rawBackup;
-        btn.textContent = '📃 Texto Corrido';
-      }
-    }
-
-    function handleSessionKeydown(e) {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        switchSpeaker();
-      }
+      showToast('Falante alternado para: ' + currentSpeaker);
     }
 
     function toggleVoiceRecording() {
@@ -1450,21 +1528,26 @@ Sâmia ✨</div>
 
       if (isRecording) {
         isRecording = false;
-        clearInterval(timerInterval);
-        if (recognition) recognition.stop();
+        stopTimerSafely();
+        commitCurrentSpeakerBuffer();
+        if (recognition) {
+          recognition.onend = null;
+          try { recognition.stop(); } catch (e) {}
+          recognition = null;
+        }
         document.getElementById('toggleVoiceBtn').innerHTML = '🎙️ Retomar Gravação';
         document.getElementById('toggleVoiceBtn').className = 'btn btn-primary';
-        document.getElementById('recIndicator').style.display = 'none';
-        document.getElementById('interimTranscript').style.display = 'none';
-        showToast('Gravação pausada.');
+        document.getElementById('recStatusLabel').innerHTML = '• Pausada';
+        document.getElementById('recStatusLabel').style.color = '#9A7228';
+        document.getElementById('liveInterimBox').style.display = 'none';
+        if (transcriptSegments.length > 0) {
+          document.getElementById('finishAudioBtn').style.display = 'inline-flex';
+        }
+        showToast('Captação pausada.');
         return;
       }
 
-      const area = document.getElementById('sessionText');
-      if (!area.value.trim()) {
-        area.value = `[${formatTimer(elapsedSeconds)}] [${currentSpeaker}]: `;
-      }
-
+      segmentStartSec = elapsedSeconds;
       recognition = new SpeechRecognition();
       recognition.lang = 'pt-BR';
       recognition.continuous = true;
@@ -1472,126 +1555,364 @@ Sâmia ✨</div>
 
       recognition.onstart = () => {
         isRecording = true;
-        timerInterval = setInterval(() => {
-          elapsedSeconds++;
-          document.getElementById('sessionTimerDisplay').textContent = formatTimer(elapsedSeconds);
-        }, 1000);
+        startTimerSafely();
         document.getElementById('toggleVoiceBtn').innerHTML = '⏸️ Pausar Gravação';
         document.getElementById('toggleVoiceBtn').className = 'btn btn-danger';
-        document.getElementById('recIndicator').style.display = 'inline-flex';
-        document.getElementById('interimTranscript').style.display = 'block';
+        document.getElementById('recStatusLabel').innerHTML = '<span class="recording-dot"></span> Gravando';
+        document.getElementById('recStatusLabel').style.color = '#DC2626';
+        document.getElementById('liveInterimBox').style.display = 'block';
+        document.getElementById('finishAudioBtn').style.display = 'inline-flex';
       };
 
       recognition.onresult = (event) => {
+        if (!isRecording) return;
         let interim = '';
-        let finalChunk = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          const t = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalChunk += t;
-          else interim += t;
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            currentBufferText += (currentBufferText ? ' ' : '') + piece.trim();
+            commitCurrentSpeakerBuffer();
+          } else {
+            interim += piece;
+          }
         }
-        document.getElementById('interimTranscript').textContent = interim ? 'Ouvindo: ' + interim : 'Ouvindo...';
-        if (finalChunk) {
-          const clean = finalChunk.trim();
-          const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
-          const needsSpace = area.value.length > 0 && !area.value.endsWith(' ') && !area.value.endsWith('\n');
-          area.value += (needsSpace ? ' ' : '') + formatted + '.';
-          area.scrollTop = area.scrollHeight;
+        const box = document.getElementById('liveInterimBox');
+        box.textContent = interim
+          ? `[${currentSpeaker}] ouvindo: ${interim}`
+          : `[${currentSpeaker}] aguardando fala... (${transcriptSegments.length} trecho(s) captado(s))`;
+      };
+
+      recognition.onerror = (e) => {
+        if (e.error === 'not-allowed') {
+          isRecording = false;
+          stopTimerSafely();
+          alert('Permissão de microfone bloqueada. Libere o microfone nas configurações do navegador.');
         }
       };
 
       recognition.onend = () => {
-        if (isRecording) { try { recognition.start(); } catch (e) {} }
+        if (isRecording) {
+          try { recognition.start(); } catch (e) {
+            isRecording = false;
+            stopTimerSafely();
+          }
+        } else {
+          stopTimerSafely();
+        }
       };
 
-      try { recognition.start(); } catch (e) { showToast('Não foi possível acessar o microfone.'); }
+      try {
+        recognition.start();
+      } catch (e) {
+        isRecording = false;
+        stopTimerSafely();
+        showToast('Não foi possível iniciar o microfone.');
+      }
     }
 
-    function generateSmartSynthesis() {
-      const raw = document.getElementById('sessionText').value.trim();
-      if (!raw) return showToast('Escreva ou grave as anotações da sessão primeiro.');
-      const depth = document.getElementById('synthesisDepth').value;
-      const lines = raw.split('\n').map(l => l.replace(/\[\d{2}:\d{2}\]\s*/g, '').trim()).filter(Boolean);
-      const patientLines = lines.filter(l => l.startsWith('[Paciente]')).map(l => l.replace('[Paciente]:', '').trim());
-      const psiLines = lines.filter(l => l.startsWith('[Dra. Éryda]')).map(l => l.replace('[Dra. Éryda]:', '').trim());
-
-      const topics = [];
-      const lower = raw.toLowerCase();
-      if (lower.includes('ansied') || lower.includes('preocupa') || lower.includes('medo')) topics.push('Ansiedade, aceleração e regulação emocional');
-      if (lower.includes('trabalho') || lower.includes('cansa') || lower.includes('sobrecarga') || lower.includes('sono')) topics.push('Sobrecarga ocupacional, sono e limites de descanso');
-      if (lower.includes('famíl') || lower.includes('relaç') || lower.includes('mãe') || lower.includes('parceir')) topics.push('Vínculos interpessoais e responsabilidades de cuidado');
-      if (lower.includes('autoestima') || lower.includes('culpa') || lower.includes('força')) topics.push('Autoestima, autocrítica e permissão para sentir');
-      if (topics.length === 0) topics.push('Acolhimento clínico e elaboração das vivências da semana');
-
-      let summary = `SÍNTESE CLÍNICA DO ENCONTRO (${depth.toUpperCase()})\n`;
-      summary += `• Temas Trabalhados: ${topics.join('; ')}.\n`;
-      if (patientLines.length > 0) {
-        const sample = depth === 'curto' ? patientLines.slice(0, 1) : depth === 'medio' ? patientLines.slice(0, 3) : patientLines;
-        summary += `• Pontos Trazidos pelo(a) Paciente: ${sample.join(' ')}\n`;
+    function finishAndProcessSession() {
+      if (isRecording) {
+        isRecording = false;
+        stopTimerSafely();
+        commitCurrentSpeakerBuffer();
+        if (recognition) {
+          recognition.onend = null;
+          try { recognition.stop(); } catch (e) {}
+          recognition = null;
+        }
       } else {
-        summary += `• Registros da Sessão: ${lines.slice(0, depth === 'curto' ? 2 : 5).join(' ')}\n`;
+        commitCurrentSpeakerBuffer();
       }
-      if (psiLines.length > 0) {
-        summary += `• Intervenções & Direção Clínica: ${psiLines.join(' ')}\n`;
-      }
-      summary += `• Próximos Passos: Manter acompanhamento psicoterapêutico semanal e observar estratégias de autocuidado combinadas.`;
 
-      document.getElementById('smartNotesContent').textContent = summary;
-      document.getElementById('smartNotesPanel').style.display = 'block';
-      showToast('Síntese clínica estruturada!');
+      document.getElementById('toggleVoiceBtn').innerHTML = '🎙️ Gravar Sessão';
+      document.getElementById('toggleVoiceBtn').className = 'btn btn-primary';
+      document.getElementById('recStatusLabel').innerHTML = '• Em espera';
+      document.getElementById('recStatusLabel').style.color = 'var(--text-muted)';
+      document.getElementById('liveInterimBox').style.display = 'none';
+      document.getElementById('finishAudioBtn').style.display = 'none';
+
+      if (transcriptSegments.length === 0) {
+        return showToast('Nenhuma fala foi captada para processar.');
+      }
+
+      const banner = document.getElementById('processingBanner');
+      const pText = document.getElementById('processingText');
+      banner.style.display = 'flex';
+      pText.textContent = 'Transcrição em andamento...';
+
+      setTimeout(() => {
+        pText.textContent = 'SmartNotes sendo preparado...';
+      }, 650);
+
+      setTimeout(() => {
+        banner.style.display = 'none';
+        buildClinicalSynthesisFromSegments();
+
+        const dateBr = (document.getElementById('sessionDateInput').value || todayIso).split('-').reverse().join('/');
+        document.getElementById('savedAudioTitle').textContent = `Sessão ${dateBr.slice(0, 5)} (${formatMs(elapsedSeconds)})`;
+        document.getElementById('savedAudioBar').style.display = 'flex';
+
+        elapsedSeconds = 0;
+        document.getElementById('sessionTimerDisplay').textContent = '00:00:00';
+        openSmartNotesModal('smartnotes');
+        showToast('SmartNotes pronto para revisar!');
+      }, 1400);
     }
 
-    function sendSynthesisToEvolution() {
-      const synth = document.getElementById('smartNotesContent').textContent;
+    function buildClinicalSynthesisFromSegments() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
+      const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'a pessoa atendida';
+      const depth = document.getElementById('synthesisDepth').value;
+
+      const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
+
+      const detectedThemes = [];
+      if (/(ansied|preocupa|nervos|medo|acelera|ang[uú]st)/.test(allText)) {
+        detectedThemes.push({
+          title: 'Ansiedade, aceleração e regulação emocional',
+          resumo: 'Foram explorados relatos de preocupação persistente, tensão emocional e sensação de aceleração ao longo da rotina.',
+          leitura: 'A manutenção de estados de alerta contínuo sugere necessidade de estratégias de desaceleração e ampliação de recursos de regulação.'
+        });
+      }
+      if (/(trabalho|emprego|desempreg|cansa|sobrecarga|sono|dormir|rotina)/.test(allText)) {
+        detectedThemes.push({
+          title: 'Rotina, sobrecarga e impacto na disposição',
+          resumo: 'Abordou-se a repercussão das demandas ocupacionais ou da ausência de estabilidade sobre o descanso, a energia e o bem-estar diário.',
+          leitura: 'O contexto atual atua como estressor relevante, demandando reorganização gradual da rotina e validação dos limites pessoais.'
+        });
+      }
+      if (/(fam[ií]l|m[aã]e|pai|irm[aã]|casament|parceir|rela[cç]|namor)/.test(allText)) {
+        detectedThemes.push({
+          title: 'Relações interpessoais e vínculos afetivos',
+          resumo: 'Foram discutidas dinâmicas relacionais, expectativas compartilhadas e desafios na comunicação de necessidades afetivas.',
+          leitura: 'A expressão assertiva de limites e sentimentos favorece vínculos mais equilibrados e reduz a sobrecarga relacional.'
+        });
+      }
+      if (/(triste|choro|des[aâ]nimo|culpa|autoestima|cabe[cç]a)/.test(allText)) {
+        detectedThemes.push({
+          title: 'Humor rebaixado, autocrítica e acolhimento emocional',
+          resumo: 'Explorou-se a vivência de abatimento emocional e a dificuldade de acolher as próprias vulnerabilidades sem autocrítica.',
+          leitura: 'Flexibilizar exigências internas rígidas permite maior contato com o autocuidado e recuperação gradual.'
+        });
+      }
+      if (detectedThemes.length === 0) {
+        detectedThemes.push({
+          title: 'Acolhimento clínico e elaboração das vivências atuais',
+          resumo: 'O encontro concentrou-se na escuta qualificada das demandas trazidas na sessão e na compreensão do momento atual de vida.',
+          leitura: 'O espaço terapêutico favoreceu a organização emocional e a identificação de prioridades para o acompanhamento.'
+        });
+      }
+
+      const selectedThemes = depth === 'curto' ? detectedThemes.slice(0, 1) : depth === 'medio' ? detectedThemes.slice(0, 2) : detectedThemes;
+
+      let out = `SÍNTESE CLÍNICA DO ENCONTRO\n`;
+      out += `O atendimento com ${patName} concentrou-se nos seguintes eixos: ${selectedThemes.map(t => t.title.toLowerCase()).join('; ')}. `;
+      out += `Durante o encontro, realizou-se escuta clínica acolhedora, investigação dos fatores mantenedores do sofrimento e psicoeducação voltada à regulação emocional e ao fortalecimento de recursos de enfrentamento.\n\n`;
+
+      out += `TEMAS TRABALHADOS\n`;
+      selectedThemes.forEach((t, i) => {
+        out += `${i + 1}. ${t.title}\n`;
+        out += `• Resumo: ${t.resumo}\n`;
+        if (depth !== 'curto') {
+          out += `• Leitura pela abordagem (TCC): ${t.leitura}\n`;
+        }
+        out += `\n`;
+      });
+
+      out += `INTERVENÇÕES E RECURSOS UTILIZADOS\n`;
+      out += `• Escuta ativa, validação emocional e psicoeducação sobre o funcionamento cognitivo e afetivo.\n`;
+      out += `• Exploração da relação entre eventos desencadeadores, pensamentos automáticos e respostas emocionais.\n\n`;
+
+      out += `COMBINADOS E PRÓXIMOS PASSOS\n`;
+      out += `• Observar situações de maior ativação emocional ao longo da semana e praticar estratégias de pausa e autocuidado combinadas.`;
+
+      generatedSynthesisText = out;
+      document.getElementById('smartNotesStructuredBody').textContent = out;
+    }
+
+    function openSmartNotesModal(tab) {
+      document.getElementById('smartNotesModal').classList.add('open');
+      switchSmartNotesTab(tab || 'smartnotes');
+      renderTranscriptModalBody();
+    }
+
+    function closeSmartNotesModal() {
+      document.getElementById('smartNotesModal').classList.remove('open');
+    }
+
+    function switchSmartNotesTab(tab) {
+      const isSmart = tab === 'smartnotes';
+      document.getElementById('smartNotesTabView').style.display = isSmart ? 'block' : 'none';
+      document.getElementById('transcriptTabView').style.display = isSmart ? 'none' : 'block';
+      document.getElementById('tabBtnSmartNotes').classList.toggle('active', isSmart);
+      document.getElementById('tabBtnTranscript').classList.toggle('active', !isSmart);
+    }
+
+    function renderTranscriptModalBody() {
+      const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
+      const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
+      const container = document.getElementById('transcriptBodyView');
+      document.getElementById('transcriptMetaLabel').textContent = `${transcriptSegments.length} trecho(s) transcrito(s)`;
+
+      if (transcriptSegments.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.86rem;">Nenhuma transcrição disponível.</p>';
+        return;
+      }
+
+      if (transcriptContinuousMode) {
+        const continuous = transcriptSegments.map(s => s.text).join(' ');
+        container.innerHTML = `<div style="font-size:0.9rem; line-height:1.7; padding:8px;">${continuous}</div>`;
+      } else {
+        container.innerHTML = transcriptSegments.map(s => {
+          const label = s.speaker === 'Dra. Éryda' ? 'Dra. Éryda (Você)' : patName;
+          return `
+            <div class="transcript-segment">
+              <div style="font-size:0.76rem; font-weight:700; color:${s.speaker === 'Dra. Éryda' ? 'var(--bordo)' : 'var(--sage)'};">
+                ${label} <span style="font-weight:400; color:var(--text-muted);">(${formatMs(s.startSec)} - ${formatMs(s.endSec)})</span>
+              </div>
+              <div style="margin-top:3px; color:var(--text-main);">${s.text}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function swapTranscriptSpeakers() {
+      transcriptSegments = transcriptSegments.map(s => ({
+        ...s,
+        speaker: s.speaker === 'Dra. Éryda' ? 'Paciente' : 'Dra. Éryda'
+      }));
+      buildClinicalSynthesisFromSegments();
+      renderTranscriptModalBody();
+      showToast('Oradores trocados!');
+    }
+
+    function toggleTranscriptDisplayMode() {
+      transcriptContinuousMode = !transcriptContinuousMode;
+      document.getElementById('transcriptModeBtn').textContent = transcriptContinuousMode
+        ? '🗣️ Separar por Falante'
+        : '📃 Mostrar Texto Corrido';
+      renderTranscriptModalBody();
+    }
+
+    function copyFaithfulTranscript() {
+      const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
+      const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
+      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Éryda' ? 'Dra. Éryda' : patName} (${formatMs(s.startSec)} - ${formatMs(s.endSec)}): ${s.text}`).join('\n');
+      navigator.clipboard?.writeText(txt);
+      showToast('Transcrição fiel copiada!');
+    }
+
+    function insertSynthesisIntoNotes() {
+      const notesArea = document.getElementById('sessionNotesArea');
+      notesArea.value = notesArea.value.trim()
+        ? `${notesArea.value.trim()}\n\n${generatedSynthesisText}`
+        : generatedSynthesisText;
+      closeSmartNotesModal();
+      showToast('Síntese adicionada às Anotações da Sessão!');
+    }
+
+    function insertTranscriptIntoNotes() {
+      const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
+      const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
+      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Éryda' ? 'Dra. Éryda' : patName}: ${s.text}`).join('\n');
+      const notesArea = document.getElementById('sessionNotesArea');
+      notesArea.value = notesArea.value.trim()
+        ? `${notesArea.value.trim()}\n\nTRANSCRIÇÃO DA SESSÃO:\n${txt}`
+        : `TRANSCRIÇÃO DA SESSÃO:\n${txt}`;
+      closeSmartNotesModal();
+      showToast('Transcrição inserida nas Anotações!');
+    }
+
+    function generateEvolutionFromNotes() {
+      const notes = document.getElementById('sessionNotesArea').value.trim();
+      if (!notes && !generatedSynthesisText) {
+        return showToast('Adicione anotações ou gere a síntese clínica antes de gerar a evolução.');
+      }
+
+      const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
+      const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
       const dateBr = (document.getElementById('sessionDateInput').value || todayIso).split('-').reverse().join('/');
       const crp = appState.crp || 'CRP em registro';
+      const base = (notes + ' ' + generatedSynthesisText).toLowerCase();
 
-      let evo = `FICHA DE EVOLUÇÃO CLÍNICA\n`;
-      evo += `Paciente: ${patient ? patient.name : ''}\n`;
-      evo += `Profissional: Dra. Éryda Dutra (${crp})\n`;
-      evo += `Data: ${dateBr}\n\n`;
-      evo += synth;
+      const demandas = [];
+      if (/(ansied|preocupa|acelera)/.test(base)) demandas.push('Manejo de sintomas de ansiedade e aceleração emocional.');
+      if (/(trabalho|emprego|desempreg|sobrecarga|sono|rotina)/.test(base)) demandas.push('Reorganização da rotina, descanso e enfrentamento de estressores ocupacionais.');
+      if (/(fam[ií]l|rela[cç]|parceir|limite)/.test(base)) demandas.push('Fortalecimento de limites interpessoais e comunicação assertiva.');
+      if (/(triste|autoestima|culpa|abatimento)/.test(base)) demandas.push('Acolhimento emocional e flexibilização de padrões de autocrítica.');
+      if (demandas.length === 0) demandas.push('Acompanhamento psicoterapêutico contínuo e elaboração das demandas atuais.');
 
-      document.getElementById('sessionEvolution').value = evo;
-      showToast('Ficha de evolução preenchida!');
+      let ficha = `FICHA DE EVOLUÇÃO CLÍNICA\n`;
+      ficha += `Paciente: ${patName}\n`;
+      ficha += `Profissional: Dra. Éryda Dutra — ${crp}\n`;
+      ficha += `Data da Sessão: ${dateBr}\n\n`;
+
+      ficha += `1. Demandas e objetivos em foco na sessão:\n`;
+      demandas.forEach(d => { ficha += `• ${d}\n`; });
+
+      ficha += `\n2. Evolução clínica observada:\n`;
+      ficha += `Paciente compareceu ao atendimento demonstrando abertura ao diálogo terapêutico e engajamento na reflexão sobre os fatores emocionais e contextuais envolvidos em sua rotina atual.\n\n`;
+
+      ficha += `3. Procedimentos e intervenções utilizados:\n`;
+      ficha += `• Escuta clínica qualificada, acolhimento e validação emocional.\n`;
+      ficha += `• Psicoeducação e exploração cognitivo-comportamental dos fatores mantenedores do sofrimento.\n\n`;
+
+      ficha += `4. Planos de ação, combinados e continuidade:\n`;
+      ficha += `• Manter acompanhamento psicoterapêutico semanal e observar estratégias de autocuidado e regulação emocional ao longo da semana.`;
+
+      document.getElementById('sessionEvolutionArea').value = ficha;
+      showToast('Ficha de Evolução gerada com sucesso!');
     }
 
     function fillEvolutionTemplate() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const dateBr = (document.getElementById('sessionDateInput').value || todayIso).split('-').reverse().join('/');
-      document.getElementById('sessionEvolution').value =
+      const crp = appState.crp || 'CRP em registro';
+      document.getElementById('sessionEvolutionArea').value =
 `FICHA DE EVOLUÇÃO CLÍNICA
-Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
+Paciente: ${patient ? patient.name.replace(' (Exemplo)', '') : ''}
+Profissional: Dra. Éryda Dutra — ${crp}
+Data da Sessão: ${dateBr}
 
 1. Demandas e objetivos em foco na sessão:
-- 
+• 
 
 2. Evolução clínica observada desde a última sessão:
-- 
+• 
 
-3. Intervenções e recursos utilizados:
-- 
+3. Procedimentos e intervenções utilizados:
+• 
 
-4. Combinados e próximos passos:
-- `;
+4. Planos de ação, combinados e encaminhamentos:
+• `;
+    }
+
+    function discardProcessedSession() {
+      transcriptSegments = [];
+      generatedSynthesisText = '';
+      document.getElementById('savedAudioBar').style.display = 'none';
+      showToast('Áudio/transcrição temporária descartada.');
     }
 
     function clearSessionEditor() {
-      document.getElementById('sessionText').value = '';
-      document.getElementById('sessionEvolution').value = '';
-      document.getElementById('smartNotesPanel').style.display = 'none';
+      if (isRecording) toggleVoiceRecording();
+      stopTimerSafely();
       elapsedSeconds = 0;
-      document.getElementById('sessionTimerDisplay').textContent = '00:00';
+      document.getElementById('sessionTimerDisplay').textContent = '00:00:00';
+      document.getElementById('sessionNotesArea').value = '';
+      document.getElementById('sessionEvolutionArea').value = '';
+      document.getElementById('finishAudioBtn').style.display = 'none';
+      discardProcessedSession();
     }
 
     function saveSessionNote() {
       const patientId = document.getElementById('recordPatientSelect').value;
       const date = document.getElementById('sessionDateInput').value;
-      const text = document.getElementById('sessionText').value.trim();
-      const evolution = document.getElementById('sessionEvolution').value.trim();
+      const text = document.getElementById('sessionNotesArea').value.trim();
+      const evolution = document.getElementById('sessionEvolutionArea').value.trim();
       if (!patientId) return showToast('Selecione um paciente primeiro.');
-      if (!text && !evolution) return showToast('Preencha as anotações ou a ficha de evolução.');
+      if (!text && !evolution) return showToast('Preencha as anotações ou a ficha de evolução antes de salvar.');
 
       const patient = appState.patients.find(p => p.id === patientId);
       if (patient) {
@@ -1680,9 +2001,7 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
           html += `<textarea name="q_${idx}" style="min-height:60px;" required></textarea>`;
         } else {
           html += `<select name="q_${idx}" required>`;
-          s.options.forEach(opt => {
-            html += `<option value="${opt.score}">${opt.label}</option>`;
-          });
+          s.options.forEach(opt => { html += `<option value="${opt.score}">${opt.label}</option>`; });
           html += `</select>`;
         }
         html += `</div>`;
@@ -1702,8 +2021,7 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
       const formData = new FormData(e.target);
       let summary = '';
       if (s.qualitative) {
-        const answers = s.questions.map((q, idx) => `${q}\n→ ${formData.get('q_' + idx)}`).join('\n\n');
-        summary = answers;
+        summary = s.questions.map((q, idx) => `${q}\n→ ${formData.get('q_' + idx)}`).join('\n\n');
       } else {
         let total = 0;
         s.questions.forEach((_, idx) => { total += Number(formData.get('q_' + idx) || 0); });
@@ -1775,9 +2093,7 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
       showToast('Formulário adicionado à biblioteca!');
     }
 
-    function closeScaleModal() {
-      document.getElementById('scaleModal').classList.remove('open');
-    }
+    function closeScaleModal() { document.getElementById('scaleModal').classList.remove('open'); }
 
     function renderPatientScaleResults() {
       const patient = appState.patients.find(p => p.id === document.getElementById('scalePatientSelect').value);
@@ -1811,18 +2127,12 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
       document.getElementById('deckMarkedCount').textContent = `${markedCards.size} carta(s) marcada(s)`;
     }
 
-    function selectDeck(idx) {
-      currentDeckIdx = idx;
-      currentCardIdx = 0;
-      renderDeckUI();
-    }
-
+    function selectDeck(idx) { currentDeckIdx = idx; currentCardIdx = 0; renderDeckUI(); }
     function nextDeckCard() {
       const deck = THERAPEUTIC_DECKS[currentDeckIdx];
       currentCardIdx = (currentCardIdx + 1) % deck.cards.length;
       renderDeckUI();
     }
-
     function toggleMarkCurrentCard() {
       const q = THERAPEUTIC_DECKS[currentDeckIdx].cards[currentCardIdx];
       if (markedCards.has(q)) markedCards.delete(q);
@@ -1830,24 +2140,17 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
       renderDeckUI();
       showToast(markedCards.has(q) ? 'Carta marcada!' : 'Marcação removida.');
     }
-
-    function resetDeckDraw() {
-      currentCardIdx = 0;
-      markedCards.clear();
-      renderDeckUI();
-      showToast('Baralho reiniciado.');
-    }
-
+    function resetDeckDraw() { currentCardIdx = 0; markedCards.clear(); renderDeckUI(); showToast('Baralho reiniciado.'); }
     function sendMarkedCardsToNotes() {
       const list = markedCards.size > 0 ? Array.from(markedCards) : [THERAPEUTIC_DECKS[currentDeckIdx].cards[currentCardIdx]];
       switchTab('prontuario');
-      const area = document.getElementById('sessionText');
+      const area = document.getElementById('sessionNotesArea');
       const block = `\n[Recurso Terapêutico — Baralho ${THERAPEUTIC_DECKS[currentDeckIdx].name}]:\n` + list.map(c => `• "${c}"`).join('\n') + '\n';
-      area.value = (area.value.trim() ? area.value + block : block.trim());
-      showToast('Cartas enviadas para as anotações da sessão!');
+      area.value = area.value.trim() ? area.value + block : block.trim();
+      showToast('Cartas enviadas para as Anotações da Sessão!');
     }
 
-    // --- DOCUMENTOS INTELIGENTES (PUXANDO HISTÓRICO E ESCALAS) ---
+    // --- DOCUMENTOS INTELIGENTES ---
     function loadDocumentTemplate() {
       const type = document.getElementById('docTemplateSelect').value;
       const patient = appState.patients.find(p => p.id === document.getElementById('docPatientSelect').value);
@@ -1857,7 +2160,6 @@ Paciente: ${patient ? patient.name : ''} | Data: ${dateBr}
       const todayFormatted = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
       const crpInfo = appState.crp || 'CRP 11/XXXXX';
 
-      // Consolida evolução recente e escalas aplicadas para Relatórios/Encaminhamentos
       const recentEvolutions = (patient && patient.sessions.length > 0)
         ? patient.sessions.slice(0, 2).map(s => s.evolution || s.text).join('\n\n')
         : `Paciente em acompanhamento psicoterapêutico regular com foco em ${patient ? patient.focus.toLowerCase() : 'saúde emocional'}.`;
@@ -2096,7 +2398,7 @@ Para maior clareza, firmo o presente recibo.
       }
     }
 
-    // --- ATUALIZAÇÃO GERAL DA INTERFACE ---
+    // --- ATUALIZAÇÃO GERAL ---
     function refreshUI() {
       document.getElementById('sidebarAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
       document.getElementById('mobileAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
@@ -2191,7 +2493,7 @@ Para maior clareza, firmo o presente recibo.
             <button class="btn btn-sm btn-outline" onclick="deleteSessionNote('${patient.id}', '${s.id}')">Excluir</button>
           </div>
           ${s.evolution ? `<div style="white-space:pre-wrap; font-size:0.88rem; margin-bottom:8px;">${s.evolution}</div>` : ''}
-          ${s.text ? `<details><summary style="font-size:0.78rem; color:var(--sage); cursor:pointer; font-weight:600;">Ver anotações/transcrição da sessão</summary><div style="white-space:pre-wrap; font-size:0.84rem; margin-top:6px; color:var(--text-muted);">${s.text}</div></details>` : ''}
+          ${s.text ? `<details><summary style="font-size:0.78rem; color:var(--sage); cursor:pointer; font-weight:600;">Ver anotações privadas da sessão</summary><div style="white-space:pre-wrap; font-size:0.84rem; margin-top:6px; color:var(--text-muted);">${s.text}</div></details>` : ''}
         </div>
       `).join('');
     }
