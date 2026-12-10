@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Dra. Éryda Dutra" />
+  <meta name="apple-mobile-web-app-title" content="Dra. Beatriz Parente" />
   <meta name="theme-color" content="#5C1D2E" />
-  <title>Consultório Digital — Dra. Éryda Dutra | Psicologia Clínica</title>
+  <title>Consultório Digital — Dra. Beatriz Parente | Psicologia Clínica & Neuropsicologia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-linen: #FAF6F0;
+      --bg-linen: #F7F4EF;
       --bg-card: #FFFFFF;
-      --bg-sidebar: #F4EDE3;
-      --bordo: #5C1D2E;
-      --bordo-hover: #471422;
-      --bordo-soft: #F7ECEF;
-      --sage: #6E8576;
-      --sage-soft: #EDF2EE;
-      --gold: #B68D40;
-      --gold-soft: #FBF6EC;
+      --bg-sidebar: #EFECE6;
+      --bordo: #8F4724;
+      --bordo-hover: #73371A;
+      --bordo-soft: #FBF1EB;
+      --sage: #4B5F47;
+      --sage-soft: #EEF2EC;
+      --gold: #A45E32;
+      --gold-soft: #FDF5EE;
       --text-main: #2A1E21;
       --text-muted: #6E5D61;
       --border: #E5DDD2;
@@ -329,6 +329,39 @@
 </head>
 <body>
 
+  <!-- Modo Exclusivo do Paciente (Aberto via Link de Escala no WhatsApp) -->
+  <div id="patientPublicFormOverlay" style="display:none; min-height:100vh; background:var(--bg-linen); padding:24px 16px;">
+    <div style="max-width:680px; margin:0 auto; background:#fff; border:1px solid var(--border); border-radius:20px; padding:28px; box-shadow:var(--shadow);">
+      <div style="text-align:center; border-bottom:2px solid var(--bordo); padding-bottom:16px; margin-bottom:20px;">
+        <div class="serif" style="font-size:1.7rem; font-weight:700; color:var(--bordo);">Dra. Beatriz Parente</div>
+        <div style="font-size:0.84rem; color:var(--text-muted);" id="pubFormPsiMeta">Psicologia Clínica • Formulário de Acompanhamento</div>
+      </div>
+      <div style="background:var(--bordo-soft); padding:12px 16px; border-radius:12px; margin-bottom:18px; font-size:0.88rem;">
+        <strong>Paciente:</strong> <span id="pubFormPatientName"></span><br/>
+        <strong>Instrumento:</strong> <span id="pubFormScaleTitle"></span>
+      </div>
+      <p id="pubFormScaleDesc" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;"></p>
+      <form id="pubPatientForm" onsubmit="submitPublicPatientScale(event)">
+        <div id="pubFormQuestionsContainer"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:13px; font-size:0.95rem; margin-top:8px;">
+          ✅ Finalizar e Enviar Respostas pelo WhatsApp
+        </button>
+      </form>
+      <div id="pubFormCompletedBox" style="display:none; margin-top:18px; padding:18px; background:var(--sage-soft); border:1px solid var(--sage); border-radius:14px;">
+        <strong style="color:#2D4A38; font-size:1rem;">✓ Respostas registradas com sucesso!</strong>
+        <p style="font-size:0.84rem; color:#3B4D42; margin:6px 0 12px;">
+          O resumo das suas respostas foi copiado. Se o WhatsApp não abrir automaticamente, clique no botão abaixo para enviar para a Dra. Beatriz:
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a id="pubWhatsappSendAnchor" href="#" target="_blank" class="btn btn-sage">📲 Abrir WhatsApp da Dra. Beatriz e Enviar</a>
+          <button type="button" class="btn btn-outline" onclick="copyPublicReturnPayload()">📋 Copiar Respostas Novamente</button>
+        </div>
+        <textarea id="pubReturnPreviewArea" readonly style="margin-top:12px; min-height:140px; font-size:0.82rem; background:#fff;"></textarea>
+      </div>
+    </div>
+  </div>
+
+
   <!-- Barra de Impressão A4 -->
   <div class="clean-mode-bar" id="cleanModeBar">
     <span>📄 <strong>Folha Timbrada A4</strong> — Use <strong>Ctrl + P</strong> (ou Compartilhar &gt; Imprimir) para salvar em PDF.</span>
@@ -341,8 +374,8 @@
   <div id="print-sheet-wrapper">
     <div class="a4-header">
       <div>
-        <div class="serif" style="font-size:1.55rem; font-weight:700; color:#5C1D2E;">Dra. Éryda Dutra</div>
-        <div style="font-size:0.85rem; color:#555;">Psicologia Clínica &bull; Saúde Mental da Mulher</div>
+        <div class="serif" style="font-size:1.55rem; font-weight:700; color:#5C1D2E;">Dra. Beatriz Parente</div>
+        <div style="font-size:0.85rem; color:#555;">Psicologia Clínica &bull; Neuropsicologia &bull; @psicologabeatrizparente</div>
         <div style="font-size:0.82rem; color:#6E8576; font-weight:600;" id="a4CrpText">CRP: Em registro</div>
       </div>
       <div style="text-align:right; font-size:0.82rem; color:#555;">
@@ -353,7 +386,7 @@
     <div class="a4-body" id="a4BodyContent"></div>
     <div class="a4-footer">
       <div class="signature-line"></div>
-      <div style="font-weight:700; font-size:0.95rem; color:#2A1E21;">Dra. Éryda Dutra</div>
+      <div style="font-weight:700; font-size:0.95rem; color:#2A1E21;">Dra. Beatriz Parente</div>
       <div style="font-size:0.82rem; color:#555;" id="a4FooterCrp">Psicóloga Clínica</div>
     </div>
   </div>
@@ -362,14 +395,13 @@
   <div class="topbar-mobile">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="avatar-circle" style="width:38px; height:38px; border-width:2px;" onclick="document.getElementById('avatarInput').click()">
-        <img id="mobileAvatarImg" alt="Dra. Éryda Dutra" />
+        <img id="mobileAvatarImg" alt="Dra. Beatriz Parente" />
       </div>
       <div>
-        <div class="serif" style="font-weight:700; font-size:1.08rem; color:var(--bordo); line-height:1.1;">Dra. Éryda Dutra</div>
+        <div class="serif" style="font-weight:700; font-size:1.08rem; color:var(--bordo); line-height:1.1;">Dra. Beatriz Parente</div>
         <div style="font-size:0.7rem; color:var(--text-muted);" id="mobileCrpBadge">Psicologia Clínica</div>
       </div>
     </div>
-    <button class="btn btn-sm btn-outline" onclick="switchTab('presente')">🎁 Presente</button>
   </div>
 
   <div class="app-shell">
@@ -377,14 +409,14 @@
       <div>
         <div class="profile-box">
           <div class="avatar-wrapper" title="Alterar foto de perfil" onclick="document.getElementById('avatarInput').click()">
-            <div class="avatar-circle"><img id="sidebarAvatarImg" alt="Dra. Éryda Dutra" /></div>
+            <div class="avatar-circle"><img id="sidebarAvatarImg" alt="Dra. Beatriz Parente" /></div>
             <div class="avatar-badge">📷</div>
           </div>
           <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
 
-          <div class="profile-name serif">Dra. Éryda Dutra</div>
-          <div class="profile-sub">Psicologia Clínica &bull; @erydastudiepsi</div>
-          <div class="profile-quote">“meu delicado ponto de vista ✨”</div>
+          <div class="profile-name serif">Dra. Beatriz Parente</div>
+          <div class="profile-sub">Psicologia Clínica &bull; Neuropsicologia &bull; @psicologabeatrizparente</div>
+          <div class="profile-quote">“cuidado, escuta e avaliação neuropsicológica ✨”</div>
           <div class="crp-pill" onclick="editCrp()">🪪 <span id="sidebarCrpText">Adicionar CRP</span></div>
         </div>
 
@@ -398,7 +430,8 @@
           <button class="nav-btn" data-tab="financeiro" onclick="switchTab('financeiro')">💰 Financeiro & Dashboards</button>
           <button class="nav-btn" data-tab="marketing" onclick="switchTab('marketing')">📣 Marketing & Presença</button>
           <button class="nav-btn" data-tab="backup" onclick="switchTab('backup')">🔒 Backup & LGPD</button>
-          <button class="nav-btn" data-tab="presente" onclick="switchTab('presente')">🎀 Confraternização</button>
+          <button class="nav-btn" data-tab="namoro" onclick="switchTab('namoro')">💞 2 Anos de Namoro</button>
+          <button class="nav-btn" data-tab="natal" onclick="switchTab('natal')">🎄 Presente de Natal</button>
         </nav>
       </div>
 
@@ -414,7 +447,7 @@
       <section id="tab-agenda" class="tab-section active">
         <div class="page-header">
           <div>
-            <h1 class="page-title"><span id="dynamicGreetingText">Olá, Dra. Éryda!</span></h1>
+            <h1 class="page-title"><span id="dynamicGreetingText">Olá, Dra. Beatriz!</span></h1>
             <p class="page-desc" id="todayDateLabel">Gestão da agenda clínica, aniversários e resumo diário.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -612,7 +645,7 @@
                 </div>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-                <span id="speakerStatusPill" class="speaker-pill speaker-psi">🎙️ Falante ativo: Dra. Éryda</span>
+                <span id="speakerStatusPill" class="speaker-pill speaker-psi">🎙️ Falante ativo: Dra. Beatriz</span>
                 <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; font-weight:600; cursor:pointer; margin:0;">
                   <input type="checkbox" id="autoTurnToggle" checked style="width:auto;" />
                   Detectar turnos por pausa e fala
@@ -699,15 +732,30 @@
           </div>
 
           <div class="sub-tabs" id="scaleCategoryFilters">
-            <button class="sub-tab-btn active" onclick="setScaleCategory('Todas', this)">Todas</button>
+            <button class="sub-tab-btn active" onclick="setScaleCategory('Todas', this)">Todas (<span id="totalScalesCountBadge">27</span>)</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Neuropsicologia & Avaliação', this)">🧠 Neuropsicologia & Avaliação</button>
             <button class="sub-tab-btn" onclick="setScaleCategory('Ansiedade & Estresse', this)">Ansiedade & Estresse</button>
             <button class="sub-tab-btn" onclick="setScaleCategory('Humor & Bem-Estar', this)">Humor & Bem-Estar</button>
-            <button class="sub-tab-btn" onclick="setScaleCategory('Neurodesenvolvimento (TDAH & TEA)', this)">Neurodesenvolvimento (TDAH & TEA)</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Saúde da Mulher & Autoestima', this)">Saúde da Mulher & Autoestima</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Neurodesenvolvimento (TDAH & TEA)', this)">TDAH, TEA & Altas Habilidades</button>
             <button class="sub-tab-btn" onclick="setScaleCategory('Sono, Rotina & Hábitos', this)">Sono, Rotina & Hábitos</button>
-            <button class="sub-tab-btn" onclick="setScaleCategory('Vínculos, Metas & TCC', this)">Vínculos, Metas & TCC</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Relações, Apego & Família', this)">Relações, Apego & Família</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('Trauma, Luto & Regulação', this)">Trauma, Luto & Regulação</button>
+            <button class="sub-tab-btn" onclick="setScaleCategory('TCC, Esquemas & Anamnese', this)">TCC, Esquemas & Anamnese</button>
           </div>
 
           <div class="grid-2" id="scalesCatalogGrid"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px; border-left:4px solid var(--sage);">
+          <h3 style="font-size:1.3rem; color:var(--bordo); margin-bottom:8px;">📥 Receber / Colar Resposta do WhatsApp</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+            Quando o paciente finalizar o formulário pelo link e te enviar a mensagem de volta no WhatsApp, cole o texto ou código abaixo para calcular e salvar direto no prontuário:
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <textarea id="whatsappReturnInput" style="min-height:76px; flex:1;" placeholder="Cole aqui a mensagem/código de resposta enviado pelo paciente no WhatsApp..."></textarea>
+            <button type="button" class="btn btn-sage" onclick="importWhatsappScaleResponse()">✅ Salvar Resposta no Prontuário</button>
+          </div>
         </div>
 
         <div class="card">
@@ -768,7 +816,7 @@
                 <option value="declaracao">Declaração de Comparecimento</option>
                 <option value="atestado">Atestado Psicológico</option>
                 <option value="relatorio">Relatório Psicológico (com Histórico)</option>
-                <option value="laudo">Laudo / Parecer Psicológico</option>
+                <option value="laudo">Laudo Neuropsicológico / Parecer (Res. CFP 06/2019)</option>
                 <option value="encaminhamento">Encaminhamento Multiprofissional</option>
                 <option value="plano_seguranca">Plano de Cuidado & Segurança</option>
                 <option value="contrato">Contrato Terapêutico & Sigilo (LGPD)</option>
@@ -805,6 +853,37 @@
             <p class="page-desc">Indicadores de faturamento, composição por forma de pagamento e controle de recebimentos.</p>
           </div>
           <button class="btn btn-outline" onclick="printFinancialReport()">🖨️ Relatório Financeiro (PDF)</button>
+        </div>
+
+        
+        <!-- Módulo de Cobrança e Regras -->
+        <div class="card" style="margin-bottom:18px; border-left:4px solid var(--gold);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:1.35rem; color:var(--bordo);">⚡ Cobrança Automática, Chaves & Regras</h3>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Configure chave Pix/cobrança, geração automática ao agendar e cobranças pendentes.</p>
+            </div>
+            <span class="badge badge-gold" id="autoBillingStatusBadge">Cobrança Ativa</span>
+          </div>
+
+          <div class="grid-3" style="gap:10px; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Chave Pix / Link de Cobrança Padrão</label>
+              <input type="text" id="autoBillingKeyInput" placeholder="Ex.: pix@clinica.com ou (88) 99999-0000" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Cobrança Automática ao Agendar</label>
+              <select id="autoBillingEnabledSelect">
+                <option value="true">Ativada (gera cobrança pendente ao agendar)</option>
+                <option value="false">Desativada (lançamento manual)</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sage" style="width:100%;" onclick="saveAutoBillingConfig()">💾 Salvar Configuração de Cobrança</button>
+            </div>
+          </div>
+
+          <div id="pendingChargesBox" style="margin-top:14px;"></div>
         </div>
 
         <div class="grid-4">
@@ -897,27 +976,40 @@
       <section id="tab-marketing" class="tab-section">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Marketing, Bio & Conteúdo Clínico</h1>
-            <p class="page-desc">Cartão de apresentação, links de redes sociais, métricas de divulgação e ideias de posts éticos.</p>
+            <h1 class="page-title">Marketing Ético, Bio & Conteúdo Clínico</h1>
+            <p class="page-desc">Cartão profissional, links de redes sociais, funil de captação, calendário editorial e roteiros prontos (Resolução CFP).</p>
           </div>
-          <button class="btn btn-primary" onclick="saveMarketingProfile()">💾 Salvar Dados de Divulgação</button>
+          <button class="btn btn-primary" onclick="saveMarketingProfile()">💾 Salvar Tudo de Marketing</button>
+        </div>
+
+        
+        <div class="card" style="margin-bottom:18px; border-left:4px solid var(--sage);">
+          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">🎨 Identidade Visual do Perfil (@psicologabeatrizparente)</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+            Paleta editorial baseada nas artes do perfil: terracota/caramelo, verde oliva/sálvia, off-white/areia e tipografia limpa com destaque em manuscrita/serifa.
+          </p>
+          <div class="grid-3" style="gap:10px; margin-bottom:0;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('mktTopicSelect').value='ansiedade'; document.getElementById('mktFormatSelect').value='stories'; generatePostDraft();">Lembrete: não se preocupe com o que foge do controle</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('mktTopicSelect').value='terapia'; document.getElementById('mktFormatSelect').value='carrossel'; generatePostDraft();">Avaliação Neuropsicológica & Psicoterapia</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('mktTopicSelect').value='descanso'; document.getElementById('mktFormatSelect').value='legenda'; generatePostDraft();">Acolhimento, pausa e cuidado cotidiano</button>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:18px;">
           <div class="card">
-            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Cartão Profissional & Links</h3>
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">🌐 Cartão Profissional & Links</h3>
             <div class="form-group">
               <label>Título / Especialidade na Bio</label>
-              <input type="text" id="mktHeadline" value="Psicóloga Clínica • Saúde Mental da Mulher" />
+              <input type="text" id="mktHeadline" value="Psicóloga Clínica & Neuropsicóloga" />
             </div>
             <div class="grid-2" style="gap:10px;">
               <div class="form-group">
                 <label>Instagram (@usuario)</label>
-                <input type="text" id="mktInstagram" value="@erydastudiepsi" />
+                <input type="text" id="mktInstagram" value="@psicologabeatrizparente" />
               </div>
               <div class="form-group">
-                <label>WhatsApp de Agendamento</label>
-                <input type="text" id="mktWhatsapp" placeholder="(88) 99999-0000" />
+                <label>WhatsApp Profissional (Recebe Formulários)</label>
+                <input type="text" id="mktWhatsapp" value="(88) 9718-4666" placeholder="(88) 9718-4666" />
               </div>
             </div>
             <div class="grid-2" style="gap:10px;">
@@ -926,13 +1018,13 @@
                 <input type="text" id="mktBookingUrl" placeholder="https://..." />
               </div>
               <div class="form-group">
-                <label>TikTok / LinkedIn / Outro Link</label>
-                <input type="text" id="mktOtherLink" placeholder="https://..." />
+                <label>TikTok / LinkedIn / YouTube</label>
+                <input type="text" id="mktOtherLink" value="https://www.instagram.com/psicologabeatrizparente/" placeholder="https://www.instagram.com/psicologabeatrizparente/" />
               </div>
             </div>
             <div class="form-group">
-              <label>Mensagem de Boas-Vindas para Novos Contatos</label>
-              <textarea id="mktWelcomeMsg" style="min-height:78px;">Olá! Que bom ter você por aqui. Os atendimentos psicológicos são realizados com sigilo, acolhimento e escuta ética. Para agendar ou tirar dúvidas sobre horários, entre em contato por aqui.</textarea>
+              <label>Pitch / Mensagem de Boas-Vindas</label>
+              <textarea id="mktWelcomeMsg" style="min-height:76px;">Olá! Que bom ter você por aqui. Os atendimentos psicológicos são realizados com sigilo, acolhimento e escuta ética. Para agendar ou tirar dúvidas sobre horários, entre em contato por aqui.</textarea>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-sage" onclick="copyBioCard()">📋 Copiar Cartão & Links</button>
@@ -941,46 +1033,115 @@
           </div>
 
           <div class="card">
-            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">Métricas de Divulgação & Retorno (Manual)</h3>
+            <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:12px;">📊 Funil de Captação & Conversão</h3>
             <div class="grid-2" style="gap:10px;">
               <div class="form-group">
-                <label>Cliques / Contatos na Semana</label>
-                <input type="number" min="0" id="mktClicks" value="24" onchange="renderMarketingCharts()" />
+                <label>Visitas / Cliques na Bio</label>
+                <input type="number" min="0" id="mktClicks" value="48" onchange="renderMarketingCharts()" />
               </div>
               <div class="form-group">
-                <label>Novos Contatos via Instagram</label>
-                <input type="number" min="0" id="mktIgLeads" value="11" onchange="renderMarketingCharts()" />
+                <label>Contatos Recebidos (Direct/WhatsApp)</label>
+                <input type="number" min="0" id="mktIgLeads" value="18" onchange="renderMarketingCharts()" />
               </div>
               <div class="form-group">
                 <label>Primeiras Sessões Agendadas</label>
-                <input type="number" min="0" id="mktBookings" value="5" onchange="renderMarketingCharts()" />
+                <input type="number" min="0" id="mktBookings" value="9" onchange="renderMarketingCharts()" />
               </div>
               <div class="form-group">
-                <label>Posts Educativos Publicados (Mês)</label>
-                <input type="number" min="0" id="mktPosts" value="8" onchange="renderMarketingCharts()" />
+                <label>Conteúdos Publicados (Mês)</label>
+                <input type="number" min="0" id="mktPosts" value="12" onchange="renderMarketingCharts()" />
               </div>
             </div>
             <div class="bar-chart" id="marketingFunnelChart"></div>
+            <div id="mktConversionRateLabel" style="margin-top:10px; font-size:0.8rem; color:var(--sage); font-weight:700;"></div>
           </div>
         </div>
 
-        <div class="card">
-          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">💡 Gerador de Roteiro Educativo (Ética CFP)</h3>
-          <div class="grid-2" style="gap:12px; align-items:end;">
+        <!-- Gerador Completo de Conteúdo & Roteiros -->
+        <div class="card" style="margin-bottom:18px;">
+          <h3 style="font-size:1.35rem; color:var(--bordo); margin-bottom:10px;">✨ Estúdio de Conteúdo Ético (Instagram, Reels, Carrossel & Stories)</h3>
+          <div class="grid-3" style="gap:10px; align-items:end;">
             <div class="form-group" style="margin-bottom:0;">
-              <label>Tema para Post / Carrossel / Reels</label>
+              <label>Formato do Conteúdo</label>
+              <select id="mktFormatSelect">
+                <option value="carrossel">Carrossel Educativo (5 slides)</option>
+                <option value="reels">Roteiro de Reels (30–45s)</option>
+                <option value="legenda">Post Único + Legenda Reflexiva</option>
+                <option value="stories">Sequência de Stories Interativos</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Tema Psicológico</label>
               <select id="mktTopicSelect">
                 <option value="limites">Como estabelecer limites sem culpa</option>
-                <option value="ansiedade">Ansiedade no dia a dia: o que observar</option>
-                <option value="descanso">Descanso não é preguiça: saúde emocional</option>
+                <option value="ansiedade">Ansiedade no dia a dia: sinais e manejo</option>
+                <option value="saude_mulher">Carga mental feminina e exaustão invisível</option>
+                <option value="autoestima">Autoestima e autocrítica: construindo gentileza</option>
+                <option value="tdah_adulto">Desatenção e procrastinação na vida adulta</option>
+                <option value="descanso">Descanso como necessidade emocional</option>
+                <option value="relacoes">Comunicação assertiva e vínculos saudáveis</option>
                 <option value="terapia">Como funciona a primeira sessão de terapia</option>
               </select>
             </div>
             <div>
-              <button type="button" class="btn btn-primary" style="width:100%;" onclick="generatePostDraft()">✨ Gerar Rascunho de Postagem</button>
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="generatePostDraft()">✨ Gerar Roteiro Completo</button>
             </div>
           </div>
-          <textarea id="mktPostDraft" style="min-height:130px; margin-top:12px;" placeholder="Clique em 'Gerar Rascunho de Postagem' para criar um texto educativo alinhado à ética profissional..."></textarea>
+          <textarea id="mktPostDraft" style="min-height:165px; margin-top:12px;" placeholder="Escolha o formato e o tema acima para gerar um roteiro completo alinhado ao Código de Ética Profissional..."></textarea>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyPostDraft()">📋 Copiar Roteiro</button>
+            <button type="button" class="btn btn-sm btn-sage" onclick="addDraftToEditorialCalendar()">📅 Salvar no Planejamento Editorial</button>
+          </div>
+        </div>
+
+        <!-- Planejamento Editorial & Banco de Scripts de Atendimento -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.3rem; color:var(--bordo); margin-bottom:10px;">🗓️ Planejamento Editorial</h3>
+            <form onsubmit="addEditorialItem(event)" style="margin-bottom:12px;">
+              <div class="grid-2" style="gap:8px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Data Prevista</label>
+                  <input type="date" id="edDate" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Canal / Formato</label>
+                  <select id="edChannel">
+                    <option value="Instagram Carrossel">Instagram Carrossel</option>
+                    <option value="Instagram Reels">Instagram Reels</option>
+                    <option value="Stories">Stories</option>
+                    <option value="LinkedIn / Artigo">LinkedIn / Artigo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:8px;">
+                <label>Título / Ideia do Conteúdo</label>
+                <input type="text" id="edTitle" placeholder="Ex.: 4 sinais de sobrecarga emocional na rotina" required />
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary" style="width:100%;">+ Adicionar ao Cronograma</button>
+            </form>
+            <div id="editorialList"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.3rem; color:var(--bordo); margin-bottom:10px;">💬 Scripts Rápidos para Primeiro Contato</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Mensagens éticas e acolhedoras prontas para copiar e responder interessados:</p>
+            <div class="list-item" style="flex-direction:column; align-items:stretch;">
+              <strong style="color:var(--bordo); font-size:0.86rem;">1. Primeiro contato / Informações sobre sessão</strong>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0;">Olá! Tudo bem? Os atendimentos têm duração de 50 minutos, nas modalidades online ou presencial, com total sigilo profissional. Posso te passar os horários disponíveis desta semana?</p>
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyQuickScript(0)">📋 Copiar Script</button>
+            </div>
+            <div class="list-item" style="flex-direction:column; align-items:stretch;">
+              <strong style="color:var(--bordo); font-size:0.86rem;">2. Explicação sobre honorários e funcionamento</strong>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0;">Na primeira sessão realizamos uma escuta inicial para compreender sua demanda, alinhar objetivos terapêuticos e combinar a frequência dos encontros. Caso queira reservar um horário, me avise qual turno prefere.</p>
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyQuickScript(1)">📋 Copiar Script</button>
+            </div>
+            <div class="list-item" style="flex-direction:column; align-items:stretch;">
+              <strong style="color:var(--bordo); font-size:0.86rem;">3. Retomada gentil com paciente inativo</strong>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0;">Olá! Passando para desejar uma boa semana e lembrar que, caso sinta necessidade de retomar seu espaço de escuta e cuidado terapêutico, sigo à disposição. Com carinho, Dra. Beatriz Parente.</p>
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyQuickScript(2)">📋 Copiar Script</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1015,32 +1176,56 @@
         </div>
       </section>
 
-      <!-- 10. CARTA DE CONFRATERNIZAÇÃO -->
-      <section id="tab-presente" class="tab-section">
+      <!-- 10. PRESENTE DE DOIS ANOS DE NAMORO -->
+      <section id="tab-namoro" class="tab-section">
         <div class="page-header">
           <div>
-            <h1 class="page-title">Um Presente para Você</h1>
-            <p class="page-desc">Confraternização &bull; Amigo Artesanal</p>
+            <h1 class="page-title">2 Anos de Namoro</h1>
+            <p class="page-desc">Um presente especial para a Dra. Beatriz Parente</p>
           </div>
         </div>
 
         <div class="gift-card">
           <div style="text-align:center; margin-bottom:16px;">
-            <h2 class="serif" style="font-size:1.85rem; color:var(--bordo);">Para a Psicóloga Éryda Dutra</h2>
+            <h2 class="serif" style="font-size:1.85rem; color:var(--bordo);">2 Anos ao Seu Lado, Bia</h2>
           </div>
-          <div id="giftMessageDisplay" style="font-size:0.96rem; line-height:1.75; color:var(--text-main); white-space:pre-line;">Oi, Éryda!
+          <div id="anniversaryMessageDisplay" style="font-size:0.96rem; line-height:1.75; color:var(--text-main); white-space:pre-line;">Oi, Bia!
 
-No nosso amigo artesanal, quis preparar algo diferente e que tivesse a ver com esse momento tão especial que você está vivendo na Psicologia.
+Celebrar dois anos de namoro ao seu lado é motivo de muita alegria e gratidão. Ver você crescer na Psicologia e na Neuropsicologia, construindo sua história com tanta dedicação e cuidado, me inspira todos os dias.
 
-Criei esse espaço pensando na sua rotina de atendimentos — com as cores que você gosta e tudo funcionando de forma simples e privada direto no seu aparelho, para organizar seus pacientes, registrar sessões por voz, acompanhar seu financeiro e emitir seus documentos quando precisar.
+Fiz esse consultório digital pensando em facilitar o seu dia a dia — reunindo agenda, prontuário, escalas, neuropsicologia, financeiro e documentos em um só lugar, com a sua cara e com total privacidade.
 
-Desejo muito sucesso, realizações e leveza nessa nova etapa profissional. Que seja uma linda jornada!
-
-Com carinho,
-Sâmia ✨</div>
+Que venham muitos outros anos de parceria, cumplicidade e conquistas juntas. Te amo! ✨</div>
           <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <span style="font-size:0.78rem; color:var(--text-muted);">📱 No iPad/iPhone ou Android, use <strong>Compartilhar &gt; Adicionar à Tela de Início</strong>.</span>
-            <button class="btn btn-sm btn-outline" onclick="editGiftMessage()">✏️ Editar Mensagem</button>
+            <span style="font-size:0.78rem; color:var(--text-muted);">📱 No celular ou tablet, use <strong>Compartilhar &gt; Adicionar à Tela de Início</strong>.</span>
+            <button class="btn btn-sm btn-outline" onclick="editAnniversaryMessage()">✏️ Editar Mensagem</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. PRESENTE DE NATAL -->
+      <section id="tab-natal" class="tab-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Presente de Natal</h1>
+            <p class="page-desc">Boas festas e um novo ciclo cheio de luz</p>
+          </div>
+        </div>
+
+        <div class="gift-card" style="border-color:var(--sage);">
+          <div style="text-align:center; margin-bottom:16px;">
+            <h2 class="serif" style="font-size:1.85rem; color:var(--sage);">Feliz Natal, Dra. Beatriz Parente</h2>
+          </div>
+          <div id="christmasMessageDisplay" style="font-size:0.96rem; line-height:1.75; color:var(--text-main); white-space:pre-line;">Feliz Natal, Bia! 🎄✨
+
+Que este Natal traga descanso para a mente, paz para o coração e momentos bem leves com quem você ama.
+
+Que o encerramento do ano renove suas energias e abra caminho para um novo ciclo cheio de saúde, realizações clínicas e felicidade. Com muito carinho,
+
+Sâmia</div>
+          <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:0.78rem; color:var(--text-muted);">✨ Mensagem personalizada de Natal para a Dra. Beatriz Parente.</span>
+            <button class="btn btn-sm btn-outline" onclick="editChristmasMessage()">✏️ Editar Mensagem</button>
           </div>
         </div>
       </section>
@@ -1110,29 +1295,73 @@ Sâmia ✨</div>
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-        <rect width="200" height="200" fill="#F7ECEF"/>
-        <circle cx="100" cy="100" r="96" fill="#FAF6F0" stroke="#5C1D2E" stroke-width="4"/>
-        <path d="M52 88 C48 135, 45 170, 56 195 L144 195 C155 170, 152 135, 148 88 C146 52, 126 36, 100 36 C74 36, 54 52, 52 88 Z" fill="#231715"/>
-        <path d="M84 114 L84 142 L116 142 L116 114 Z" fill="#E8B89A"/>
-        <path d="M68 142 L132 142 L145 198 L55 198 Z" fill="#FFFFFF"/>
-        <path d="M44 162 C52 144, 70 140, 82 140 L100 176 L118 140 C130 140, 148 144, 156 162 L166 200 L34 200 Z" fill="#5C1D2E"/>
-        <ellipse cx="100" cy="88" rx="31" ry="37" fill="#F1C5A8"/>
-        <circle cx="87" cy="84" r="3.2" fill="#231715"/>
-        <circle cx="113" cy="84" r="3.2" fill="#231715"/>
-        <path d="M88 101 Q100 113 112 101 Z" fill="#FFFFFF"/>
-      </svg>
-    `);
+    const DEFAULT_AVATAR = "data:image/jpeg;base64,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";;
 
-    const STORAGE_KEY = 'consultorio_eryda_dutra_v7';
+    const STORAGE_KEY = 'consultorio_beatriz_parente_v1';
     const todayIso = new Date().toISOString().split('T')[0];
 
     // Biblioteca ampliada de instrumentos clínicos e roteiros por área da psicologia
     const BUILTIN_SCALES = [
       {
+        id: 'neuro_bateria_planejamento',
+        title: 'Protocolo de Planejamento de Bateria Neuropsicológica',
+        category: 'Neuropsicologia & Avaliação',
+        ageRange: 'Crianças, Adolescentes e Adultos',
+        duration: '10 min',
+        description: 'Organiza hipótese diagnóstica, domínios cognitivos (atenção, memória, funções executivas, linguagem, visuoconstrução) e sessões de testagem.',
+        qualitative: true,
+        questions: [
+          '1. Queixa principal e encaminhamento (médico, escola, família ou demanda espontânea):',
+          '2. Hipóteses diagnósticas iniciais e diagnósticos diferenciais a investigar:',
+          '3. Domínios cognitivos selecionados (Atenção, Memória, Funções Executivas, Linguagem, Habilidades Visuoconstrutivas, Inteligência):',
+          '4. Instrumentos e testes previstos por sessão (Sessão 1, Sessão 2, Sessão 3...):',
+          '5. Observações comportamentais durante a testagem (fadiga, engajamento, manejo de frustração):',
+          '6. Síntese para devolutiva e encaminhamentos interdisciplinares:'
+        ]
+      },
+      {
+        id: 'neuro_funcoes_executivas',
+        title: 'Rastreio Ecológico de Funções Executivas & Memória Operacional (6 itens)',
+        category: 'Neuropsicologia & Avaliação',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Investiga planejamento, flexibilidade cognitiva, controle inibitório e memória de trabalho no cotidiano.',
+        options: [
+          { label: 'Nunca (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Dificuldade para iniciar tarefas complexas ou estimar o tempo necessário para concluí-las.',
+          'Esquecer instruções recentes ou o que ia fazer logo após mudar de ambiente.',
+          'Dificuldade para alternar entre tarefas ou adaptar-se quando um plano muda de repente.',
+          'Agir ou falar antes de avaliar as consequências imediatas.',
+          'Perder prazos, compromissos ou objetos importantes por falha de organização.',
+          'Fadiga mental rápida ao lidar com atividades que exigem raciocínio sustentado.'
+        ],
+        interpret: (s) => s <= 5 ? 'Funcionamento executivo preservado (0–5)' : s <= 11 ? 'Dificuldades executivas moderadas — correlacionar com testagem formal (6–11)' : 'Prejuízo executivo acentuado no dia a dia (12–18)'
+      },
+      {
+        id: 'neuro_anamnese_desenvolvimento',
+        title: 'Anamnese Neuropsicológica & Marcos do Desenvolvimento',
+        category: 'Neuropsicologia & Avaliação',
+        ageRange: 'Infantil, Adolescente e Adulto',
+        duration: '15 min',
+        description: 'Levantamento de gestação, marcos motores e de linguagem, histórico escolar, sono e histórico familiar.',
+        qualitative: true,
+        questions: [
+          '1. Gestação, parto e intercorrências neonatais:',
+          '2. Marcos do desenvolvimento neuropsicomotor e aquisição da linguagem:',
+          '3. Histórico escolar e desempenho acadêmico (alfabetização, leitura, escrita, cálculo):',
+          '4. Histórico médico, exames neurológicos, medicações e terapias anteriores:',
+          '5. Rotina atual de sono, alimentação, telas e autonomia nas atividades diárias:',
+          '6. Histórico familiar de transtornos do neurodesenvolvimento ou condições neurológicas/psiquiátricas:'
+        ]
+      },
+      {
         id: 'rastreio_ansiedade',
-        title: 'Rastreio de Ansiedade & Tensão (7 itens)',
+        title: 'Rastreio de Ansiedade Generalizada & Tensão (7 itens)',
         category: 'Ansiedade & Estresse',
         ageRange: 'Adolescentes e Adultos',
         duration: '3 min',
@@ -1153,6 +1382,29 @@ Sâmia ✨</div>
           'Sensação de apreensão como se algo ruim pudesse acontecer.'
         ],
         interpret: (s) => s <= 4 ? 'Sintomas mínimos (0–4)' : s <= 9 ? 'Ansiedade leve (5–9)' : s <= 14 ? 'Ansiedade moderada (10–14)' : 'Ansiedade acentuada (15–21)'
+      },
+      {
+        id: 'ansiedade_social_fobia',
+        title: 'Rastreio de Ansiedade Social & Exposição (6 itens)',
+        category: 'Ansiedade & Estresse',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Avalia desconforto diante de julgamento social, fala em público e situações de interação.',
+        options: [
+          { label: 'Nada / Nunca (0)', score: 0 },
+          { label: 'Um pouco (1)', score: 1 },
+          { label: 'Moderadamente (2)', score: 2 },
+          { label: 'Intensamente (3)', score: 3 }
+        ],
+        questions: [
+          'Medo de ser observada(o), avaliada(o) ou julgada(o) negativamente por outras pessoas.',
+          'Evitar falar em reuniões, grupos ou ambientes sociais por receio de errar.',
+          'Desconforto físico (rubor, palpitação, tremor) em situações sociais.',
+          'Revisar mentalmente conversas passadas com autocrítica intensa.',
+          'Dificuldade para expressar opiniões divergentes por medo de rejeição.',
+          'Antecipar cenários negativos antes de encontros ou compromissos.'
+        ],
+        interpret: (s) => s <= 5 ? 'Ansiedade social leve/situacional (0–5)' : s <= 11 ? 'Ansiedade social moderada (6–11)' : 'Ansiedade social acentuada (12–18)'
       },
       {
         id: 'estresse_sobrecarga',
@@ -1178,6 +1430,29 @@ Sâmia ✨</div>
         interpret: (s) => s <= 5 ? 'Estresse baixo (0–5)' : s <= 11 ? 'Estresse moderado (6–11)' : 'Sobrecarga elevada (12–18)'
       },
       {
+        id: 'burnout_esgotamento',
+        title: 'Rastreio de Esgotamento Ocupacional & Burnout (6 itens)',
+        category: 'Ansiedade & Estresse',
+        ageRange: 'Adultos',
+        duration: '3 min',
+        description: 'Investiga exaustão física/mental ligada ao trabalho ou estudos, distanciamento e queda de eficácia.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Algumas vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Acordar já com sensação de esgotamento antes de iniciar o trabalho/estudo.',
+          'Sentir-se emocionalmente drenada(o) pelas responsabilidades profissionais.',
+          'Perceber irritabilidade ou distanciamento afetivo com colegas/demandas.',
+          'Sensação de que o esforço entregue nunca é suficiente.',
+          'Dificuldade para desconectar mentalmente das tarefas fora do expediente.',
+          'Queda na motivação e no senso de realização pessoal.'
+        ],
+        interpret: (s) => s <= 5 ? 'Baixo risco de esgotamento (0–5)' : s <= 11 ? 'Sinais moderados de sobrecarga ocupacional (6–11)' : 'Risco elevado de burnout — priorizar limites e descanso (12–18)'
+      },
+      {
         id: 'humor_vitalidade',
         title: 'Monitoramento de Humor & Vitalidade (6 itens)',
         category: 'Humor & Bem-Estar',
@@ -1201,12 +1476,56 @@ Sâmia ✨</div>
         interpret: (s) => s <= 4 ? 'Oscilação leve (0–4)' : s <= 9 ? 'Rebaixamento moderado (5–9)' : 'Alerta clínico importante (10–18)'
       },
       {
-        id: 'autoestima_autocuidado',
-        title: 'Índice de Autoestima & Autocuidado (5 itens)',
+        id: 'bem_estar_subjetivo',
+        title: 'Índice de Bem-Estar & Vitalidade Positiva (5 itens)',
         category: 'Humor & Bem-Estar',
         ageRange: 'Adolescentes e Adultos',
-        duration: '2–3 min',
-        description: 'Observa valorização pessoal, compaixão consigo mesma(o) e priorização do próprio cuidado.',
+        duration: '2 min',
+        description: 'Avalia presença de estados positivos, calma, vigor e interesse cotidiano nas últimas duas semanas.',
+        options: [
+          { label: 'Em nenhum momento (0)', score: 0 },
+          { label: 'Em poucos momentos (1)', score: 1 },
+          { label: 'Na maior parte do tempo (2)', score: 2 },
+          { label: 'O tempo todo (3)', score: 3 }
+        ],
+        questions: [
+          'Senti-me alegre, acolhida(o) e de bom humor.',
+          'Senti-me calma(o) e tranquila(o) comigo mesma(o).',
+          'Senti-me ativa(o), disposta(o) e com energia.',
+          'Acordei me sentindo descansada(o) e renovada(o).',
+          'Meu dia a dia foi preenchido por coisas que me interessam.'
+        ],
+        interpret: (s) => s >= 11 ? 'Bem-estar elevado (11–15)' : s >= 6 ? 'Bem-estar moderado (6–10)' : 'Bem-estar reduzido — investigar fatores de desgaste (0–5)'
+      },
+      {
+        id: 'sentido_vida_proposito',
+        title: 'Escala de Sentido de Vida, Valores & Direção (5 itens)',
+        category: 'Humor & Bem-Estar',
+        ageRange: 'Adultos',
+        duration: '3 min',
+        description: 'Explora clareza de propósito, alinhamento com valores pessoais e senso de direção.',
+        options: [
+          { label: 'Discordo totalmente (0)', score: 0 },
+          { label: 'Discordo parcialmente (1)', score: 1 },
+          { label: 'Concordo parcialmente (2)', score: 2 },
+          { label: 'Concordo totalmente (3)', score: 3 }
+        ],
+        questions: [
+          'Tenho clareza sobre o que realmente importa e dá sentido à minha vida.',
+          'Minhas escolhas atuais refletem meus próprios valores, não apenas expectativas externas.',
+          'Consigo enxergar possibilidades de crescimento mesmo em fases difíceis.',
+          'Sinto que minhas ações cotidianas têm propósito.',
+          'Tenho metas pessoais que me motivam para os próximos meses.'
+        ],
+        interpret: (s) => s >= 11 ? 'Forte senso de propósito e direção (11–15)' : s >= 6 ? 'Em fase de redefinição de valores (6–10)' : 'Desorientação existencial — explorar valores e identidade (0–5)'
+      },
+      {
+        id: 'saude_mulher_autoestima',
+        title: 'Saúde Mental da Mulher, Carga Mental & Autoestima (6 itens)',
+        category: 'Saúde da Mulher & Autoestima',
+        ageRange: 'Mulheres Adultas',
+        duration: '3 min',
+        description: 'Avalia sobrecarga invisível, culpa ao priorizar-se, autoimagem e validação das próprias necessidades.',
         options: [
           { label: 'Raramente (0)', score: 0 },
           { label: 'Às vezes (1)', score: 1 },
@@ -1214,13 +1533,36 @@ Sâmia ✨</div>
           { label: 'Quase sempre (3)', score: 3 }
         ],
         questions: [
-          'Reconhecer qualidades e conquistas pessoais sem minimizá-las.',
-          'Tratar-se com compreensão quando comete um erro ou falha.',
-          'Colocar suas próprias necessidades de saúde em prioridade justa.',
-          'Sentir-se merecedora(o) de descanso e bons vínculos.',
-          'Manter postura respeitosa diante das próprias limitações.'
+          'Sentir culpa quando reserva um tempo exclusivo para descansar ou cuidar de si.',
+          'Assumir mentalmente o planejamento e o cuidado de todos ao redor.',
+          'Minimizar suas próprias conquistas ou atribuí-las apenas à sorte.',
+          'Dificuldade para dizer "não" por medo de desagradar ou parecer egoísta.',
+          'Cobrança excessiva em relação ao corpo, aparência ou desempenho.',
+          'Sentir que precisa estar sempre forte e disponível para os outros.'
         ],
-        interpret: (s) => s >= 11 ? 'Autoestima e autocuidado fortalecidos (11–15)' : s >= 6 ? 'Em construção / oscilante (6–10)' : 'Foco prioritário em autoestima e autocompaixão (0–5)'
+        interpret: (s) => s <= 5 ? 'Equilíbrio preservado (0–5)' : s <= 11 ? 'Sobrecarga emocional moderada (6–11)' : 'Alta carga mental e autocrítica — trabalhar limites e autocompaixão (12–18)'
+      },
+      {
+        id: 'autocompaixao_autoeficacia',
+        title: 'Escala de Autocompaixão & Autoeficácia (5 itens)',
+        category: 'Saúde da Mulher & Autoestima',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '2–3 min',
+        description: 'Observa acolhimento interno diante de falhas e confiança na capacidade de enfrentar desafios.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Tratar-se com gentileza e compreensão quando algo não sai como planejado.',
+          'Reconhecer que falhar e sentir vulnerabilidade faz parte da experiência humana.',
+          'Confiar na própria capacidade de encontrar saídas diante de problemas.',
+          'Manter postura acolhedora consigo mesma(o) em dias difíceis.',
+          'Reconhecer recursos internos já superados em momentos anteriores.'
+        ],
+        interpret: (s) => s >= 11 ? 'Autocompaixão e autoeficácia fortalecidas (11–15)' : s >= 6 ? 'Em desenvolvimento (6–10)' : 'Autocrítica elevada — fortalecer recursos internos (0–5)'
       },
       {
         id: 'rastreio_tdah_atencao',
@@ -1269,6 +1611,28 @@ Sâmia ✨</div>
         interpret: (s) => s <= 5 ? 'Poucos traços relatados (0–5)' : s <= 11 ? 'Traços moderados — aprofundar história de vida (6–11)' : 'Traços acentuados — indicar avaliação neuropsicológica completa (12–18)'
       },
       {
+        id: 'altas_habilidades_perfil',
+        title: 'Indicadores de Altas Habilidades / Intensidade Cognitiva (5 itens)',
+        category: 'Neurodesenvolvimento (TDAH & TEA)',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Explora curiosidade intelectual intensa, pensamento rápido, sensibilidade emocional e perfeccionismo.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Muito frequentemente (3)', score: 3 }
+        ],
+        questions: [
+          'Necessidade constante de estímulo intelectual e aprofundamento em assuntos complexos.',
+          'Sensação de pensar rápido demais ou fazer conexões que outras pessoas demoram a notar.',
+          'Alta sensibilidade emocional, ética e senso aguçado de justiça.',
+          'Perfeccionismo elevado e frustração com tarefas repetitivas ou superficiais.',
+          'Sentimento recorrente de descompasso ou não pertencimento em grupos comuns.'
+        ],
+        interpret: (s) => s <= 5 ? 'Baixa presença de indicadores (0–5)' : s <= 10 ? 'Indicadores moderados (6–10)' : 'Forte presença de traços — considerar aprofundamento psicopedagógico/neuropsicológico (11–15)'
+      },
+      {
         id: 'rotina_sono_estresse',
         title: 'Check-up de Sono, Sobrecarga & Recuperação (5 itens)',
         category: 'Sono, Rotina & Hábitos',
@@ -1291,9 +1655,151 @@ Sâmia ✨</div>
         interpret: (s) => s <= 4 ? 'Rotina preservada (0–4)' : s <= 9 ? 'Sobrecarga moderada (5–9)' : 'Esgotamento elevado (10–15)'
       },
       {
+        id: 'habitos_alimentacao_corpo',
+        title: 'Relação com Alimentação, Corpo & Autocuidado Físico (5 itens)',
+        category: 'Sono, Rotina & Hábitos',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Observa impacto das emoções na alimentação, sinais de fome/saciedade e cuidados básicos.',
+        options: [
+          { label: 'Nunca (0)', score: 0 },
+          { label: 'Raramente (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Usar a comida como principal forma de aliviar ansiedade, tédio ou tristeza.',
+          'Pular refeições ou esquecer de beber água por excesso de demandas.',
+          'Sentir culpa ou autocrítica após comer.',
+          'Dificuldade para manter regularidade mínima de movimento físico ou descanso.',
+          'Desconexão com os sinais físicos de cansaço, fome ou tensão muscular.'
+        ],
+        interpret: (s) => s <= 4 ? 'Relação equilibrada com hábitos físicos (0–4)' : s <= 9 ? 'Oscilações ligadas ao estresse (5–9)' : 'Atenção clínica para regulação emocional e autocuidado (10–15)'
+      },
+      {
+        id: 'toc_pensamentos_rituais',
+        title: 'Rastreio de Pensamentos Intrusivos & Verificação (5 itens)',
+        category: 'Sono, Rotina & Hábitos',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Avalia presença de pensamentos repetitivos indesejados e necessidade de checagem ou rituais.',
+        options: [
+          { label: 'Nunca (0)', score: 0 },
+          { label: 'Leve (1)', score: 1 },
+          { label: 'Moderado (2)', score: 2 },
+          { label: 'Intenso (3)', score: 3 }
+        ],
+        questions: [
+          'Pensamentos ou imagens repetitivas que surgem sem vontade e geram desconforto.',
+          'Necessidade de conferir portas, mensagens, tarefas ou detalhes várias vezes.',
+          'Sensação de que algo ruim acontecerá se não fizer algo de um jeito específico.',
+          'Gasto significativo de tempo organizando ou repetindo ações para aliviar ansiedade.',
+          'Dificuldade para tolerar dúvidas ou incertezas cotidianas.'
+        ],
+        interpret: (s) => s <= 4 ? 'Sem indicadores relevantes (0–4)' : s <= 9 ? 'Traços obsessivo-compulsivos leves/moderados (5–9)' : 'Indicadores elevados — investigar impacto funcional (10–15)'
+      },
+      {
+        id: 'vinculos_apego_relacoes',
+        title: 'Estilos de Apego, Limites & Satisfação Relacional (6 itens)',
+        category: 'Relações, Apego & Família',
+        ageRange: 'Adultos',
+        duration: '3 min',
+        description: 'Avalia segurança afetiva, medo de abandono, comunicação assertiva e reciprocidade nos vínculos.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Medo intenso de ser rejeitada(o) ou abandonada(o) por pessoas importantes.',
+          'Dificuldade para confiar plenamente ou permitir vulnerabilidade afetiva.',
+          'Anular as próprias vontades para evitar conflitos no relacionamento.',
+          'Sentir-se sobrecarregada(o) por assumir problemas emocionais dos outros.',
+          'Dificuldade para conversar com clareza sobre incômodos e limites.',
+          'Sensação de insegurança quando o outro precisa de espaço individual.'
+        ],
+        interpret: (s) => s <= 5 ? 'Vínculos com boa base de segurança (0–5)' : s <= 11 ? 'Pontos de atenção em limites e comunicação (6–11)' : 'Insegurança relacional acentuada — trabalhar apego e assertividade (12–18)'
+      },
+      {
+        id: 'dinamica_familiar_roteiro',
+        title: 'Mapeamento de Dinâmica Familiar & Rede de Apoio',
+        category: 'Relações, Apego & Família',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '6 min',
+        description: 'Roteiro qualitativo para mapear vínculos familiares, papéis assumidos e fontes reais de suporte.',
+        qualitative: true,
+        questions: [
+          '1. Quem faz parte da sua rede de apoio hoje e com quem você realmente conta?',
+          '2. Qual papel você costuma ocupar na sua família (cuidadora, mediadora, distante, etc.)?',
+          '3. Quais conflitos ou padrões familiares mais afetam seu bem-estar atual?',
+          '4. Que limite familiar precisa ser construído ou fortalecido neste momento?'
+        ]
+      },
+      {
+        id: 'regulacao_emocional_impulsos',
+        title: 'Escala de Regulação Emocional & Tolerância ao Mal-Estar (6 itens)',
+        category: 'Trauma, Luto & Regulação',
+        ageRange: 'Adolescentes e Adultos',
+        duration: '3 min',
+        description: 'Avalia clareza emocional, controle de impulsos em momentos de crise e estratégias de acalmia.',
+        options: [
+          { label: 'Raramente (0)', score: 0 },
+          { label: 'Às vezes (1)', score: 1 },
+          { label: 'Frequentemente (2)', score: 2 },
+          { label: 'Quase sempre (3)', score: 3 }
+        ],
+        questions: [
+          'Quando fico muito chateada(o), tenho dificuldade para identificar exatamente o que sinto.',
+          'Sinto que minhas emoções tomam conta de mim de forma avassaladora.',
+          'Quando estou abalada(o), tenho dificuldade para me concentrar em qualquer tarefa.',
+          'Ajo por impulso em momentos de raiva ou angústia e depois me arrependo.',
+          'Acredito que vou permanecer presa(o) no sofrimento por muito tempo.',
+          'Tenho dificuldade para encontrar estratégias saudáveis de me acalmar sozinha(o).'
+        ],
+        interpret: (s) => s <= 5 ? 'Boa capacidade de regulação emocional (0–5)' : s <= 11 ? 'Dificuldade moderada em momentos de ativação (6–11)' : 'Desregulação emocional acentuada — priorizar habilidades de manejo de crise (12–18)'
+      },
+      {
+        id: 'luto_transicoes_vida',
+        title: 'Roteiro de Elaboração de Luto, Perdas & Transições',
+        category: 'Trauma, Luto & Regulação',
+        ageRange: 'Adultos',
+        duration: '8 min',
+        description: 'Acolhimento estruturado para perdas afetivas, rupturas, mudanças de fase de vida ou lutos simbólicos.',
+        qualitative: true,
+        questions: [
+          '1. Qual perda, ruptura ou transição marca este momento da sua história?',
+          '2. Como essa mudança tem impactado seu sono, rotina e vínculos?',
+          '3. Quais sentimentos têm sido mais difíceis de acolher (saudade, raiva, culpa, alívio, medo)?',
+          '4. O que ajuda você a honrar essa história enquanto reconstrói o presente?'
+        ]
+      },
+      {
+        id: 'trauma_hipervigilancia',
+        title: 'Rastreio de Impacto de Eventos Estressores & Hipervigilância (5 itens)',
+        category: 'Trauma, Luto & Regulação',
+        ageRange: 'Adultos',
+        duration: '3 min',
+        description: 'Observa lembranças intrusivas, evitação de gatilhos e estado de alerta após experiências difíceis.',
+        options: [
+          { label: 'Nada (0)', score: 0 },
+          { label: 'Um pouco (1)', score: 1 },
+          { label: 'Moderadamente (2)', score: 2 },
+          { label: 'Intensamente (3)', score: 3 }
+        ],
+        questions: [
+          'Lembranças, imagens ou sonhos perturbadores ligados a uma experiência difícil.',
+          'Evitar lugares, conversas ou pessoas que lembrem o ocorrido.',
+          'Estar constantemente em alerta, sobressaltada(o) ou desconfiada(o).',
+          'Sentir-se distante emocionalmente ou entorpecida(o) diante das coisas.',
+          'Crenças negativas persistentes sobre si mesma(o) ou sobre a segurança no mundo.'
+        ],
+        interpret: (s) => s <= 4 ? 'Baixo impacto residual (0–4)' : s <= 9 ? 'Sinais moderados de estresse pós-evento (5–9)' : 'Impacto elevado — conduzir estabilização e acolhimento focal (10–15)'
+      },
+      {
         id: 'rpd_estruturado',
         title: 'Registro de Pensamentos & Regulação Emocional (RPD)',
-        category: 'Vínculos, Metas & TCC',
+        category: 'TCC, Esquemas & Anamnese',
         ageRange: 'Todas as idades',
         duration: '5–8 min',
         description: 'Mapeia situação gatilho, pensamento automático, emoção, comportamento e reestruturação cognitiva.',
@@ -1307,24 +1813,40 @@ Sâmia ✨</div>
         ]
       },
       {
-        id: 'metas_vinculos_tcc',
-        title: 'Inventário de Metas Terapêuticas & Vínculos',
-        category: 'Vínculos, Metas & TCC',
+        id: 'conceitualizacao_esquemas',
+        title: 'Mapa de Crenças Centrais & Esquemas Emocionais',
+        category: 'TCC, Esquemas & Anamnese',
+        ageRange: 'Adultos',
+        duration: '10 min',
+        description: 'Identifica crenças sobre si, sobre os outros, regras condicionais ("se... então...") e estratégias compensatórias.',
+        qualitative: true,
+        questions: [
+          '1. Crenças centrais sobre si mesma(o) em momentos de crise (ex.: incapacidade, desamor, inadequação):',
+          '2. Visão predominante sobre as outras pessoas e o mundo:',
+          '3. Regras e pressupostos rígidos (ex.: "Se eu não der conta de tudo, serei rejeitada"):',
+          '4. Estratégias de enfrentamento mais usadas (evitação, hipercompensação, submissão):',
+          '5. Recursos e evidências que fortalecem crenças mais saudáveis:'
+        ]
+      },
+      {
+        id: 'alianca_metas_tcc',
+        title: 'Inventário de Metas Terapêuticas & Aliança Clínica',
+        category: 'TCC, Esquemas & Anamnese',
         ageRange: 'Adolescentes e Adultos',
         duration: '6 min',
-        description: 'Ajuda a definir objetivos concretos do processo terapêutico e pontos de atenção nas relações.',
+        description: 'Define objetivos concretos da psicoterapia e avalia como o paciente percebe o espaço terapêutico.',
         qualitative: true,
         questions: [
           '1. O que você gostaria que estivesse diferente na sua vida daqui a alguns meses?',
-          '2. Quais relações ou vínculos exigem mais cuidado, diálogo ou limites hoje?',
-          '3. Que hábito ou padrão emocional você deseja transformar primeiro?',
-          '4. Como saberemos que a terapia está ajudando você na prática?'
+          '2. Que hábito ou padrão emocional você deseja transformar primeiro?',
+          '3. Como você tem se sentido acolhida(o) e compreendida(o) nas sessões?',
+          '4. O que podemos ajustar no ritmo ou nas ferramentas da terapia para ajudar ainda mais?'
         ]
       },
       {
         id: 'anamnese_clinica',
-        title: 'Entrevista Inicial & Anamnese Clínica',
-        category: 'Vínculos, Metas & TCC',
+        title: 'Entrevista Inicial & Anamnese Clínica Completa',
+        category: 'TCC, Esquemas & Anamnese',
         ageRange: 'Adultos / Mulheres',
         duration: '15 min',
         description: 'Roteiro estruturado de acolhimento inicial, história de vida, rede de apoio e objetivos terapêuticos.',
@@ -1352,7 +1874,9 @@ Sâmia ✨</div>
           'Qual pequeno gesto de cuidado funcionou para você nas últimas semanas?',
           'Se pudesse deixar um bilhete para si mesma(o) lembrar amanhã, o que escreveria?',
           'O que hoje exige menos esforço do que exigia há seis meses?',
-          'Que limite você percebe que precisa proteger com mais firmeza?'
+          'Que limite você percebe que precisa proteger com mais firmeza?',
+          'Qual emoção apareceu mais vezes esta semana e o que ela tentava sinalizar?',
+          'O que você diria para uma amiga querida que estivesse vivendo exatamente o seu momento?'
         ]
       },
       {
@@ -1364,7 +1888,9 @@ Sâmia ✨</div>
           'Qual responsabilidade externa está ocupando o espaço do seu descanso?',
           'Que decisão pequena você pode tomar esta semana a favor da sua saúde?',
           'Como você diferencia cuidado genuíno de autocobrança excessiva?',
-          'O que você precisa soltar para abrir espaço para o que realmente importa?'
+          'O que você precisa soltar para abrir espaço para o que realmente importa?',
+          'Qual pedido de ajuda você vem adiando por querer resolver tudo sozinha(o)?',
+          'Que parte da sua rotina precisa de menos perfeccionismo e mais leveza?'
         ]
       },
       {
@@ -1375,24 +1901,77 @@ Sâmia ✨</div>
           'Que tipo de acolhimento você gostaria de receber, mas ainda tem dificuldade de pedir?',
           'Como está o equilíbrio entre cuidar dos outros e cuidar de si?',
           'Qual conversa pendente precisa de acolhimento e clareza?',
-          'Que vínculo traz sensação real de segurança e pertencimento na sua rotina?'
+          'Que vínculo traz sensação real de segurança e pertencimento na sua rotina?',
+          'O que você admira nas relações que funcionam bem na sua vida?',
+          'Como você costuma demonstrar afeto e como gosta de receber afeto?'
+        ]
+      },
+      {
+        id: 'autoestima_mulher',
+        name: 'Autoestima & Identidade',
+        cards: [
+          'Quais qualidades suas costumam passar despercebidas por você mesma(o)?',
+          'Em que momento recente você sentiu orgulho da forma como conduziu uma situação?',
+          'Que voz crítica interna costuma falar mais alto quando você está cansada(o)?',
+          'O que significa cuidar de si sem culpa na sua fase atual de vida?',
+          'Quais conquistas dos últimos dois anos você merece reconhecer hoje?',
+          'Se você não precisasse provar valor para ninguém, o que faria diferente?'
+        ]
+      },
+      {
+        id: 'regulacao_emocional',
+        name: 'Regulação Emocional',
+        cards: [
+          'Onde você sente primeiro no corpo quando a ansiedade começa a subir?',
+          'O que costuma funcionar como âncora para te trazer de volta ao presente?',
+          'Qual pensamento automático aparece com mais frequência nos dias difíceis?',
+          'Quando a mente acelera, qual pequeno passo concreto está ao seu alcance agora?',
+          'O que ajuda você a encerrar o dia e sinalizar ao corpo que é hora de descansar?',
+          'Que situação você pode encarar como um experimento, sem exigir certeza absoluta?'
+        ]
+      },
+      {
+        id: 'valores_futuro',
+        name: 'Valores & Projetos de Vida',
+        cards: [
+          'Se os próximos seis meses fossem guiados pelo que você valoriza, o que seria prioridade?',
+          'Que projeto ou desejo pessoal está guardado esperando o "momento perfeito"?',
+          'O que você quer preservar na sua vida daqui a cinco anos?',
+          'Qual pequeno hábito diário aproximaria você da pessoa que deseja ser?',
+          'O que hoje consome sua energia sem trazer retorno emocional ou prático?',
+          'Que passo corajoso, mesmo pequeno, faz sentido dar neste mês?'
+        ]
+      },
+      {
+        id: 'isso_nao_e_jogo',
+        name: 'Aprofundamento Clínico',
+        cards: [
+          'O que você evita dizer em voz alta porque parece pesado demais quando vira palavra?',
+          'Qual medo antigo ainda influencia decisões atuais da sua vida adulta?',
+          'O que você aprendeu cedo sobre pedir ajuda ou mostrar fragilidade?',
+          'Qual parte sua precisa de mais permissão para existir sem julgamento?',
+          'Se pudesse reescrever uma crença sobre si mesma(o), qual escolheria?',
+          'O que o seu silêncio costuma proteger?'
         ]
       }
     ];
 
+
     let appState = {
-      crp: '',
+      crp: 'CRP11/13828',
       pin: '',
       avatar: DEFAULT_AVATAR,
-      giftMessage: '',
+      anniversaryMessage: '',
+      christmasMessage: '',
       customScales: [],
       customDecks: [],
+      autoBilling: { key: '', enabled: true },
       marketing: {
-        headline: 'Psicóloga Clínica • Saúde Mental da Mulher',
-        instagram: '@erydastudiepsi',
-        whatsapp: '',
+        headline: 'Psicóloga Clínica & Neuropsicóloga',
+        instagram: '@psicologabeatrizparente',
+        whatsapp: '(88) 9718-4666',
         bookingUrl: '',
-        otherLink: '',
+        otherLink: 'https://www.instagram.com/psicologabeatrizparente/',
         welcomeMsg: 'Olá! Que bom ter você por aqui. Os atendimentos psicológicos são realizados com sigilo, acolhimento e escuta ética. Para agendar ou tirar dúvidas sobre horários, entre em contato por aqui.',
         clicks: 24,
         igLeads: 11,
@@ -1415,7 +1994,7 @@ Sâmia ✨</div>
               id: 's1',
               date: todayIso,
               text: 'Síntese Clínica: Sessão focada no reconhecimento de limites laborais e estratégias de autocuidado.',
-              evolution: 'FICHA DE EVOLUÇÃO CLÍNICA\nPaciente: Camila Vasconcelos\nProfissional: Dra. Éryda Dutra\n\nDemandas em foco: Sobrecarga profissional e dificuldade de dizer não.\nEvolução observada: Paciente apresentou maior clareza sobre seus limites e iniciou práticas de pausa na rotina.'
+              evolution: 'FICHA DE EVOLUÇÃO CLÍNICA\nPaciente: Camila Vasconcelos\nProfissional: Dra. Beatriz Parente\n\nDemandas em foco: Sobrecarga profissional e dificuldade de dizer não.\nEvolução observada: Paciente apresentou maior clareza sobre seus limites e iniciou práticas de pausa na rotina.'
             }
           ],
           scaleResults: []
@@ -1457,9 +2036,9 @@ Sâmia ✨</div>
 
     function updateDynamicGreeting() {
       const hour = new Date().getHours();
-      let g = 'Boa noite, Dra. Éryda!';
-      if (hour >= 5 && hour < 12) g = 'Bom dia, Dra. Éryda!';
-      else if (hour >= 12 && hour < 18) g = 'Boa tarde, Dra. Éryda!';
+      let g = 'Boa noite, Dra. Beatriz!';
+      if (hour >= 5 && hour < 12) g = 'Bom dia, Dra. Beatriz!';
+      else if (hour >= 12 && hour < 18) g = 'Boa tarde, Dra. Beatriz!';
       const el = document.getElementById('dynamicGreetingText');
       if (el) el.textContent = g;
     }
@@ -1467,7 +2046,7 @@ Sâmia ✨</div>
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('consultorio_eryda_dutra_v6')
+          || localStorage.getItem('consultorio_eryda_dutra_v9') || localStorage.getItem('consultorio_eryda_dutra_v8') || localStorage.getItem('consultorio_eryda_dutra_v7') || localStorage.getItem('consultorio_eryda_dutra_v6')
           || localStorage.getItem('consultorio_eryda_dutra_v5')
           || localStorage.getItem('consultorio_eryda_dutra_v4');
         if (saved) {
@@ -1475,7 +2054,8 @@ Sâmia ✨</div>
           appState = {
             ...appState,
             ...parsed,
-            marketing: { ...appState.marketing, ...(parsed.marketing || {}) }
+            avatar: (parsed.avatar && !parsed.avatar.startsWith('data:image/svg+xml')) ? parsed.avatar : DEFAULT_AVATAR,
+            marketing: { ...appState.marketing, ...(parsed.marketing || {}), instagram: (parsed.marketing && parsed.marketing.instagram && parsed.marketing.instagram !== '@neuropsi.beatrizparente') ? parsed.marketing.instagram : '@psicologabeatrizparente', whatsapp: (parsed.marketing && parsed.marketing.whatsapp) ? parsed.marketing.whatsapp : '(88) 9718-4666', otherLink: (parsed.marketing && parsed.marketing.otherLink) ? parsed.marketing.otherLink : 'https://www.instagram.com/psicologabeatrizparente/' }
           };
           if (!Array.isArray(appState.finances)) appState.finances = [];
           if (!Array.isArray(appState.customScales)) appState.customScales = [];
@@ -1514,6 +2094,7 @@ Sâmia ✨</div>
       if (tabId === 'instrumentos') { renderScalesCatalog(); renderPatientScaleResults(); }
       if (tabId === 'baralhos') renderDeckUI();
       if (tabId === 'marketing') loadMarketingUI();
+      loadAutoBillingUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1628,7 +2209,7 @@ Sâmia ✨</div>
         .filter(a => a.date === selectedCalDate)
         .sort((a, b) => a.time.localeCompare(b.time));
       const dateBr = selectedCalDate.split('-').reverse().join('/');
-      let txt = `📅 AGENDA — DRA. ÉRYDA DUTRA (${dateBr})\n\n`;
+      let txt = `📅 AGENDA — DRA. BEATRIZ PARENTE (${dateBr})\n\n`;
       if (list.length === 0) txt += 'Nenhum atendimento agendado para esta data.';
       else {
         list.forEach(a => {
@@ -1684,7 +2265,7 @@ Sâmia ✨</div>
     // =========================================================================
     let recognition = null;
     let isRecording = false;
-    let currentSpeaker = 'Dra. Éryda';
+    let currentSpeaker = 'Dra. Beatriz';
     let timerInterval = null;
     let silenceCheckInterval = null;
     let lastSpeechTimestamp = 0;
@@ -1728,7 +2309,7 @@ Sâmia ✨</div>
       // Relatos pessoais em 1ª pessoa costumam ser do paciente
       const pacStarts = /^(eu |hoje eu|eu tô|eu to|eu estou|eu sinto|eu acho|eu fico|eu não|eu nao|não tô|nao to|não consigo|nao consigo|minha |meu |no trabalho|na faculdade|em casa)/;
 
-      if (t.endsWith('?') || psiStarts.test(t)) return 'Dra. Éryda';
+      if (t.endsWith('?') || psiStarts.test(t)) return 'Dra. Beatriz';
       if (pacStarts.test(t)) return 'Paciente';
       return fallbackSpeaker;
     }
@@ -1788,7 +2369,7 @@ Sâmia ✨</div>
         if (!autoTurn) return;
         if (currentBufferText.trim() && (Date.now() - lastSpeechTimestamp) >= 3200) {
           commitCurrentSpeakerBuffer();
-          currentSpeaker = (currentSpeaker === 'Dra. Éryda') ? 'Paciente' : 'Dra. Éryda';
+          currentSpeaker = (currentSpeaker === 'Dra. Beatriz') ? 'Paciente' : 'Dra. Beatriz';
           updateSpeakerBadge();
         }
       }, 600);
@@ -1797,8 +2378,8 @@ Sâmia ✨</div>
     function updateSpeakerBadge() {
       const pill = document.getElementById('speakerStatusPill');
       if (!pill) return;
-      if (currentSpeaker === 'Dra. Éryda') {
-        pill.textContent = '🎙️ Falante ativo: Dra. Éryda';
+      if (currentSpeaker === 'Dra. Beatriz') {
+        pill.textContent = '🎙️ Falante ativo: Dra. Beatriz';
         pill.className = 'speaker-pill speaker-psi';
       } else {
         pill.textContent = '🗣️ Falante ativo: Paciente';
@@ -1808,7 +2389,7 @@ Sâmia ✨</div>
 
     function switchSpeaker() {
       commitCurrentSpeakerBuffer();
-      currentSpeaker = (currentSpeaker === 'Dra. Éryda') ? 'Paciente' : 'Dra. Éryda';
+      currentSpeaker = (currentSpeaker === 'Dra. Beatriz') ? 'Paciente' : 'Dra. Beatriz';
       updateSpeakerBadge();
       showToast('Falante alternado para: ' + currentSpeaker);
     }
@@ -2061,10 +2642,10 @@ Sâmia ✨</div>
         container.innerHTML = `<div style="font-size:0.9rem; line-height:1.7; padding:8px;">${continuous}</div>`;
       } else {
         container.innerHTML = transcriptSegments.map(s => {
-          const label = s.speaker === 'Dra. Éryda' ? 'Dra. Éryda (Você)' : patName;
+          const label = s.speaker === 'Dra. Beatriz' ? 'Dra. Beatriz (Você)' : patName;
           return `
             <div class="transcript-segment">
-              <div style="font-size:0.76rem; font-weight:700; color:${s.speaker === 'Dra. Éryda' ? 'var(--bordo)' : 'var(--sage)'};">
+              <div style="font-size:0.76rem; font-weight:700; color:${s.speaker === 'Dra. Beatriz' ? 'var(--bordo)' : 'var(--sage)'};">
                 ${label} <span style="font-weight:400; color:var(--text-muted);">(${formatMs(s.startSec)} - ${formatMs(s.endSec)})</span>
               </div>
               <div style="margin-top:3px; color:var(--text-main);">${s.text}</div>
@@ -2077,7 +2658,7 @@ Sâmia ✨</div>
     function swapTranscriptSpeakers() {
       transcriptSegments = transcriptSegments.map(s => ({
         ...s,
-        speaker: s.speaker === 'Dra. Éryda' ? 'Paciente' : 'Dra. Éryda'
+        speaker: s.speaker === 'Dra. Beatriz' ? 'Paciente' : 'Dra. Beatriz'
       }));
       buildClinicalSynthesisFromSegments();
       renderTranscriptModalBody();
@@ -2095,7 +2676,7 @@ Sâmia ✨</div>
     function copyFaithfulTranscript() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
-      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Éryda' ? 'Dra. Éryda' : patName} (${formatMs(s.startSec)} - ${formatMs(s.endSec)}): ${s.text}`).join('\n');
+      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Beatriz' ? 'Dra. Beatriz' : patName} (${formatMs(s.startSec)} - ${formatMs(s.endSec)}): ${s.text}`).join('\n');
       navigator.clipboard?.writeText(txt);
       showToast('Transcrição fiel copiada!');
     }
@@ -2112,7 +2693,7 @@ Sâmia ✨</div>
     function insertTranscriptIntoNotes() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
-      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Éryda' ? 'Dra. Éryda' : patName}: ${s.text}`).join('\n');
+      const txt = transcriptSegments.map(s => `${s.speaker === 'Dra. Beatriz' ? 'Dra. Beatriz' : patName}: ${s.text}`).join('\n');
       const notesArea = document.getElementById('sessionNotesArea');
       notesArea.value = notesArea.value.trim()
         ? `${notesArea.value.trim()}\n\nTRANSCRIÇÃO DA SESSÃO:\n${txt}`
@@ -2142,7 +2723,7 @@ Sâmia ✨</div>
 
       let ficha = `FICHA DE EVOLUÇÃO CLÍNICA\n`;
       ficha += `Paciente: ${patName}\n`;
-      ficha += `Profissional: Dra. Éryda Dutra — ${crp}\n`;
+      ficha += `Profissional: Dra. Beatriz Parente — ${crp}\n`;
       ficha += `Data da Sessão: ${dateBr}\n\n`;
 
       ficha += `1. Demandas e objetivos em foco na sessão:\n`;
@@ -2169,7 +2750,7 @@ Sâmia ✨</div>
       document.getElementById('sessionEvolutionArea').value =
 `FICHA DE EVOLUÇÃO CLÍNICA
 Paciente: ${patient ? patient.name.replace(' (Exemplo)', '') : ''}
-Profissional: Dra. Éryda Dutra — ${crp}
+Profissional: Dra. Beatriz Parente — ${crp}
 Data da Sessão: ${dateBr}
 
 1. Demandas e objetivos em foco na sessão:
@@ -2251,6 +2832,7 @@ Data da Sessão: ${dateBr}
       });
 
       const grid = document.getElementById('scalesCatalogGrid');
+      const totalBadge = document.getElementById('totalScalesCountBadge'); if (totalBadge) totalBadge.textContent = getAllScales().length;
       grid.innerHTML = list.map(s => `
         <div class="list-item" style="flex-direction:column; align-items:stretch;">
           <div>
@@ -2261,9 +2843,10 @@ Data da Sessão: ${dateBr}
             <div style="margin:4px 0;"><span class="badge badge-gold">${s.category}</span> <span class="badge badge-bordo">${s.ageRange || 'Geral'}</span></div>
             <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${s.description}</p>
           </div>
-          <div style="display:flex; gap:8px; margin-top:10px;">
-            <button class="btn btn-sm btn-primary" style="flex:1;" onclick="openApplyScaleModal('${s.id}')">Aplicar Agora</button>
-            <button class="btn btn-sm btn-outline" onclick="copyScaleForClient('${s.id}')">📤 Copiar p/ Enviar</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-sm btn-primary" style="flex:1;" onclick="openApplyScaleModal('${s.id}')">Aplicar</button>
+            <button class="btn btn-sm btn-sage" onclick="sendScaleLinkWhatsapp('${s.id}')">📲 Link WhatsApp</button>
+            <button class="btn btn-sm btn-outline" onclick="copyScaleForClient('${s.id}')" title="Copiar texto">📋</button>
           </div>
         </div>
       `).join('');
@@ -2272,7 +2855,7 @@ Data da Sessão: ${dateBr}
     function copyScaleForClient(scaleId) {
       const s = getAllScales().find(x => x.id === scaleId);
       if (!s) return;
-      let txt = `📋 QUESTIONÁRIO DE ACOMPANHAMENTO — Dra. Éryda Dutra\nInstrumento: ${s.title}\n\n`;
+      let txt = `📋 QUESTIONÁRIO DE ACOMPANHAMENTO — Dra. Beatriz Parente\nInstrumento: ${s.title}\n\n`;
       if (s.options) {
         txt += `Opções de resposta: ${s.options.map(o => o.label).join(' | ')}\n\n`;
       }
@@ -2381,7 +2964,7 @@ Data da Sessão: ${dateBr}
         category,
         ageRange: 'Personalizado',
         duration: '5 min',
-        description: 'Formulário personalizado criado pela Dra. Éryda Dutra.',
+        description: 'Formulário personalizado criado pela Dra. Beatriz Parente.',
         qualitative: true,
         questions
       });
@@ -2496,7 +3079,7 @@ Data da Sessão: ${dateBr}
       const patientName = patient ? patient.name.replace(' (Exemplo)', '') : '[Nome do(a) Paciente]';
       const cpfText = (patient && patient.cpf) ? ` (CPF: ${patient.cpf})` : '';
       const todayFormatted = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-      const crpInfo = appState.crp || 'CRP 11/XXXXX';
+      const crpInfo = appState.crp || 'CRP11/13828';
 
       const recentEvolutions = (patient && patient.sessions.length > 0)
         ? patient.sessions.slice(0, 2).map(s => s.evolution || s.text).join('\n\n')
@@ -2527,7 +3110,7 @@ Documento emitido em conformidade com a Resolução CFP nº 06/2019, resguardado
 
 1. IDENTIFICAÇÃO
 Paciente: ${patientName}${cpfText}
-Psicóloga Responsável: Dra. Éryda Dutra (${crpInfo})
+Psicóloga Responsável: Dra. Beatriz Parente (${crpInfo})
 Demanda Principal: ${patient ? patient.focus : 'Saúde Mental e Regulação Emocional'}
 
 2. SÍNTESE DA EVOLUÇÃO CLÍNICA
@@ -2538,17 +3121,21 @@ Recomenda-se a continuidade do processo psicoterapêutico e acompanhamento integ
 
 [Cidade - UF], ${todayFormatted}.`,
 
-        laudo: `LAUDO / PARECER PSICOLÓGICO
+        laudo: `LAUDO NEUROPSICOLÓGICO
 
-Paciente: ${patientName}${cpfText}
-Profissional: Dra. Éryda Dutra (${crpInfo})
-Finalidade / Solicitante: ${extra}
+1. IDENTIFICAÇÃO
+Avaliado(a): ${patientName}${cpfText}
+Neuropsicóloga Responsável: Dra. Beatriz Parente (${crpInfo})
+Solicitante / Finalidade: ${extra}
 
-1. ANÁLISE CLÍNICA E ACOMPANHAMENTO
+2. DESCRIÇÃO DA DEMANDA E PROCEDIMENTOS
+Processo de avaliação neuropsicológica composto por entrevistas clínicas, observação comportamental, rastreios ecológicos e testagem cognitiva específica.
+
+3. ANÁLISE DOS RESULTADOS E FUNÇÕES COGNITIVAS
 ${recentEvolutions}${scalesSummary}
 
-2. CONSIDERAÇÕES FINAIS
-Os achados aqui descritos refletem o acompanhamento psicológico realizado até a presente data, devendo ser interpretados em conjunto com o contexto integral do(a) paciente.
+4. CONCLUSÃO E ENCAMINHAMENTOS
+Os resultados devem ser interpretados de forma integrada ao contexto clínico, escolar/laboral e familiar do(a) avaliado(a). Recomenda-se devolutiva detalhada e acompanhamento especializado conforme indicado.
 
 [Cidade - UF], ${todayFormatted}.`,
 
@@ -2568,7 +3155,7 @@ Coloco-me à disposição para diálogo interdisciplinar.
         plano_seguranca: `PLANO DE CUIDADO & SEGURANÇA EMOCIONAL
 
 Paciente: ${patientName}${cpfText}
-Acompanhamento: Dra. Éryda Dutra (${crpInfo})
+Acompanhamento: Dra. Beatriz Parente (${crpInfo})
 
 1. Sinais de alerta precoce na rotina:
 • 
@@ -2583,7 +3170,7 @@ Acompanhamento: Dra. Éryda Dutra (${crpInfo})
 
         contrato: `CONTRATO DE PRESTAÇÃO DE SERVIÇOS PSICOLÓGICOS E TERMO DE SIGILO (LGPD)
 
-Pelo presente instrumento, a Psicóloga Dra. Éryda Dutra (${crpInfo}) e o(a) paciente ${patientName}${cpfText} estabelecem as seguintes diretrizes:
+Pelo presente instrumento, a Psicóloga Dra. Beatriz Parente (${crpInfo}) e o(a) paciente ${patientName}${cpfText} estabelecem as seguintes diretrizes:
 
 1. DAS SESSÕES: Duração de 50 minutos, realizadas semanalmente (${extra}).
 2. FALTAS E REAGENDAMENTOS: Aviso prévio mínimo de 24 horas para cancelamento ou remarcação.
@@ -2638,6 +3225,76 @@ Para maior clareza, firmo o presente recibo.
       saveState();
     }
 
+    
+    function loadAutoBillingUI() {
+      const ab = appState.autoBilling || { key: '', enabled: true };
+      const keyEl = document.getElementById('autoBillingKeyInput');
+      const selEl = document.getElementById('autoBillingEnabledSelect');
+      const badgeEl = document.getElementById('autoBillingStatusBadge');
+      if (keyEl) keyEl.value = ab.key || '';
+      if (selEl) selEl.value = String(ab.enabled !== false);
+      if (badgeEl) {
+        badgeEl.textContent = ab.enabled !== false ? 'Cobrança Automática Ativa' : 'Cobrança Manual';
+      }
+      renderPendingChargesBox();
+    }
+
+    function saveAutoBillingConfig() {
+      const key = (document.getElementById('autoBillingKeyInput')?.value || '').trim();
+      const enabled = document.getElementById('autoBillingEnabledSelect')?.value === 'true';
+      appState.autoBilling = { key, enabled };
+      saveState();
+      loadAutoBillingUI();
+      showToast('Configurações de cobrança salvas!');
+    }
+
+    function copyChargeMessage(financeId) {
+      const item = appState.finances.find(f => f.id === financeId);
+      if (!item) return;
+      const pat = appState.patients.find(p => p.id === item.patientId);
+      const patName = pat ? pat.name.replace(' (Exemplo)', '') : 'Paciente';
+      const chargeKey = pat?.billingKey || appState.autoBilling?.key || '[Informar chave Pix/cobrança]';
+      const dateBr = item.date ? item.date.split('-').reverse().join('/') : '';
+      const msg = `Olá, ${patName}! Segue o lembrete de cobrança referente ao atendimento (${dateBr}):
+• Valor: ${formatBRL(item.amount)}
+• Forma/Chave: ${item.method} — ${chargeKey}
+
+Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
+      navigator.clipboard?.writeText(msg);
+      showToast('Mensagem de cobrança copiada!');
+    }
+
+    function renderPendingChargesBox() {
+      const box = document.getElementById('pendingChargesBox');
+      if (!box) return;
+      const pending = appState.finances.filter(f => f.status !== 'Pago');
+      if (pending.length === 0) {
+        box.innerHTML = '<div style="font-size:0.82rem; color:var(--sage); font-weight:600;">✓ Nenhuma cobrança pendente no momento.</div>';
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:0.82rem; font-weight:700; color:var(--bordo); margin-bottom:8px;">Cobranças Pendentes (${pending.length}):</div>
+        ${pending.map(f => {
+          const pat = appState.patients.find(p => p.id === f.patientId);
+          const pName = pat ? pat.name : 'Paciente';
+          const keyLabel = pat?.billingKey || appState.autoBilling?.key || 'Sem chave definida';
+          return `
+            <div class="list-item" style="padding:10px 12px; margin-bottom:6px;">
+              <div>
+                <strong style="color:var(--bordo);">${pName}</strong> &bull; <span style="color:#9A7228; font-weight:700;">${formatBRL(f.amount)}</span>
+                <div style="font-size:0.76rem; color:var(--text-muted);">📅 ${(f.date || '').split('-').reverse().join('/')} &bull; Chave: <strong>${keyLabel}</strong></div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-sage" onclick="sendChargeWhatsapp('${f.id}')">📲 Cobrar no WhatsApp</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="copyChargeMessage('${f.id}')">📋 Copiar</button>
+                <button type="button" class="btn btn-sm btn-sage" onclick="toggleFinanceStatus('${f.id}')">✓ Confirmar Pagamento</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
     function renderFinance() {
       const filterSel = document.getElementById('finMonthFilter');
       const cur = filterSel.value || 'all';
@@ -2663,6 +3320,7 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('finTotalPending').textContent = formatBRL(totalPending);
       document.getElementById('finTicketAvg').textContent = formatBRL(ticket);
       document.getElementById('finTotalCount').textContent = filtered.length;
+      loadAutoBillingUI();
 
       // Dashboard 1: Formas de pagamento
       const methods = ['Pix', 'Cartão de Crédito/Débito', 'Transferência', 'Dinheiro'];
@@ -2723,16 +3381,18 @@ Para maior clareza, firmo o presente recibo.
     function loadMarketingUI() {
       const m = appState.marketing || {};
       document.getElementById('mktHeadline').value = m.headline || '';
-      document.getElementById('mktInstagram').value = m.instagram || '';
-      document.getElementById('mktWhatsapp').value = m.whatsapp || '';
+      document.getElementById('mktInstagram').value = m.instagram || '@psicologabeatrizparente';
+      document.getElementById('mktWhatsapp').value = m.whatsapp || '(88) 9718-4666';
       document.getElementById('mktBookingUrl').value = m.bookingUrl || '';
-      document.getElementById('mktOtherLink').value = m.otherLink || '';
+      document.getElementById('mktOtherLink').value = m.otherLink || 'https://www.instagram.com/psicologabeatrizparente/';
       document.getElementById('mktWelcomeMsg').value = m.welcomeMsg || '';
       document.getElementById('mktClicks').value = m.clicks ?? 0;
       document.getElementById('mktIgLeads').value = m.igLeads ?? 0;
       document.getElementById('mktBookings').value = m.bookings ?? 0;
       document.getElementById('mktPosts').value = m.posts ?? 0;
       renderMarketingCharts();
+      renderEditorialList();
+      const edDateEl = document.getElementById('edDate'); if (edDateEl && !edDateEl.value) edDateEl.value = todayIso;
     }
 
     function saveMarketingProfile() {
@@ -2750,6 +3410,8 @@ Para maior clareza, firmo o presente recibo.
       };
       saveState();
       renderMarketingCharts();
+      renderEditorialList();
+      const edDateEl = document.getElementById('edDate'); if (edDateEl && !edDateEl.value) edDateEl.value = todayIso;
       showToast('Configurações de marketing salvas!');
     }
 
@@ -2760,6 +3422,9 @@ Para maior clareza, firmo o presente recibo.
       const posts = Number(document.getElementById('mktPosts')?.value) || 0;
       const maxVal = Math.max(1, clicks, leads, bookings, posts);
 
+      const convRate = clicks > 0 ? ((bookings / clicks) * 100).toFixed(1) : '0.0';
+      const convEl = document.getElementById('mktConversionRateLabel');
+      if (convEl) convEl.textContent = `Taxa de conversão (Visitas → Sessões): ${convRate}%`;
       document.getElementById('marketingFunnelChart').innerHTML = `
         <div class="bar-row">
           <div class="bar-label">Cliques / Visitas</div>
@@ -2786,7 +3451,7 @@ Para maior clareza, firmo o presente recibo.
 
     function copyBioCard() {
       const m = appState.marketing;
-      let txt = `✨ DRA. ÉRYDA DUTRA ${appState.crp ? '• ' + appState.crp : ''}\n${m.headline}\n\n${m.welcomeMsg}\n\n`;
+      let txt = `✨ DRA. BEATRIZ PARENTE ${appState.crp ? '• ' + appState.crp : ''}\n${m.headline}\n\n${m.welcomeMsg}\n\n`;
       if (m.instagram) txt += `📸 Instagram: ${m.instagram}\n`;
       if (m.whatsapp) txt += `💬 WhatsApp: ${m.whatsapp}\n`;
       if (m.bookingUrl) txt += `📅 Agendamento: ${m.bookingUrl}\n`;
@@ -2797,15 +3462,15 @@ Para maior clareza, firmo o presente recibo.
 
     function openPublicBioPreview() {
       const m = appState.marketing;
-      document.getElementById('scaleModalTitle').textContent = 'Cartão Profissional — Dra. Éryda Dutra';
+      document.getElementById('scaleModalTitle').textContent = 'Cartão Profissional — Dra. Beatriz Parente';
       document.getElementById('scaleModalBody').innerHTML = `
         <div style="text-align:center; padding:14px; background:#FAF6F0; border-radius:14px; border:1px solid var(--border);">
           <img src="${appState.avatar || DEFAULT_AVATAR}" style="width:76px; height:76px; border-radius:50%; border:2px solid var(--bordo); object-fit:cover;" />
-          <h3 class="serif" style="font-size:1.6rem; color:var(--bordo); margin-top:8px;">Dra. Éryda Dutra</h3>
+          <h3 class="serif" style="font-size:1.6rem; color:var(--bordo); margin-top:8px;">Dra. Beatriz Parente</h3>
           <div style="font-size:0.84rem; color:var(--text-muted);">${m.headline || 'Psicologia Clínica'} ${appState.crp ? '• ' + appState.crp : ''}</div>
           <p style="font-size:0.88rem; margin:14px 0; line-height:1.6;">${m.welcomeMsg || ''}</p>
           <div style="display:flex; flex-direction:column; gap:8px; max-width:340px; margin:0 auto;">
-            ${m.instagram ? `<span class="badge badge-bordo" style="padding:8px;">Instagram: ${m.instagram}</span>` : ''}
+            ${m.instagram ? `<a href="${m.otherLink || 'https://www.instagram.com/psicologabeatrizparente/'}" target="_blank" class="badge badge-bordo" style="padding:8px; text-decoration:none;">📸 Instagram: ${m.instagram}</a>` : ''}
             ${m.whatsapp ? `<span class="badge badge-sage" style="padding:8px;">WhatsApp: ${m.whatsapp}</span>` : ''}
             ${m.bookingUrl ? `<a href="${m.bookingUrl}" target="_blank" class="btn btn-primary">Agendar Atendimento</a>` : ''}
             ${m.otherLink ? `<a href="${m.otherLink}" target="_blank" class="btn btn-outline">Acessar Perfil / Conteúdo</a>` : ''}
@@ -2816,20 +3481,199 @@ Para maior clareza, firmo o presente recibo.
     }
 
     function generatePostDraft() {
+      const format = document.getElementById('mktFormatSelect').value;
       const topic = document.getElementById('mktTopicSelect').value;
-      const drafts = {
-        limites: `Estabelecer limites não é frieza nem egoísmo — é uma forma de cuidar da sua saúde emocional e preservar vínculos mais honestos.\n\nMuitas vezes, dizer "sim" para tudo gera exaustão silenciosa. Reconhecer o que cabe na sua rotina e o que precisa de pausa faz parte do processo de autocuidado.\n\nComo está o seu espaço de respiro nesta semana? ✨\n\n#PsicologiaClinica #SaudeMental #LimitesSaudaveis #Autocuidado`,
-        ansiedade: `A ansiedade costuma falar alto quando tentamos controlar o futuro inteiro de uma só vez.\n\nObservar o que está realmente ao seu alcance hoje — e dar um passo pequeno de cada vez — ajuda a reduzir a sobrecarga mental.\n\nSe você sente que o cansaço e a preocupação têm pesado demais, buscar acompanhamento psicológico é um passo legítimo de cuidado.\n\n#SaudeEmocional #Ansiedade #Psicoterapia`,
-        descanso: `Descanso também é necessidade básica — não apenas recompensa depois de esgotar todas as energias.\n\nRespeitar pausas permite que a mente se reorganize e que o corpo recupere o fôlego.\n\nQual pequeno gesto de cuidado você pode se permitir hoje?\n\n#Descanso #BemEstar #Psicologia`,
-        terapia: `A primeira sessão de psicoterapia é um espaço de acolhimento, escuta sem julgamentos e construção conjunta.\n\nVocê não precisa chegar com tudo organizado ou saber explicar exatamente por onde começar — o processo acontece no seu tempo.\n\n#Psicoterapia #CuidadoEmocional #PsicologiaClinica`
+
+      const topicsData = {
+        limites: {
+          title: 'Como estabelecer limites sem culpa',
+          hook: 'Você sente culpa toda vez que precisa dizer "não"?',
+          points: [
+            'Dizer "sim" para tudo enquanto se anula gera exaustão silenciosa.',
+            'Limites não afastam quem te respeita — eles organizam a convivência.',
+            'Comece comunicando pequenas pausas com clareza e firmeza gentil.'
+          ],
+          cta: 'Salve este conteúdo para reler quando precisar proteger seu espaço. ✨'
+        },
+        ansiedade: {
+          title: 'Ansiedade no dia a dia: sinais e manejo',
+          hook: 'Nem sempre a ansiedade aparece como crise; muitas vezes ela mora na aceleração constante.',
+          points: [
+            'Dificuldade de desligar a mente à noite e tensão muscular frequente.',
+            'Necessidade de antecipar todos os cenários possíveis antes de agir.',
+            'Voltar para o que está ao seu alcance hoje reduz a sobrecarga mental.'
+          ],
+          cta: 'Se esse ritmo tem pesado, a psicoterapia oferece um espaço seguro de cuidado.'
+        },
+        saude_mulher: {
+          title: 'Carga mental feminina e exaustão invisível',
+          hook: 'Cansada mesmo nos dias em que "não fez nada pesado"?',
+          points: [
+            'A carga mental envolve lembrar, planejar, antecipar e cuidar de tudo ao redor.',
+            'Estar sempre disponível para todos costuma deixar você por último.',
+            'Cuidar de si não é luxo nem egoísmo — é base para a saúde emocional.'
+          ],
+          cta: 'Compartilhe com uma mulher que precisa lembrar disso hoje. 🤍'
+        },
+        autoestima: {
+          title: 'Autoestima e autocrítica',
+          hook: 'Você falaria com alguém que ama do mesmo jeito que fala consigo mesma(o)?',
+          points: [
+            'A autocrítica rígida não motiva — ela paralisa e desgasta.',
+            'Autoestima saudável envolve reconhecer conquistas e acolher limitações.',
+            'Construir gentileza interna é um treino diário.'
+          ],
+          cta: 'Qual qualidade sua merece reconhecimento hoje?'
+        },
+        tdah_adulto: {
+          title: 'Desatenção e procrastinação na vida adulta',
+          hook: 'Procrastinar nem sempre é preguiça — muitas vezes é sobrecarga executiva.',
+          points: [
+            'Tarefas muito amplas sem etapas claras geram bloqueio mental.',
+            'Dividir em micro-passos de 10 minutos reduz a resistência inicial.',
+            'Compreender o próprio funcionamento traz estratégias mais realistas.'
+          ],
+          cta: 'Salve essas ideias para aplicar na sua rotina desta semana.'
+        },
+        descanso: {
+          title: 'Descanso como necessidade emocional',
+          hook: 'Você só se permite descansar depois que já chegou ao limite?',
+          points: [
+            'Descanso é manutenção básica, não prêmio por produtividade extrema.',
+            'Pequenas pausas ao longo do dia preservam clareza e regulação emocional.',
+            'Respeitar o próprio ritmo fortalece sua saúde a longo prazo.'
+          ],
+          cta: 'Qual pausa você pode incluir no seu dia hoje?'
+        },
+        relacoes: {
+          title: 'Comunicação assertiva e vínculos saudáveis',
+          hook: 'Guardar tudo para evitar conflitos costuma gerar distância silenciosa.',
+          points: [
+            'Falar sobre o que você sente em primeira pessoa evita acusações.',
+            'Vínculos maduros comportam diálogo, escuta e acordos claros.',
+            'Expressar necessidades é um ato de cuidado com a relação.'
+          ],
+          cta: 'Envie para alguém que valoriza diálogos honestos.'
+        },
+        terapia: {
+          title: 'Como funciona a primeira sessão de terapia',
+          hook: 'Não sabe o que dizer na primeira sessão de psicoterapia?',
+          points: [
+            'Você não precisa chegar com tudo organizado ou resumido.',
+            'O primeiro encontro é um espaço acolhedor para conhecer sua história e demanda.',
+            'Tudo é conduzido no seu tempo, com sigilo e respeito ético.'
+          ],
+          cta: 'Dúvidas sobre atendimento? O link na bio leva direto ao meu contato.'
+        }
       };
-      document.getElementById('mktPostDraft').value = drafts[topic] || '';
-      showToast('Rascunho educativo gerado!');
+
+      const item = topicsData[topic] || topicsData.limites;
+      let draft = '';
+
+      if (format === 'carrossel') {
+        draft = `CARROSSEL EDUCATIVO — ${item.title.toUpperCase()}\n\n`;
+        draft += `SLIDE 1 (Capa): ${item.hook}\n`;
+        draft += `SLIDE 2: ${item.points[0]}\n`;
+        draft += `SLIDE 3: ${item.points[1]}\n`;
+        draft += `SLIDE 4: ${item.points[2]}\n`;
+        draft += `SLIDE 5 (Fechamento): ${item.cta}\n\n`;
+        draft += `LEGENDA:\n${item.hook}\n\n${item.points.map(p => '• ' + p).join('\n')}\n\n${item.cta}\n\nDra. Beatriz Parente • Psicologia Clínica ${appState.crp ? '(' + appState.crp + ')' : ''}\n#PsicologiaClinica #SaudeMental #Autocuidado`;
+      } else if (format === 'reels') {
+        draft = `ROTEIRO DE REELS (30–45s) — ${item.title.toUpperCase()}\n\n`;
+        draft += `[0–5s • Gancho visual e fala]: "${item.hook}"\n`;
+        draft += `[5–25s • Desenvolvimento]: "${item.points[0]} ${item.points[1]}"\n`;
+        draft += `[25–35s • Direção prática]: "${item.points[2]}"\n`;
+        draft += `[35–45s • Encerramento]: "${item.cta}"\n\n`;
+        draft += `TEXTO NA TELA: ${item.title}`;
+      } else if (format === 'stories') {
+        draft = `SEQUÊNCIA DE STORIES — ${item.title.toUpperCase()}\n\n`;
+        draft += `STORY 1 (Enquete): ${item.hook} [Sim, muito / Estou trabalhando nisso]\n`;
+        draft += `STORY 2 (Texto): ${item.points[0]} ${item.points[1]}\n`;
+        draft += `STORY 3 (Caixinha / Reflexão): ${item.points[2]} — ${item.cta}`;
+      } else {
+        draft = `${item.hook}\n\n${item.points.join('\n\n')}\n\n${item.cta}\n\nDra. Beatriz Parente • Psicologia Clínica ${appState.crp ? '(' + appState.crp + ')' : ''}\n#PsicologiaClinica #SaudeEmocional #Psicoterapia`;
+      }
+
+      document.getElementById('mktPostDraft').value = draft;
+      showToast('Roteiro completo gerado!');
+    }
+
+    function copyPostDraft() {
+      const txt = document.getElementById('mktPostDraft').value.trim();
+      if (!txt) return showToast('Gere ou escreva um roteiro primeiro.');
+      navigator.clipboard?.writeText(txt);
+      showToast('Roteiro copiado!');
+    }
+
+    function addDraftToEditorialCalendar() {
+      const draft = document.getElementById('mktPostDraft').value.trim();
+      if (!draft) return showToast('Gere um roteiro primeiro.');
+      const firstLine = draft.split('\n')[0].slice(0, 65);
+      appState.editorial = appState.editorial || [];
+      appState.editorial.unshift({
+        id: 'ed_' + Date.now(),
+        date: todayIso,
+        channel: document.getElementById('mktFormatSelect').options[document.getElementById('mktFormatSelect').selectedIndex].text,
+        title: firstLine
+      });
+      saveState();
+      renderEditorialList();
+      showToast('Salvo no planejamento editorial!');
+    }
+
+    function addEditorialItem(e) {
+      e.preventDefault();
+      appState.editorial = appState.editorial || [];
+      appState.editorial.unshift({
+        id: 'ed_' + Date.now(),
+        date: document.getElementById('edDate').value,
+        channel: document.getElementById('edChannel').value,
+        title: document.getElementById('edTitle').value.trim()
+      });
+      document.getElementById('edTitle').value = '';
+      saveState();
+      renderEditorialList();
+      showToast('Item adicionado ao cronograma!');
+    }
+
+    function removeEditorialItem(id) {
+      appState.editorial = (appState.editorial || []).filter(x => x.id !== id);
+      saveState();
+      renderEditorialList();
+    }
+
+    function renderEditorialList() {
+      const container = document.getElementById('editorialList');
+      if (!container) return;
+      const list = appState.editorial || [];
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.84rem;">Nenhum conteúdo agendado no cronograma ainda.</p>';
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="list-item" style="padding:9px 12px; margin-bottom:6px;">
+          <div>
+            <strong style="color:var(--bordo); font-size:0.84rem;">${item.title}</strong>
+            <div style="font-size:0.74rem; color:var(--text-muted);">📅 ${(item.date || '').split('-').reverse().join('/')} &bull; <span class="badge badge-sage">${item.channel}</span></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="removeEditorialItem('${item.id}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function copyQuickScript(idx) {
+      const scripts = [
+        'Olá! Tudo bem? Os atendimentos têm duração de 50 minutos, nas modalidades online ou presencial, com total sigilo profissional. Posso te passar os horários disponíveis desta semana?',
+        'Na primeira sessão realizamos uma escuta inicial para compreender sua demanda, alinhar objetivos terapêuticos e combinar a frequência dos encontros. Caso queira reservar um horário, me avise qual turno prefere.',
+        'Olá! Passando para desejar uma boa semana e lembrar que, caso sinta necessidade de retomar seu espaço de escuta e cuidado terapêutico, sigo à disposição. Com carinho, Dra. Beatriz Parente.'
+      ];
+      navigator.clipboard?.writeText(scripts[idx] || '');
+      showToast('Script copiado!');
     }
 
     // --- IMPRESSÃO & BACKUP ---
     function triggerCleanPrint(title, body) {
-      document.getElementById('a4CrpText').textContent = appState.crp || 'Psicóloga Clínica';
+      document.getElementById('a4CrpText').textContent = appState.crp || 'CRP11/13828';
       document.getElementById('a4FooterCrp').textContent = appState.crp ? 'Psicóloga Clínica • ' + appState.crp : 'Psicóloga Clínica';
       document.getElementById('a4DocCategory').textContent = title;
       document.getElementById('a4DateText').textContent = new Date().toLocaleDateString('pt-BR');
@@ -2874,7 +3718,7 @@ Para maior clareza, firmo o presente recibo.
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `backup-consultorio-eryda-${todayIso}.json`;
+      a.download = `backup-consultorio-beatriz-${todayIso}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup baixado!');
@@ -2896,11 +3740,21 @@ Para maior clareza, firmo o presente recibo.
       reader.readAsText(input.files[0]);
     }
 
-    function editGiftMessage() {
-      const updated = prompt('Edite o texto da mensagem:', document.getElementById('giftMessageDisplay').textContent);
+    function editAnniversaryMessage() {
+      const updated = prompt('Edite a mensagem de 2 anos de namoro:', document.getElementById('anniversaryMessageDisplay').textContent);
       if (updated && updated.trim()) {
-        appState.giftMessage = updated.trim();
+        appState.anniversaryMessage = updated.trim();
         saveState();
+        showToast('Mensagem de 2 anos atualizada!');
+      }
+    }
+
+    function editChristmasMessage() {
+      const updated = prompt('Edite a mensagem de Natal:', document.getElementById('christmasMessageDisplay').textContent);
+      if (updated && updated.trim()) {
+        appState.christmasMessage = updated.trim();
+        saveState();
+        showToast('Mensagem de Natal atualizada!');
       }
     }
 
@@ -2910,7 +3764,8 @@ Para maior clareza, firmo o presente recibo.
       document.getElementById('mobileAvatarImg').src = appState.avatar || DEFAULT_AVATAR;
       document.getElementById('sidebarCrpText').textContent = appState.crp || 'Adicionar CRP';
       document.getElementById('mobileCrpBadge').textContent = appState.crp || 'Psicologia Clínica';
-      if (appState.giftMessage) document.getElementById('giftMessageDisplay').textContent = appState.giftMessage;
+      if (appState.anniversaryMessage) document.getElementById('anniversaryMessageDisplay').textContent = appState.anniversaryMessage;
+      if (appState.christmasMessage) document.getElementById('christmasMessageDisplay').textContent = appState.christmasMessage;
 
       document.getElementById('statPatients').textContent = appState.patients.length;
       document.getElementById('statAppointments').textContent = appState.appointments.length;
@@ -2953,7 +3808,8 @@ Para maior clareza, firmo o presente recibo.
               <div style="font-weight:700; color:var(--bordo);">${pat ? pat.name : 'Paciente'}</div>
               <div style="font-size:0.8rem; color:var(--text-muted);">📅 ${(app.date || '').split('-').reverse().join('/')} às <strong>${app.time}</strong> &bull; <span class="badge badge-sage">${app.mode}</span> ${app.service ? '&bull; ' + app.service : ''}</div>
             </div>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-sage" onclick="sendAppointmentWhatsapp('${app.id}')" title="Enviar confirmação no WhatsApp">📲 WhatsApp</button>
               <button class="btn btn-sm btn-primary" onclick="openSessionForPatient('${app.patientId}')">Atender</button>
               <button class="btn btn-sm btn-outline" onclick="removeAppointment('${app.id}')">✕</button>
             </div>
@@ -3004,7 +3860,275 @@ Para maior clareza, firmo o presente recibo.
       `).join('');
     }
 
+    
+    // =========================================================================
+    // SINCRONIZAÇÃO COM WHATSAPP (CONFIRMAÇÃO, COBRANÇA, FORMULÁRIO & RETORNO)
+    // =========================================================================
+    function sanitizePhoneBR(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('55') && digits.length >= 12) return digits;
+      return '55' + digits;
+    }
+
+    function openWhatsappWithMessage(phone, message) {
+      const cleanPhone = sanitizePhoneBR(phone);
+      const encoded = encodeURIComponent(message);
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, '_blank');
+    }
+
+    function sendAppointmentWhatsapp(appId) {
+      const app = appState.appointments.find(a => a.id === appId);
+      if (!app) return;
+      const pat = appState.patients.find(p => p.id === app.patientId);
+      const patName = pat ? pat.name.replace(' (Exemplo)', '') : 'Paciente';
+      const dateBr = app.date ? app.date.split('-').reverse().join('/') : '';
+      const msg = `Olá, ${patName}! ✨\nPassando para confirmar seu atendimento psicológico com a *Dra. Beatriz Parente*:\n\n📅 *Data:* ${dateBr}\n⏰ *Horário:* ${app.time}\n📍 *Modalidade:* ${app.mode}\n\nPor favor, responda esta mensagem para confirmar sua presença. Qualquer imprevisto, avise com antecedência.`;
+      if (!pat || !pat.phone) {
+        showToast('Paciente sem WhatsApp cadastrado — abrindo lista de contatos.');
+      }
+      openWhatsappWithMessage(pat?.phone, msg);
+    }
+
+    function sendChargeWhatsapp(financeId) {
+      const item = appState.finances.find(f => f.id === financeId);
+      if (!item) return;
+      const pat = appState.patients.find(p => p.id === item.patientId);
+      const patName = pat ? pat.name.replace(' (Exemplo)', '') : 'Paciente';
+      const chargeKey = pat?.billingKey || appState.autoBilling?.key || '[Informar chave Pix]';
+      const dateBr = item.date ? item.date.split('-').reverse().join('/') : '';
+      const msg = `Olá, ${patName}! ✨\nSegue o lembrete referente ao atendimento psicológico do dia *${dateBr}*:\n\n💰 *Valor:* ${formatBRL(item.amount)}\n💳 *Forma:* ${item.method}\n🔑 *Chave / Dados:* ${chargeKey}\n\nAssim que realizar, se puder, me envie o comprovante por aqui. Obrigada! — *Dra. Beatriz Parente*`;
+      openWhatsappWithMessage(pat?.phone, msg);
+    }
+
+    function encodeBase64Unicode(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function decodeBase64Unicode(str) {
+      return decodeURIComponent(escape(atob(str)));
+    }
+
+    function sendScaleLinkWhatsapp(scaleId) {
+      const pat = appState.patients.find(p => p.id === document.getElementById('scalePatientSelect').value);
+      const s = getAllScales().find(x => x.id === scaleId);
+      if (!pat || !s) return showToast('Selecione um paciente primeiro.');
+
+      const psiPhone = sanitizePhoneBR(appState.marketing?.whatsapp || '');
+      const payload = {
+        pid: pat.id,
+        pname: pat.name.replace(' (Exemplo)', ''),
+        psiPhone: psiPhone,
+        crp: appState.crp || '',
+        sid: s.id,
+        stitle: s.title,
+        sdesc: s.description,
+        qual: !!s.qualitative,
+        opts: s.options || [],
+        qs: s.questions
+      };
+
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#form=${encodeBase64Unicode(JSON.stringify(payload))}`;
+
+      // Registra envio no histórico do paciente
+      pat.scaleResults = pat.scaleResults || [];
+      pat.scaleResults.unshift({
+        id: 'sr_' + Date.now(),
+        date: todayIso,
+        scaleTitle: s.title,
+        summary: 'Link enviado via WhatsApp — aguardando resposta do paciente.'
+      });
+      saveState();
+      renderPatientScaleResults();
+
+      const msg = `Olá, ${payload.pname}! ✨\nPara apoiar nosso acompanhamento psicológico, preparei este breve formulário (*${s.title}*):\n\n👉 *Toque no link para responder:*\n${shareUrl}\n\nAo terminar, clique em *Finalizar* que suas respostas já voltam prontas para o meu WhatsApp.`;
+      openWhatsappWithMessage(pat.phone, msg);
+      showToast('Link gerado e aberto no WhatsApp!');
+    }
+
+    let currentPublicFormPayload = null;
+    let lastPublicReturnText = '';
+
+    function checkPublicFormHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#form=')) {
+        try {
+          const encoded = hash.slice(6);
+          const data = JSON.parse(decodeBase64Unicode(encoded));
+          currentPublicFormPayload = data;
+          renderPublicPatientForm(data);
+          return true;
+        } catch (e) {
+          console.warn('Erro ao abrir formulário público:', e);
+        }
+      } else if (hash.startsWith('#ret=')) {
+        try {
+          const encoded = hash.slice(5);
+          const retData = JSON.parse(decodeBase64Unicode(encoded));
+          applyReturnedScalePayload(retData);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {
+          console.warn('Erro ao importar retorno:', e);
+        }
+      }
+      return false;
+    }
+
+    function renderPublicPatientForm(data) {
+      document.querySelector('.app-shell').style.display = 'none';
+      document.querySelector('.topbar-mobile').style.display = 'none';
+      document.querySelector('.bottom-nav').style.display = 'none';
+      document.getElementById('patientPublicFormOverlay').style.display = 'block';
+
+      document.getElementById('pubFormPatientName').textContent = data.pname || 'Paciente';
+      document.getElementById('pubFormScaleTitle').textContent = data.stitle || 'Formulário';
+      document.getElementById('pubFormScaleDesc').textContent = data.sdesc || '';
+      if (data.crp) {
+        document.getElementById('pubFormPsiMeta').textContent = `Psicologia Clínica • ${data.crp}`;
+      }
+
+      const container = document.getElementById('pubFormQuestionsContainer');
+      container.innerHTML = (data.qs || []).map((q, idx) => {
+        let fieldHtml = '';
+        if (data.qual) {
+          fieldHtml = `<textarea name="pq_${idx}" style="min-height:68px;" placeholder="Escreva sua resposta..." required></textarea>`;
+        } else {
+          fieldHtml = `<select name="pq_${idx}" required>` +
+            (data.opts || []).map(o => `<option value="${o.score}">${o.label}</option>`).join('') +
+            `</select>`;
+        }
+        return `
+          <div class="form-group" style="padding:12px; background:#FAF6F0; border-radius:12px; border:1px solid var(--border);">
+            <label style="font-size:0.88rem; margin-bottom:6px;">${idx + 1}. ${q}</label>
+            ${fieldHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitPublicPatientScale(e) {
+      e.preventDefault();
+      if (!currentPublicFormPayload) return;
+      const fd = new FormData(e.target);
+      const data = currentPublicFormPayload;
+
+      let summaryText = '';
+      let answersList = [];
+      let totalScore = 0;
+
+      if (data.qual) {
+        answersList = data.qs.map((q, idx) => {
+          const ans = String(fd.get('pq_' + idx) || '').trim();
+          return `${idx + 1}. ${q}\nR: ${ans}`;
+        });
+        summaryText = answersList.join('\n\n');
+      } else {
+        let maxPerQ = 0;
+        (data.opts || []).forEach(o => { if (Number(o.score) > maxPerQ) maxPerQ = Number(o.score); });
+        const maxTotal = data.qs.length * maxPerQ;
+
+        answersList = data.qs.map((q, idx) => {
+          const val = Number(fd.get('pq_' + idx) || 0);
+          totalScore += val;
+          const optObj = (data.opts || []).find(o => Number(o.score) === val);
+          return `${idx + 1}. ${q}\nR: ${optObj ? optObj.label : val}`;
+        });
+        summaryText = `Pontuação total: ${totalScore} / ${maxTotal} pontos\n\n` + answersList.join('\n');
+      }
+
+      const returnObj = {
+        pid: data.pid,
+        pname: data.pname,
+        stitle: data.stitle,
+        date: new Date().toISOString().split('T')[0],
+        summary: summaryText
+      };
+
+      const baseUrl = window.location.href.split('#')[0];
+      const returnLink = `${baseUrl}#ret=${encodeBase64Unicode(JSON.stringify(returnObj))}`;
+
+      const fullWhatsappMsg = `✅ *FORMULÁRIO RESPONDIDO — ${data.stitle}*\n*Paciente:* ${data.pname}\n\n${summaryText}\n\n📲 *Link para salvar direto no prontuário:*\n${returnLink}`;
+      lastPublicReturnText = fullWhatsappMsg;
+
+      navigator.clipboard?.writeText(fullWhatsappMsg);
+
+      const waUrl = data.psiPhone
+        ? `https://wa.me/${data.psiPhone}?text=${encodeURIComponent(fullWhatsappMsg)}`
+        : `https://wa.me/?text=${encodeURIComponent(fullWhatsappMsg)}`;
+
+      document.getElementById('pubWhatsappSendAnchor').href = waUrl;
+      document.getElementById('pubReturnPreviewArea').value = fullWhatsappMsg;
+      document.getElementById('pubFormCompletedBox').style.display = 'block';
+
+      window.open(waUrl, '_blank');
+    }
+
+    function copyPublicReturnPayload() {
+      if (!lastPublicReturnText) return;
+      navigator.clipboard?.writeText(lastPublicReturnText);
+      showToast('Respostas copiadas!');
+    }
+
+    function applyReturnedScalePayload(retObj) {
+      if (!retObj || !retObj.stitle) return false;
+      let pat = appState.patients.find(p => p.id === retObj.pid)
+        || appState.patients.find(p => p.name.toLowerCase().includes((retObj.pname || '').toLowerCase()))
+        || appState.patients.find(p => p.id === document.getElementById('scalePatientSelect')?.value);
+
+      if (!pat) return false;
+      pat.scaleResults = pat.scaleResults || [];
+      pat.scaleResults.unshift({
+        id: 'sr_' + Date.now(),
+        date: retObj.date || todayIso,
+        scaleTitle: `${retObj.stitle} (Respondido pelo Paciente)`,
+        summary: retObj.summary
+      });
+      saveState();
+      switchTab('instrumentos');
+      document.getElementById('scalePatientSelect').value = pat.id;
+      renderPatientScaleResults();
+      showToast(`Respostas de ${pat.name} salvas no prontuário!`);
+      return true;
+    }
+
+    function importWhatsappScaleResponse() {
+      const raw = (document.getElementById('whatsappReturnInput').value || '').trim();
+      if (!raw) return showToast('Cole a mensagem de resposta recebida no WhatsApp.');
+
+      // 1. Verifica se há link #ret=... colado na mensagem
+      const match = raw.match(/#ret=([A-Za-z0-9+/=]+)/);
+      if (match && match[1]) {
+        try {
+          const retObj = JSON.parse(decodeBase64Unicode(match[1]));
+          if (applyReturnedScalePayload(retObj)) {
+            document.getElementById('whatsappReturnInput').value = '';
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Fallback: salva o texto colado diretamente no paciente selecionado
+      const pat = appState.patients.find(p => p.id === document.getElementById('scalePatientSelect').value);
+      if (!pat) return showToast('Selecione um paciente primeiro.');
+      pat.scaleResults = pat.scaleResults || [];
+      pat.scaleResults.unshift({
+        id: 'sr_' + Date.now(),
+        date: todayIso,
+        scaleTitle: 'Resposta Recebida via WhatsApp',
+        summary: raw
+      });
+      document.getElementById('whatsappReturnInput').value = '';
+      saveState();
+      renderPatientScaleResults();
+      showToast('Resposta salva no prontuário do paciente!');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      if (checkPublicFormHash()) return;
       loadState();
       if (appState.pin) {
         const attempt = prompt('🔒 Consultório Protegido — Digite seu PIN de acesso:');
@@ -3028,6 +4152,7 @@ Para maior clareza, firmo o presente recibo.
       renderScalesCatalog();
       renderDeckUI();
       loadMarketingUI();
+      loadAutoBillingUI();
     });
   </script>
 </body>
