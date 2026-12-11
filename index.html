@@ -300,12 +300,12 @@
     .bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--bg-sidebar); border-top: 1px solid var(--border);
-      padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 40; justify-content: space-around;
+      padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 40; justify-content: flex-start; overflow-x: auto;
     }
     .bottom-nav button {
       background: none; border: none; display: flex; flex-direction: column; align-items: center;
       gap: 2px; font-family: inherit; font-size: 0.6rem; font-weight: 600; color: var(--text-muted);
-      padding: 5px 3px; border-radius: 10px; cursor: pointer;
+      padding: 5px 3px; border-radius: 10px; cursor: pointer; flex: 1 0 64px;
     }
     .bottom-nav button.active { color: var(--bordo); background: rgba(14, 39, 72, 0.08); }
 
@@ -645,7 +645,7 @@
           <div class="voice-panel">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
               <div>
-                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Voz (100% Local)</div>
+                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Captação de Voz (pelo navegador; pode usar a internet)</div>
                 <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
                   <span class="timer-display" id="sessionTimerDisplay">00:00:00</span>
                   <span id="recStatusLabel" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">• Em espera</span>
@@ -1302,6 +1302,11 @@ Sâmia</div>
     <button data-tab="instrumentos" onclick="switchTab('instrumentos')">📋<span>Escalas</span></button>
     <button data-tab="financeiro" onclick="switchTab('financeiro')">💰<span>Finanças</span></button>
     <button data-tab="marketing" onclick="switchTab('marketing')">📣<span>Bio/Mkt</span></button>
+    <button data-tab="baralhos" onclick="switchTab('baralhos')">🃏<span>Baralhos</span></button>
+    <button data-tab="documentos" onclick="switchTab('documentos')">📄<span>Documentos</span></button>
+    <button data-tab="backup" onclick="switchTab('backup')">🔒<span>Backup</span></button>
+    <button data-tab="namoro" onclick="switchTab('namoro')">💞<span>Namoro</span></button>
+    <button data-tab="natal" onclick="switchTab('natal')">🎄<span>Natal</span></button>
   </nav>
 
   <div id="toast" class="toast"></div>
@@ -1312,7 +1317,10 @@ Sâmia</div>
     const DEFAULT_AVATAR = "data:image/jpeg;base64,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";;
 
     const STORAGE_KEY = 'consultorio_beatriz_parente_v2';
-    const todayIso = new Date().toISOString().split('T')[0];
+    function localIso(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    const todayIso = localIso();
 
     // Biblioteca ampliada de instrumentos clínicos e roteiros por área da psicologia
     const BUILTIN_SCALES = [
@@ -2192,7 +2200,7 @@ Sâmia</div>
           appState = {
             ...appState,
             ...parsed,
-            avatar: DEFAULT_AVATAR,
+            avatar: (parsed.avatarCustom && parsed.avatar) || DEFAULT_AVATAR,
             marketing: { ...appState.marketing, ...(parsed.marketing || {}), instagram: (parsed.marketing && parsed.marketing.instagram && parsed.marketing.instagram !== '@neuropsi.beatrizparente') ? parsed.marketing.instagram : '@psicologabeatrizparente', whatsapp: (parsed.marketing && parsed.marketing.whatsapp) ? parsed.marketing.whatsapp : '(88) 9718-4666', otherLink: (parsed.marketing && parsed.marketing.otherLink) ? parsed.marketing.otherLink : 'https://www.instagram.com/psicologabeatrizparente/' }
           };
           if (!Array.isArray(appState.finances)) appState.finances = [];
@@ -2203,11 +2211,16 @@ Sâmia</div>
             if (!Array.isArray(p.scaleResults)) p.scaleResults = [];
           });
         }
-      } catch (e) { console.warn(e); }
+      } catch (e) {
+        console.warn(e);
+        try { localStorage.setItem(STORAGE_KEY + '_copia_de_seguranca', localStorage.getItem(STORAGE_KEY)); } catch (_) {}
+        alert('Não consegui ler os dados salvos. Guardei uma cópia de segurança no navegador. Restaure o último backup antes de continuar.');
+      }
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+      catch (e) { alert('⚠️ Não foi possível salvar (armazenamento cheio ou bloqueado). Baixe um backup agora.'); }
       refreshUI();
     }
 
@@ -2241,9 +2254,20 @@ Sâmia</div>
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        appState.avatar = e.target.result;
-        saveState();
-        showToast('Foto de perfil atualizada!');
+        const img = new Image();
+        img.onload = () => {
+          // reduz a foto para não lotar o armazenamento do navegador
+          const k = Math.min(1, 400 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          appState.avatar = c.toDataURL('image/jpeg', 0.85);
+          appState.avatarCustom = true;
+          saveState();
+          showToast('Foto de perfil atualizada!');
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -2318,7 +2342,7 @@ Sâmia</div>
       const bdays = appState.patients.filter(p => p.birth && Number(p.birth.split('-')[1]) === (month + 1));
       const bBanner = document.getElementById('birthdayBanner');
       bBanner.innerHTML = bdays.length > 0
-        ? '🎂 <strong>Aniversariantes do mês:</strong> ' + bdays.map(p => `${p.name} (dia ${p.birth.split('-')[2]})`).join(', ')
+        ? '🎂 <strong>Aniversariantes do mês:</strong> ' + bdays.map(p => `${snEsc(p.name)} (dia ${p.birth.split('-')[2]})`).join(', ')
         : '';
     }
 
@@ -2675,75 +2699,114 @@ Sâmia</div>
       }, 1350);
     }
 
+    // --- MOTOR SMARTNOTES: a síntese usa somente o que foi dito ou anotado ---
+    const SN_TEMAS = [
+      ['Ansiedade e estresse', /\b(ansios\w*|ansiedade|preocup\w+|nervos\w+|medo|panico|angusti\w+|acelerad\w+|tens[ao]\w*|estress\w+)\b/],
+      ['Humor e autoestima', /\b(trist\w+|chor\w+|desanim\w+|culpa\w*|autoestima|vazi[oa]|irritad\w+|sozinh[oa]|inseguran\w+|insegur[oa])\b/],
+      ['Sono', /\b(sono|dormi\w*|durmo|dorme|insonia|pesadelos?|acordo|acordando)\b/],
+      ['Trabalho e estudos', /\b(trabalh\w+|emprego|desempreg\w+|chefe|faculdade|estud\w+|prova|escola|sobrecarg\w+)\b/],
+      ['Família e relacionamentos', /\b(familia\w*|mae|pai|pais|irm[ao]s?|filh[oa]s?|casament\w+|marido|esposa|namorad[oa]|parceir[oa]|amig[oa]s?|termin\w+)\b/],
+      ['Alimentação e corpo', /\b(com(o|er|i|endo)|apetite|peso|corpo|dor de cabeca|cansa\w+)\b/],
+      ['Luto e perdas', /\b(luto|faleceu|falecimento|morreu|perdi|saudade)\b/]
+    ];
+    const SN_RISCO = /\b(suicid\w*|me matar|tirar (a )?minha( propria)? vida|quer(o|ia) morrer|vontade de morrer|sumir de vez|me machu\w+|me cort\w+|nao aguento mais|sem saida)\b/;
+    const SN_MELHORA = /\b(melhor\w*|consegui|diminui\w*|mais calm[oa]|mais tranquil[oa])\b/;
+    const SN_PIORA = /\b(pior\w*|aument\w+|nao consegui|recai\w*|voltou)\b/;
+    const SN_NEGA = /\b(nao (senti|sinto|tive|tenho|estou|estava|ando|fiquei|to)( mais| tao| com| me sentindo)*|sem|nenhum[a]?|nunca (tive|senti))( \w+){0,1} $/;
+    const SN_INTERV = [
+      ['Psicoeducação', /\b(isso (se )?chama|chamamos de|funciona assim|e comum que|o que acontece (e|no corpo))\b/],
+      ['Questionamento / reestruturação cognitiva', /\b(evidencia\w*|passou pela (sua )?cabeca|pensamentos?|outra forma de (ver|olhar|pensar))\b/],
+      ['Respiração / relaxamento', /\b(respira\w+|relaxamento|aterramento|mindfulness|atencao plena)\b/],
+      ['Validação emocional', /\b(faz (muito )?sentido|e compreensivel|imagino (como|que|o quanto)|deve ter sido)\b/],
+      ['Exploração de emoções e situações', /\b(como voce (se )?(sentiu|sente|esta se sentindo)|me conta|o que aconteceu)\b/]
+    ];
+    const SN_COMBINADO = /\b(vamos combinar|combinado|proxima (semana|sessao)|durante a semana|ate (a )?(proxima|semana que vem)|tarefa|quero que voce|que tal voce|vou tentar|voce (pode|vai) (tentar|anotar|registrar|praticar))\b/;
+
+    function snNorm(t) {
+      return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function snFrases(texto, quem) {
+      return (texto.match(/[^.!?\n]+[.!?]*/g) || []).map(f => f.trim()).filter(f => f.length > 3)
+        .map(f => ({ quem, texto: f, n: snNorm(f) }));
+    }
+
+    // Anotações digitadas pela profissional (ignora a síntese e a transcrição já inseridas)
+    function snNotasProprias() {
+      const area = document.getElementById('sessionNotesArea').value;
+      return area.split(/SÍNTESE CLÍNICA DO ENCONTRO|TRANSCRIÇÃO DA SESSÃO:/)[0].trim();
+    }
+
+    function analyzeSession() {
+      const frases = [];
+      transcriptSegments.forEach(s => frases.push(...snFrases(s.text, s.speaker === 'Dra. Beatriz' ? 'psi' : 'pac')));
+      frases.push(...snFrases(snNotasProprias(), 'nota'));
+
+      const relato = frases.filter(f => f.quem !== 'psi');
+      const temas = [], negados = [];
+      SN_TEMAS.forEach(([titulo, re]) => {
+        const afirmadas = [];
+        relato.forEach(f => {
+          const m = f.n.match(re);
+          if (!m) return;
+          (SN_NEGA.test(f.n.slice(0, m.index)) ? negados : afirmadas).push(f);
+        });
+        if (afirmadas.length) temas.push({ titulo, falas: afirmadas });
+      });
+      temas.sort((a, b) => b.falas.length - a.falas.length);
+
+      const interv = [];
+      SN_INTERV.forEach(([nome, re]) => {
+        const f = frases.find(x => x.quem !== 'pac' && re.test(x.n));
+        if (f) interv.push({ nome, fala: f });
+      });
+
+      const piora = relato.filter(f => SN_PIORA.test(f.n));
+      return {
+        temas, interv, piora,
+        negados: [...new Set(negados)],
+        melhora: relato.filter(f => SN_MELHORA.test(f.n) && !piora.includes(f)),
+        combinados: frases.filter(f => SN_COMBINADO.test(f.n)),
+        risco: frases.filter(f => SN_RISCO.test(f.n))
+      };
+    }
+
+    const SN_VAZIO = '• (não identificado automaticamente; preencher se houver)\n';
+    function snCitar(f) {
+      const origem = f.quem === 'psi' ? 'Dra.' : f.quem === 'pac' ? 'Paciente' : 'Anotação';
+      return `${origem}: "${f.texto}"`;
+    }
+    function snLista(falas, max) {
+      return falas.length ? falas.slice(0, max).map(f => `• ${snCitar(f)}\n`).join('') : SN_VAZIO;
+    }
+    function snAlerta(a) {
+      return a.risco.length ? `⚠️ ATENÇÃO: possível menção a risco. Revisar e avaliar:\n${snLista(a.risco, 20)}\n` : '';
+    }
+
     function buildClinicalSynthesisFromSegments() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'a pessoa atendida';
       const depth = document.getElementById('synthesisDepth').value;
-
-      const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
-
-      const detectedThemes = [];
-      if (/(ansied|preocupa|nervos|medo|acelera|ang[uú]st)/.test(allText)) {
-        detectedThemes.push({
-          title: 'Ansiedade, aceleração e regulação emocional',
-          resumo: 'Foram explorados relatos de preocupação persistente, tensão emocional e sensação de aceleração ao longo da rotina.',
-          leitura: 'A manutenção de estados de alerta contínuo sugere necessidade de estratégias de desaceleração e ampliação de recursos de regulação.'
-        });
-      }
-      if (/(trabalho|emprego|desempreg|cansa|sobrecarga|sono|dormir|rotina)/.test(allText)) {
-        detectedThemes.push({
-          title: 'Rotina, sobrecarga e impacto na disposição',
-          resumo: 'Abordou-se a repercussão das demandas ocupacionais ou da ausência de estabilidade sobre o descanso, a energia e o bem-estar diário.',
-          leitura: 'O contexto atual atua como estressor relevante, demandando reorganização gradual da rotina e validação dos limites pessoais.'
-        });
-      }
-      if (/(fam[ií]l|m[aã]e|pai|irm[aã]|casament|parceir|rela[cç]|namor)/.test(allText)) {
-        detectedThemes.push({
-          title: 'Relações interpessoais e vínculos afetivos',
-          resumo: 'Foram discutidas dinâmicas relacionais, expectativas compartilhadas e desafios na comunicação de necessidades afetivas.',
-          leitura: 'A expressão assertiva de limites e sentimentos favorece vínculos mais equilibrados e reduz a sobrecarga relacional.'
-        });
-      }
-      if (/(triste|choro|des[aâ]nimo|culpa|autoestima|cabe[cç]a)/.test(allText)) {
-        detectedThemes.push({
-          title: 'Humor rebaixado, autocrítica e acolhimento emocional',
-          resumo: 'Explorou-se a vivência de abatimento emocional e a dificuldade de acolher as próprias vulnerabilidades sem autocrítica.',
-          leitura: 'Flexibilizar exigências internas rígidas permite maior contato com o autocuidado e recuperação gradual.'
-        });
-      }
-      if (detectedThemes.length === 0) {
-        detectedThemes.push({
-          title: 'Acolhimento clínico e elaboração das vivências atuais',
-          resumo: 'O encontro concentrou-se na escuta qualificada das demandas trazidas na sessão e na compreensão do momento atual de vida.',
-          leitura: 'O espaço terapêutico favoreceu a organização emocional e a identificação de prioridades para o acompanhamento.'
-        });
-      }
-
-      const selectedThemes = depth === 'curto' ? detectedThemes.slice(0, 1) : depth === 'medio' ? detectedThemes.slice(0, 2) : detectedThemes;
+      const max = depth === 'curto' ? 1 : depth === 'medio' ? 3 : 6;
+      const a = analyzeSession();
+      const temas = depth === 'curto' ? a.temas.slice(0, 2) : a.temas;
 
       let out = `SÍNTESE CLÍNICA DO ENCONTRO\n`;
-      out += `O atendimento com ${patName} concentrou-se nos seguintes eixos: ${selectedThemes.map(t => t.title.toLowerCase()).join('; ')}. `;
-      out += `Durante o encontro, realizou-se escuta clínica acolhedora, investigação dos fatores mantenedores do sofrimento e psicoeducação voltada à regulação emocional e ao fortalecimento de recursos de enfrentamento.\n\n`;
+      out += temas.length
+        ? `Atendimento com ${patName}. Temas mais presentes: ${temas.map(t => t.titulo.toLowerCase()).join('; ')}.\n\n`
+        : `Atendimento com ${patName}. Nenhum tema reconhecido automaticamente.\n\n`;
+      out += snAlerta(a);
+      out += `TEMAS E FALAS\n`;
+      out += temas.length ? temas.map((t, i) => `${i + 1}. ${t.titulo}\n${snLista(t.falas, max)}`).join('') : SN_VAZIO;
+      if (a.melhora.length) out += `\nMELHORAS RELATADAS\n${snLista(a.melhora, max)}`;
+      if (a.piora.length) out += `\nDIFICULDADES OU PIORAS RELATADAS\n${snLista(a.piora, max)}`;
+      if (a.negados.length) out += `\nNEGADO PELA PESSOA\n${snLista(a.negados, max)}`;
+      out += `\nINTERVENÇÕES (indícios, confirmar)\n`;
+      out += a.interv.length ? a.interv.map(i => `• ${i.nome} (${snCitar(i.fala)})\n`).join('') : SN_VAZIO;
+      out += `\nCOMBINADOS E PRÓXIMOS PASSOS\n${snLista(a.combinados, 6)}`;
 
-      out += `TEMAS TRABALHADOS\n`;
-      selectedThemes.forEach((t, i) => {
-        out += `${i + 1}. ${t.title}\n`;
-        out += `• Resumo: ${t.resumo}\n`;
-        if (depth !== 'curto') {
-          out += `• Leitura pela abordagem (TCC): ${t.leitura}\n`;
-        }
-        out += `\n`;
-      });
-
-      out += `INTERVENÇÕES E RECURSOS UTILIZADOS\n`;
-      out += `• Escuta ativa, validação emocional e psicoeducação sobre o funcionamento cognitivo e afetivo.\n`;
-      out += `• Exploração da relação entre eventos desencadeadores, pensamentos automáticos e respostas emocionais.\n\n`;
-
-      out += `COMBINADOS E PRÓXIMOS PASSOS\n`;
-      out += `• Observar situações de maior ativação emocional ao longo da semana e praticar estratégias de pausa e autocuidado combinadas.`;
-
-      generatedSynthesisText = out;
-      document.getElementById('smartNotesStructuredBody').textContent = out;
+      generatedSynthesisText = out.trim();
+      document.getElementById('smartNotesStructuredBody').textContent = generatedSynthesisText;
     }
 
     function openSmartNotesModal(tab) {
@@ -2764,6 +2827,10 @@ Sâmia</div>
       document.getElementById('tabBtnTranscript').classList.toggle('active', !isSmart);
     }
 
+    function snEsc(t) {
+      return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function renderTranscriptModalBody() {
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
@@ -2777,7 +2844,7 @@ Sâmia</div>
 
       if (transcriptContinuousMode) {
         const continuous = transcriptSegments.map(s => s.text).join(' ');
-        container.innerHTML = `<div style="font-size:0.9rem; line-height:1.7; padding:8px;">${continuous}</div>`;
+        container.innerHTML = `<div style="font-size:0.9rem; line-height:1.7; padding:8px;">${snEsc(continuous)}</div>`;
       } else {
         container.innerHTML = transcriptSegments.map(s => {
           const label = s.speaker === 'Dra. Beatriz' ? 'Dra. Beatriz (Você)' : patName;
@@ -2786,7 +2853,7 @@ Sâmia</div>
               <div style="font-size:0.76rem; font-weight:700; color:${s.speaker === 'Dra. Beatriz' ? 'var(--bordo)' : 'var(--sage)'};">
                 ${label} <span style="font-weight:400; color:var(--text-muted);">(${formatMs(s.startSec)} - ${formatMs(s.endSec)})</span>
               </div>
-              <div style="margin-top:3px; color:var(--text-main);">${s.text}</div>
+              <div style="margin-top:3px; color:var(--text-main);">${snEsc(s.text)}</div>
             </div>
           `;
         }).join('');
@@ -2841,44 +2908,32 @@ Sâmia</div>
     }
 
     function generateEvolutionFromNotes() {
-      const notes = document.getElementById('sessionNotesArea').value.trim();
-      if (!notes && !generatedSynthesisText) {
-        return showToast('Adicione anotações ou gere a síntese clínica antes de gerar a evolução.');
+      if (!transcriptSegments.length && !snNotasProprias()) {
+        return showToast('Grave a sessão ou escreva anotações antes de gerar a evolução.');
       }
+      const area = document.getElementById('sessionEvolutionArea');
+      if (area.value.trim() && !confirm('Substituir a ficha que já está escrita?')) return;
 
       const patient = appState.patients.find(p => p.id === document.getElementById('recordPatientSelect').value);
       const patName = patient ? patient.name.replace(' (Exemplo)', '') : 'Paciente';
       const dateBr = (document.getElementById('sessionDateInput').value || todayIso).split('-').reverse().join('/');
       const crp = appState.crp || 'CRP em registro';
-      const base = (notes + ' ' + generatedSynthesisText).toLowerCase();
+      const a = analyzeSession();
 
-      const demandas = [];
-      if (/(ansied|preocupa|acelera)/.test(base)) demandas.push('Manejo de sintomas de ansiedade e aceleração emocional.');
-      if (/(trabalho|emprego|desempreg|sobrecarga|sono|rotina)/.test(base)) demandas.push('Reorganização da rotina, descanso e enfrentamento de estressores ocupacionais.');
-      if (/(fam[ií]l|rela[cç]|parceir|limite)/.test(base)) demandas.push('Fortalecimento de limites interpessoais e comunicação assertiva.');
-      if (/(triste|autoestima|culpa|abatimento)/.test(base)) demandas.push('Acolhimento emocional e flexibilização de padrões de autocrítica.');
-      if (demandas.length === 0) demandas.push('Acompanhamento psicoterapêutico contínuo e elaboração das demandas atuais.');
+      let ficha = `FICHA DE EVOLUÇÃO CLÍNICA\nPaciente: ${patName}\nProfissional: Dra. Beatriz Parente — ${crp}\nData da Sessão: ${dateBr}\n\n`;
+      ficha += snAlerta(a);
+      ficha += `1. Demandas em foco na sessão:\n`;
+      ficha += a.temas.length ? a.temas.slice(0, 4).map(t => `• ${t.titulo}\n`).join('') : SN_VAZIO;
+      ficha += `\n2. Evolução relatada:\n`;
+      const mud = [...a.melhora.slice(0, 3), ...a.piora.slice(0, 3)];
+      ficha += snLista(mud, 6);
+      ficha += `Observação clínica: \n`;
+      ficha += `\n3. Procedimentos e intervenções:\n`;
+      ficha += a.interv.length ? a.interv.map(i => `• ${i.nome}\n`).join('') : SN_VAZIO;
+      ficha += `\n4. Combinados e continuidade:\n${snLista(a.combinados, 4)}`;
 
-      let ficha = `FICHA DE EVOLUÇÃO CLÍNICA\n`;
-      ficha += `Paciente: ${patName}\n`;
-      ficha += `Profissional: Dra. Beatriz Parente — ${crp}\n`;
-      ficha += `Data da Sessão: ${dateBr}\n\n`;
-
-      ficha += `1. Demandas e objetivos em foco na sessão:\n`;
-      demandas.forEach(d => { ficha += `• ${d}\n`; });
-
-      ficha += `\n2. Evolução clínica observada:\n`;
-      ficha += `Paciente compareceu ao atendimento demonstrando abertura ao diálogo terapêutico e engajamento na reflexão sobre os fatores emocionais e contextuais envolvidos em sua rotina atual.\n\n`;
-
-      ficha += `3. Procedimentos e intervenções utilizados:\n`;
-      ficha += `• Escuta clínica qualificada, acolhimento e validação emocional.\n`;
-      ficha += `• Psicoeducação e exploração cognitivo-comportamental dos fatores mantenedores do sofrimento.\n\n`;
-
-      ficha += `4. Planos de ação, combinados e continuidade:\n`;
-      ficha += `• Manter acompanhamento psicoterapêutico semanal e observar estratégias de autocuidado e regulação emocional ao longo da semana.`;
-
-      document.getElementById('sessionEvolutionArea').value = ficha;
-      showToast('Ficha de Evolução gerada com sucesso!');
+      area.value = ficha.trim();
+      showToast('Ficha gerada. Revise antes de salvar.');
     }
 
     function fillEvolutionTemplate() {
@@ -2975,11 +3030,11 @@ Data da Sessão: ${dateBr}
         <div class="list-item" style="flex-direction:column; align-items:stretch;">
           <div>
             <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
-              <strong style="color:var(--bordo); font-size:0.96rem;">${s.title}</strong>
+              <strong style="color:var(--bordo); font-size:0.96rem;">${snEsc(s.title)}</strong>
               <span class="badge badge-sage">${s.duration || '5 min'}</span>
             </div>
             <div style="margin:4px 0;"><span class="badge badge-gold">${s.category}</span> <span class="badge badge-bordo">${s.ageRange || 'Geral'}</span></div>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${s.description}</p>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${snEsc(s.description)}</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
             <button class="btn btn-sm btn-primary" style="flex:1;" onclick="openApplyScaleModal('${s.id}')">Aplicar</button>
@@ -3009,12 +3064,12 @@ Data da Sessão: ${dateBr}
       if (!s) return;
 
       document.getElementById('scaleModalTitle').textContent = s.title;
-      let html = `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">${s.description}</p>`;
+      let html = `<p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">${snEsc(s.description)}</p>`;
       html += `<form onsubmit="submitScaleApplication(event, '${s.id}')">`;
 
       s.questions.forEach((q, idx) => {
         html += `<div class="form-group" style="padding:10px; background:#F4F7FA; border-radius:10px;">`;
-        html += `<label>${idx + 1}. ${q}</label>`;
+        html += `<label>${idx + 1}. ${snEsc(q)}</label>`;
         if (s.qualitative) {
           html += `<textarea name="q_${idx}" style="min-height:60px;" required></textarea>`;
         } else {
@@ -3124,10 +3179,10 @@ Data da Sessão: ${dateBr}
       container.innerHTML = patient.scaleResults.map(r => `
         <div class="list-item" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; justify-content:space-between;">
-            <strong style="color:var(--bordo);">${r.scaleTitle}</strong>
+            <strong style="color:var(--bordo);">${snEsc(r.scaleTitle)}</strong>
             <span class="badge badge-sage">${r.date.split('-').reverse().join('/')}</span>
           </div>
-          <div style="font-size:0.85rem; white-space:pre-wrap; margin-top:6px;">${r.summary}</div>
+          <div style="font-size:0.85rem; white-space:pre-wrap; margin-top:6px;">${snEsc(r.summary)}</div>
         </div>
       `).join('');
     }
@@ -3142,7 +3197,7 @@ Data da Sessão: ${dateBr}
       if (currentDeckIdx >= decks.length) currentDeckIdx = 0;
       const tabs = document.getElementById('deckSelectorTabs');
       tabs.innerHTML = decks.map((d, idx) => `
-        <button class="sub-tab-btn ${idx === currentDeckIdx ? 'active' : ''}" onclick="selectDeck(${idx})">🃏 ${d.name}</button>
+        <button class="sub-tab-btn ${idx === currentDeckIdx ? 'active' : ''}" onclick="selectDeck(${idx})">🃏 ${snEsc(d.name)}</button>
       `).join('');
 
       const deck = decks[currentDeckIdx];
@@ -3419,8 +3474,8 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
           return `
             <div class="list-item" style="padding:10px 12px; margin-bottom:6px;">
               <div>
-                <strong style="color:var(--bordo);">${pName}</strong> &bull; <span style="color:#2A6F8E; font-weight:700;">${formatBRL(f.amount)}</span>
-                <div style="font-size:0.76rem; color:var(--text-muted);">📅 ${(f.date || '').split('-').reverse().join('/')} &bull; Chave: <strong>${keyLabel}</strong></div>
+                <strong style="color:var(--bordo);">${snEsc(pName)}</strong> &bull; <span style="color:#2A6F8E; font-weight:700;">${formatBRL(f.amount)}</span>
+                <div style="font-size:0.76rem; color:var(--text-muted);">📅 ${(f.date || '').split('-').reverse().join('/')} &bull; Chave: <strong>${snEsc(keyLabel)}</strong></div>
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn btn-sm btn-sage" onclick="sendChargeWhatsapp('${f.id}')">📲 Cobrar no WhatsApp</button>
@@ -3502,9 +3557,9 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         return `
           <div class="list-item">
             <div style="flex:1; min-width:180px;">
-              <div style="font-weight:700; color:var(--bordo);">${pat ? pat.name : 'Paciente'} &bull; <span style="color:${isPaid ? '#3B6349' : '#9A7228'};">${formatBRL(f.amount)}</span></div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">📅 ${(f.date || '').split('-').reverse().join('/')} &bull; ${f.method} &bull; <span class="badge ${isPaid ? 'badge-sage' : 'badge-gold'}">${f.status}</span></div>
-              ${f.note ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">${f.note}</div>` : ''}
+              <div style="font-weight:700; color:var(--bordo);">${snEsc(pat ? pat.name : 'Paciente')} &bull; <span style="color:${isPaid ? '#3B6349' : '#9A7228'};">${formatBRL(f.amount)}</span></div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">📅 ${(f.date || '').split('-').reverse().join('/')} &bull; ${snEsc(f.method)} &bull; <span class="badge ${isPaid ? 'badge-sage' : 'badge-gold'}">${f.status}</span></div>
+              ${f.note ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">${snEsc(f.note)}</div>` : ''}
             </div>
             <div style="display:flex; gap:6px;">
               <button class="btn btn-sm btn-outline" onclick="toggleFinanceStatus('${f.id}')">${isPaid ? 'Marcar Pendente' : '✓ Dar Baixa'}</button>
@@ -3791,8 +3846,8 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
       container.innerHTML = list.map(item => `
         <div class="list-item" style="padding:9px 12px; margin-bottom:6px;">
           <div>
-            <strong style="color:var(--bordo); font-size:0.84rem;">${item.title}</strong>
-            <div style="font-size:0.74rem; color:var(--text-muted);">📅 ${(item.date || '').split('-').reverse().join('/')} &bull; <span class="badge badge-sage">${item.channel}</span></div>
+            <strong style="color:var(--bordo); font-size:0.84rem;">${snEsc(item.title)}</strong>
+            <div style="font-size:0.74rem; color:var(--text-muted);">📅 ${(item.date || '').split('-').reverse().join('/')} &bull; <span class="badge badge-sage">${snEsc(item.channel)}</span></div>
           </div>
           <button type="button" class="btn btn-sm btn-outline" onclick="removeEditorialItem('${item.id}')">✕</button>
         </div>
@@ -3870,6 +3925,11 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         try {
           const data = JSON.parse(e.target.result);
           if (!Array.isArray(data.patients)) throw new Error();
+          if (!confirm('Restaurar este backup substitui os dados atuais. Continuar?')) return;
+          data.patients.forEach(p => {
+            if (!Array.isArray(p.sessions)) p.sessions = [];
+            if (!Array.isArray(p.scaleResults)) p.scaleResults = [];
+          });
           appState = { ...appState, ...data };
           saveState();
           showToast('Backup restaurado!');
@@ -3924,7 +3984,7 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         const prev = sel.value;
         sel.innerHTML = appState.patients.length === 0
           ? '<option value="">Cadastre um paciente primeiro</option>'
-          : appState.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+          : appState.patients.map(p => `<option value="${p.id}">${snEsc(p.name)}</option>`).join('');
         if (prev && appState.patients.some(p => p.id === prev)) sel.value = prev;
       });
 
@@ -3947,8 +4007,8 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         return `
           <div class="list-item">
             <div>
-              <div style="font-weight:700; color:var(--bordo);">${pat ? pat.name : 'Paciente'}</div>
-              <div style="font-size:0.8rem; color:var(--text-muted);">📅 ${(app.date || '').split('-').reverse().join('/')} às <strong>${app.time}</strong> &bull; <span class="badge badge-sage">${app.mode}</span> ${app.service ? '&bull; ' + app.service : ''}</div>
+              <div style="font-weight:700; color:var(--bordo);">${snEsc(pat ? pat.name : 'Paciente')}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">📅 ${(app.date || '').split('-').reverse().join('/')} às <strong>${snEsc(app.time)}</strong> &bull; <span class="badge badge-sage">${snEsc(app.mode)}</span> ${app.service ? '&bull; ' + app.service : ''}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn btn-sm btn-sage" onclick="sendAppointmentWhatsapp('${app.id}')" title="Enviar confirmação no WhatsApp">📲 WhatsApp</button>
@@ -3971,9 +4031,9 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
       container.innerHTML = filtered.map(p => `
         <div class="list-item">
           <div style="flex:1; min-width:190px;">
-            <div style="font-weight:700; color:var(--bordo);">${p.name}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${p.phone ? '📱 ' + p.phone + ' &bull; ' : ''}<span class="badge badge-bordo">${p.focus}</span> ${p.plan ? `<span class="badge badge-gold">${p.plan}</span>` : ''}</div>
-            ${p.notes ? `<div style="font-size:0.8rem; margin-top:4px;">${p.notes}</div>` : ''}
+            <div style="font-weight:700; color:var(--bordo);">${snEsc(p.name)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${p.phone ? '📱 ' + snEsc(p.phone) + ' &bull; ' : ''}<span class="badge badge-bordo">${snEsc(p.focus)}</span> ${p.plan ? `<span class="badge badge-gold">${snEsc(p.plan)}</span>` : ''}</div>
+            ${p.notes ? `<div style="font-size:0.8rem; margin-top:4px;">${snEsc(p.notes)}</div>` : ''}
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-sm btn-sage" onclick="openSessionForPatient('${p.id}')">Prontuário (${p.sessions.length})</button>
@@ -3996,8 +4056,8 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
             <span class="badge badge-bordo">Sessão #${patient.sessions.length - idx} &bull; ${(s.date || '').split('-').reverse().join('/')}</span>
             <button class="btn btn-sm btn-outline" onclick="deleteSessionNote('${patient.id}', '${s.id}')">Excluir</button>
           </div>
-          ${s.evolution ? `<div style="white-space:pre-wrap; font-size:0.88rem; margin-bottom:8px;">${s.evolution}</div>` : ''}
-          ${s.text ? `<details><summary style="font-size:0.78rem; color:var(--sage); cursor:pointer; font-weight:600;">Ver anotações privadas da sessão</summary><div style="white-space:pre-wrap; font-size:0.84rem; margin-top:6px; color:var(--text-muted);">${s.text}</div></details>` : ''}
+          ${s.evolution ? `<div style="white-space:pre-wrap; font-size:0.88rem; margin-bottom:8px;">${snEsc(s.evolution)}</div>` : ''}
+          ${s.text ? `<details><summary style="font-size:0.78rem; color:var(--sage); cursor:pointer; font-weight:600;">Ver anotações privadas da sessão</summary><div style="white-space:pre-wrap; font-size:0.84rem; margin-top:6px; color:var(--text-muted);">${snEsc(s.text)}</div></details>` : ''}
         </div>
       `).join('');
     }
@@ -4058,6 +4118,9 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
       const pat = appState.patients.find(p => p.id === document.getElementById('scalePatientSelect').value);
       const s = getAllScales().find(x => x.id === scaleId);
       if (!pat || !s) return showToast('Selecione um paciente primeiro.');
+      if (window.location.protocol === 'file:') {
+        return alert('O link só funciona para o paciente com o site publicado na internet. Por enquanto, use o botão 📋 para copiar as perguntas.');
+      }
 
       const psiPhone = sanitizePhoneBR(appState.marketing?.whatsapp || '');
       const payload = {
@@ -4107,17 +4170,22 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         } catch (e) {
           console.warn('Erro ao abrir formulário público:', e);
         }
-      } else if (hash.startsWith('#ret=')) {
-        try {
-          const encoded = hash.slice(5);
-          const retData = JSON.parse(decodeBase64Unicode(encoded));
-          applyReturnedScalePayload(retData);
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        } catch (e) {
-          console.warn('Erro ao importar retorno:', e);
-        }
       }
       return false;
+    }
+
+    function importReturnFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#ret=')) return;
+      try {
+        if (applyReturnedScalePayload(JSON.parse(decodeBase64Unicode(hash.slice(5))))) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } else {
+          alert('Não encontrei o paciente desta resposta. Cole a mensagem em "Receber Resposta do WhatsApp", com o paciente certo selecionado.');
+        }
+      } catch (e) {
+        alert('Não consegui ler este link de resposta. Cole a mensagem completa na aba Escalas.');
+      }
     }
 
     function renderPublicPatientForm(data) {
@@ -4140,12 +4208,12 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
           fieldHtml = `<textarea name="pq_${idx}" style="min-height:68px;" placeholder="Escreva sua resposta..." required></textarea>`;
         } else {
           fieldHtml = `<select name="pq_${idx}" required>` +
-            (data.opts || []).map(o => `<option value="${o.score}">${o.label}</option>`).join('') +
+            (data.opts || []).map(o => `<option value="${snEsc(o.score)}">${snEsc(o.label)}</option>`).join('') +
             `</select>`;
         }
         return `
           <div class="form-group" style="padding:12px; background:#F4F7FA; border-radius:12px; border:1px solid var(--border);">
-            <label style="font-size:0.88rem; margin-bottom:6px;">${idx + 1}. ${q}</label>
+            <label style="font-size:0.88rem; margin-bottom:6px;">${idx + 1}. ${snEsc(q)}</label>
             ${fieldHtml}
           </div>
         `;
@@ -4186,7 +4254,7 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
         pid: data.pid,
         pname: data.pname,
         stitle: data.stitle,
-        date: new Date().toISOString().split('T')[0],
+        date: localIso(),
         summary: summaryText
       };
 
@@ -4217,18 +4285,17 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
 
     function applyReturnedScalePayload(retObj) {
       if (!retObj || !retObj.stitle) return false;
-      let pat = appState.patients.find(p => p.id === retObj.pid)
-        || appState.patients.find(p => p.name.toLowerCase().includes((retObj.pname || '').toLowerCase()))
-        || appState.patients.find(p => p.id === document.getElementById('scalePatientSelect')?.value);
+      const nome = n => String(n || '').replace(' (Exemplo)', '').trim().toLowerCase();
+      const mesmos = appState.patients.filter(p => nome(p.name) === nome(retObj.pname));
+      const pat = appState.patients.find(p => p.id === retObj.pid) || (mesmos.length === 1 ? mesmos[0] : null);
 
       if (!pat) return false;
       pat.scaleResults = pat.scaleResults || [];
-      pat.scaleResults.unshift({
-        id: 'sr_' + Date.now(),
-        date: retObj.date || todayIso,
-        scaleTitle: `${retObj.stitle} (Respondido pelo Paciente)`,
-        summary: retObj.summary
-      });
+      const titulo = `${retObj.stitle} (Respondido pelo Paciente)`;
+      const dia = /^\d{4}-\d{2}-\d{2}$/.test(retObj.date) ? retObj.date : todayIso;
+      if (!pat.scaleResults.some(r => r.scaleTitle === titulo && r.date === dia && r.summary === retObj.summary)) {
+        pat.scaleResults.unshift({ id: 'sr_' + Date.now(), date: dia, scaleTitle: titulo, summary: String(retObj.summary || '') });
+      }
       saveState();
       switchTab('instrumentos');
       document.getElementById('scalePatientSelect').value = pat.id;
@@ -4295,6 +4362,14 @@ Qualquer dúvida, estou à disposição. — Dra. Beatriz Parente`;
       renderDeckUI();
       loadMarketingUI();
       loadAutoBillingUI();
+      importReturnFromHash();
+
+      // Mantém abas abertas sincronizadas para uma não gravar por cima da outra
+      window.addEventListener('storage', (e) => {
+        if (e.key !== STORAGE_KEY) return;
+        loadState();
+        refreshUI();
+      });
     });
   </script>
 </body>
